@@ -26,50 +26,50 @@ import PageHeader from '../components/PageHeader.astro';
       >
         <input type="hidden" name="form-name" value="mitgliedschaft" />
         <p class="hidden">
-          <label>Don’t fill this out: <input name="bot-field" /></label>
+          <label>Don’t fill this out: <input name="bot-field" autocomplete="off" tabindex="-1" /></label>
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
             <label for="vorname" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">Vorname *</label>
-            <input type="text" id="vorname" name="vorname" required class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue" />
+            <input type="text" id="vorname" name="vorname" autocomplete="given-name" required placeholder="z. B. Erika…" class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 focus-visible:border-brand-blue" />
           </div>
           <div>
             <label for="nachname" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">Nachname *</label>
-            <input type="text" id="nachname" name="nachname" required class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue" />
+            <input type="text" id="nachname" name="nachname" autocomplete="family-name" required placeholder="z. B. Mustermann…" class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 focus-visible:border-brand-blue" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
             <label for="email" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">E-Mail-Adresse *</label>
-            <input type="email" id="email" name="email" required class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue" />
+            <input type="email" id="email" name="email" autocomplete="email" spellcheck="false" required placeholder="name@beispiel.de…" class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 focus-visible:border-brand-blue" />
           </div>
           <div>
             <label for="telefon" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">Telefonnummer</label>
-            <input type="tel" id="telefon" name="telefon" class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue" />
+            <input type="tel" id="telefon" name="telefon" autocomplete="tel" inputmode="tel" placeholder="+49 711 …" class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 focus-visible:border-brand-blue" />
           </div>
         </div>
 
         <div>
           <label for="adresse" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">Straße und Hausnummer *</label>
-          <input type="text" id="adresse" name="adresse" required class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue" />
+          <input type="text" id="adresse" name="adresse" autocomplete="street-address" required placeholder="Musterstraße 12…" class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 focus-visible:border-brand-blue" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
             <label for="plz" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">PLZ *</label>
-            <input type="text" id="plz" name="plz" required class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue" />
+            <input type="text" id="plz" name="plz" autocomplete="postal-code" inputmode="numeric" required placeholder="70372…" class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 focus-visible:border-brand-blue" />
           </div>
           <div>
             <label for="ort" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">Wohnort *</label>
-            <input type="text" id="ort" name="ort" required class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue" />
+            <input type="text" id="ort" name="ort" autocomplete="address-level2" required placeholder="Stuttgart…" class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 focus-visible:border-brand-blue" />
           </div>
         </div>
 
         <div>
           <label for="art" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">Art der Mitgliedschaft *</label>
-          <select id="art" name="art" required class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue bg-white">
+          <select id="art" name="art" required class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 bg-white text-body-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 focus-visible:border-brand-blue">
             <option value="Ordentliche Mitgliedschaft">Ordentliches Mitglied (aktive Mitwirkung)</option>
             <option value="Fördermitgliedschaft">Fördermitglied (finanzielle Unterstützung)</option>
             <option value="Schüler / Studierende">Ermäßigte Mitgliedschaft (Schüler, Studierende, Azubis)</option>
@@ -78,19 +78,19 @@ import PageHeader from '../components/PageHeader.astro';
 
         <div>
           <label for="nachricht" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">Bemerkungen / Motivation (optional)</label>
-          <textarea id="nachricht" name="nachricht" rows="3" class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue"></textarea>
+          <textarea id="nachricht" name="nachricht" rows="3" autocomplete="off" placeholder="Optionale Hinweise…" class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 focus-visible:border-brand-blue"></textarea>
         </div>
 
-        <div class="flex items-start gap-2">
-          <input type="checkbox" id="satzung-consent" name="satzung-consent" required class="mt-1 text-brand-blue rounded border-gray-300" />
-          <label for="satzung-consent" class="text-xs text-body-text">
-            Ich erkenne die <a href="/ueber-uns/satzung" class="text-brand-blue underline">Satzung</a> der Gesellschaft für Dialog Baden-Württemberg e.V. an und willige in die Verarbeitung meiner Daten zur Mitgliederverwaltung ein. *
-          </label>
-        </div>
+        <label for="satzung-consent" class="flex items-start gap-2.5 cursor-pointer text-xs text-body-text">
+          <input type="checkbox" id="satzung-consent" name="satzung-consent" required class="mt-0.5 text-brand-blue rounded border-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2" />
+          <span>
+            Ich erkenne die <a href="/ueber-uns/satzung" class="text-brand-blue underline hover:text-brand-navy rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">Satzung</a> der Gesellschaft für Dialog Baden-Württemberg e.V. an und willige in die Verarbeitung meiner Daten zur Mitgliederverwaltung ein. *
+          </span>
+        </label>
 
         <button
           type="submit"
-          class="w-full sm:w-auto bg-brand-blue hover:bg-brand-navy text-white font-heading font-bold px-8 py-3.5 rounded-lg shadow-sm transition"
+          class="w-full sm:w-auto bg-brand-blue hover:bg-brand-navy text-white font-heading font-bold px-8 py-3.5 rounded-lg shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
         >
           Mitgliedsantrag absenden
         </button>

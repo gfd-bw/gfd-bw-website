@@ -19,6 +19,9 @@ export default {
         heading: ['Montserrat', 'sans-serif'],
         body: ['Roboto', 'sans-serif'],
       },
+      scale: {
+        103: '1.03',
+      },
     },
   },
   plugins: [],

@@ -4,6 +4,7 @@ import EventCard from '../components/EventCard.astro';
 import PostCard from '../components/PostCard.astro';
 import DonateButton from '../components/DonateButton.astro';
 import { getCollection } from 'astro:content';
+import { getImageDimensions } from '../utils/imageDimensions';
 
 const allEvents = await getCollection('events');
 const upcomingEvents = allEvents
@@ -18,9 +19,15 @@ const pastEvents = allEvents
 const featuredEvents = [...upcomingEvents, ...pastEvents].slice(0, 3);
 
 const nextEvent = upcomingEvents.length > 0 ? upcomingEvents[0] : null;
+const nextEventDateFormatted = nextEvent
+  ? new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }).format(nextEvent.data.date)
+  : '';
 
 const allPosts = await getCollection('posts');
 const recentPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
+
+const heroImage = '/images/025A02521-scaled.jpg';
+const heroDims = getImageDimensions(heroImage);
 
 const coreTopics = [
   {
@@ -39,7 +46,7 @@ const coreTopics = [
     title: 'Frauen, Gender & Gerechtigkeit',
     href: '/themen/gender-und-geschlechtergerechtigkeit',
     image: '/images/Frauenmahl1-scaled.jpg',
-    desc: 'Das Interreligiöse Frauenmahl, Women\'s Literature Clubs, Empowerment und geschlechtergerechte Teilhabe in Kultur und Glaube.',
+    desc: 'Das Interreligiöse Frauenmahl, Women’s Literature Clubs, Empowerment und geschlechtergerechte Teilhabe in Kultur und Glaube.',
   },
   {
     title: 'Jugendarbeit & Wertebildung',
@@ -53,7 +60,43 @@ const coreTopics = [
     image: '/images/14490340600_cd3eeb1bbe_o-scaled.jpg',
     desc: 'Interkulturelle Konzerte wie „Symphony of the Earth“, Gedenkabende zu Mewlana Rumi (Şeb-i Arûs) und Lesungen.',
   },
-];
+].map((t) => ({ ...t, dims: getImageDimensions(t.image) }));
+
+const featuredProjects = [
+  {
+    category: 'Interreligiöser Dialog',
+    title: 'Ramadan im Ländle',
+    image: '/images/Ramadan-im-Laendle-Logo-scaled.jpg',
+    alt: 'Ramadan im Ländle',
+    imgExtra: '',
+    desc: 'Dezentrale Fastenbrechen-Abende in ganz Baden-Württemberg in Kooperation mit dem Landesnetzwerk Bürgerschaftliches Engagement (LBE BW e.V.).',
+  },
+  {
+    category: 'Wissenschaft & Theologie',
+    title: 'Lernkreis Bibel–Koran',
+    image: '/images/lernkreisbibelkoran.jpg',
+    alt: 'Lernkreis Bibel–Koran',
+    imgExtra: '',
+    desc: 'Theologische Textarbeit zu gemeinsamen prophetischen und ethischen Quellen unter Leitung von Prof. Dr. Karl-Josef Kuschel im Hospitalhof Stuttgart.',
+  },
+  {
+    category: 'Gesellschaftlicher Zusammenhalt',
+    title: 'Gemeinsam gegen Einsamkeit',
+    image: '/images/Werbeflyer-Gemeinsam-gegen-Einsam.webp',
+    alt: 'Circle of Friends – Gemeinsam gegen Einsamkeit',
+    imgExtra: 'object-top',
+    desc: 'Offene Begegnungsräume und generationenübergreifende Initiativen im Rahmen der Bundesallianz gegen Einsamkeit (BMFSFJ).',
+  },
+].map((p) => ({ ...p, dims: getImageDimensions(p.image) }));
+
+const partnerLogos = [
+  { title: 'BDDI', alt: 'BDDI', src: '/images/bdd_rgb.png', cls: 'h-10 sm:h-12 w-auto max-w-[120px] object-contain' },
+  { title: 'LBE BW', alt: 'LBE BW', src: '/images/LBE-scaled.jpg', cls: 'h-8 sm:h-10 w-auto max-w-[130px] object-contain' },
+  { title: 'Hospitalhof Stuttgart', alt: 'Hospitalhof', src: '/images/logo_hospitalhof_rgb.png', cls: 'h-10 sm:h-12 w-auto max-w-[120px] object-contain' },
+  { title: 'Haus Abraham', alt: 'Haus Abraham', src: '/images/2017_HausAbraham_LOGO-gelbHintergrund-709-248-3001.jpg', cls: 'h-8 sm:h-10 w-auto max-w-[120px] object-contain' },
+  { title: 'ACK', alt: 'ACK Baden-Württemberg', src: '/images/ACK.png', cls: 'h-8 sm:h-10 w-auto max-w-[110px] object-contain' },
+  { title: 'Allianz gegen Einsamkeit', alt: 'Allianz gegen Einsamkeit', src: '/images/BMBFSFJ_AllianzGegenEinsamkeit_Dachmarke_Logo_V2_RGB.png', cls: 'h-8 sm:h-10 w-auto max-w-[130px] object-contain' },
+].map((l) => ({ ...l, dims: getImageDimensions(l.src) }));
 ---
 
 <BaseLayout
@@ -70,7 +113,7 @@ const coreTopics = [
             <span class="text-xs font-semibold tracking-wider text-brand-steel uppercase block">
               Gesellschaft für Dialog Baden-Württemberg e.V. · Gegründet 2006
             </span>
-            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-[2.85rem] font-bold font-heading text-brand-navy leading-[1.18] tracking-tight">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-[2.85rem] font-bold font-heading text-brand-navy leading-[1.18] tracking-tight text-balance">
               Gemeinsam für Verständigung, Respekt und gelebte Vielfalt.
             </h1>
           </div>
@@ -82,13 +125,13 @@ const coreTopics = [
           <div class="pt-2 flex flex-wrap items-center gap-4">
             <a
               href="/veranstaltungen"
-              class="bg-brand-navy hover:bg-brand-blue text-white text-sm sm:text-base font-heading font-semibold px-6 py-3.5 rounded-md shadow-xs transition"
+              class="bg-brand-navy hover:bg-brand-blue text-white text-sm sm:text-base font-heading font-semibold px-6 py-3.5 rounded-md shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
             >
               Aktuelle Veranstaltungen
             </a>
             <a
               href="/ueber-uns"
-              class="bg-white hover:bg-slate-50 text-brand-navy text-sm sm:text-base font-heading font-semibold px-6 py-3.5 rounded-md border border-[#D5CFC5] shadow-2xs transition"
+              class="bg-white hover:bg-slate-50 text-brand-navy text-sm sm:text-base font-heading font-semibold px-6 py-3.5 rounded-md border border-[#D5CFC5] shadow-2xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
             >
               Über unsere Arbeit
             </a>
@@ -116,10 +159,13 @@ const coreTopics = [
           <div class="bg-white p-3 rounded-xl border border-[#E5DFD4] shadow-sm">
             <div class="aspect-[4/3] rounded-lg overflow-hidden bg-slate-100 relative">
               <img
-                src="/images/025A02521-scaled.jpg"
+                src={heroImage}
                 alt="Interreligiöse Begegnung und Dialogrunde der GfD BW e.V."
+                width={heroDims.width}
+                height={heroDims.height}
                 class="w-full h-full object-cover"
                 loading="eager"
+                fetchpriority="high"
               />
             </div>
             <div class="pt-3 px-1 text-xs text-[#6B7280] flex items-center justify-between">
@@ -136,20 +182,20 @@ const coreTopics = [
   {nextEvent && (
     <div class="bg-[#F0F5FA] border-b border-[#D8E6F1] py-3.5 px-4 sm:px-8 text-xs sm:text-sm">
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-brand-navy text-white text-[10px] font-semibold uppercase tracking-wider">
+        <div class="flex items-center gap-2 min-w-0 max-w-full">
+          <span class="px-2 py-0.5 rounded bg-brand-navy text-white text-[10px] font-semibold uppercase tracking-wider flex-shrink-0">
             Nächster Termin
           </span>
-          <span class="font-semibold text-brand-navy">
-            {nextEvent.data.date.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })}:
-          </span>
-          <span class="text-[#3D4752] truncate max-w-[320px] sm:max-w-md">
+          <time datetime={nextEvent.data.date.toISOString()} class="font-semibold text-brand-navy flex-shrink-0">
+            {nextEventDateFormatted}:
+          </time>
+          <span class="text-[#3D4752] truncate">
             {nextEvent.data.title}
           </span>
         </div>
         <a
           href={`/veranstaltungen/${nextEvent.slug}`}
-          class="font-semibold text-brand-blue hover:text-brand-navy transition inline-flex items-center gap-1 flex-shrink-0"
+          class="font-semibold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 flex-shrink-0 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
         >
           Details ansehen →
         </a>
@@ -163,10 +209,10 @@ const coreTopics = [
       <span class="text-xs font-semibold tracking-wider text-brand-steel uppercase block">
         Unser Leitmotiv seit 2006
       </span>
-      <blockquote class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-brand-navy leading-snug">
+      <blockquote class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-brand-navy leading-snug text-balance">
         „Den Menschen in den Mittelpunkt stellen und Begegnungen schaffen.“
       </blockquote>
-      <div class="w-12 h-0.5 bg-brand-blue mx-auto"></div>
+      <div class="w-12 h-0.5 bg-brand-blue mx-auto" aria-hidden="true"></div>
       <p class="text-sm sm:text-base text-[#4A5568] leading-relaxed max-w-2xl mx-auto">
         Vorurteile und gesellschaftliche Spannungen lassen sich nicht durch Belehrung abbauen, sondern durch persönliche Begegnung. Wo Menschen miteinander essen, diskutieren, lernen und zuhören, wächst gegenseitiges Vertrauen.
       </p>
@@ -186,7 +232,7 @@ const coreTopics = [
       </div>
       <a
         href="/themen"
-        class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition inline-flex items-center gap-1"
+        class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
       >
         Alle Themenübersichten ansehen →
       </a>
@@ -196,7 +242,7 @@ const coreTopics = [
       {coreTopics.map((topic, index) => (
         <a
           href={topic.href}
-          class={`bg-white rounded-xl border border-[#E5DFD4] overflow-hidden hover:border-brand-navy/40 hover:shadow-md transition flex flex-col group ${
+          class={`bg-white rounded-xl border border-[#E5DFD4] overflow-hidden hover:border-brand-navy/40 hover:shadow-md transition-colors flex flex-col group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 ${
             index === 0 ? 'md:col-span-2 lg:col-span-2' : ''
           }`}
         >
@@ -204,20 +250,22 @@ const coreTopics = [
             <img
               src={topic.image}
               alt={topic.title}
-              class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+              width={topic.dims.width}
+              height={topic.dims.height}
+              class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               loading="lazy"
             />
           </div>
           <div class="p-6 sm:p-8 flex flex-col flex-grow justify-between">
             <div class="space-y-2">
-              <h3 class="font-heading font-bold text-lg sm:text-xl text-brand-navy group-hover:text-brand-blue transition">
+              <h3 class="font-heading font-bold text-lg sm:text-xl text-brand-navy group-hover:text-brand-blue transition-colors">
                 {topic.title}
               </h3>
               <p class="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
                 {topic.desc}
               </p>
             </div>
-            <div class="pt-4 mt-4 border-t border-gray-100 flex items-center text-xs font-semibold text-brand-blue group-hover:text-brand-navy transition">
+            <div class="pt-4 mt-4 border-t border-gray-100 flex items-center text-xs font-semibold text-brand-blue group-hover:text-brand-navy transition-colors">
               Themenbereich erkunden →
             </div>
           </div>
@@ -240,7 +288,7 @@ const coreTopics = [
         </div>
         <a
           href="/veranstaltungen"
-          class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition inline-flex items-center gap-1"
+          class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
         >
           Zum Veranstaltungskalender ({allEvents.length} Termine) →
         </a>
@@ -277,78 +325,39 @@ const coreTopics = [
       </div>
       <a
         href="/projekte"
-        class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition inline-flex items-center gap-1"
+        class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
       >
         Alle Projekte ansehen →
       </a>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <!-- Project 1 -->
-      <div class="bg-white rounded-xl overflow-hidden border border-[#E5DFD4] shadow-2xs hover:shadow-md transition flex flex-col">
-        <div class="h-48 overflow-hidden bg-slate-100">
-          <img
-            src="/images/Ramadan-im-Laendle-Logo-scaled.jpg"
-            alt="Ramadan im Ländle"
-            class="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
-            loading="lazy"
-          />
+      {featuredProjects.map((project) => (
+        <div class="bg-white rounded-xl overflow-hidden border border-[#E5DFD4] shadow-2xs hover:shadow-md transition-shadow flex flex-col">
+          <div class="h-48 overflow-hidden bg-slate-100">
+            <img
+              src={project.image}
+              alt={project.alt}
+              width={project.dims.width}
+              height={project.dims.height}
+              class={`w-full h-full object-cover ${project.imgExtra} hover:scale-103 transition-transform duration-300 motion-reduce:transition-none motion-reduce:hover:scale-100`}
+              loading="lazy"
+            />
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-steel mb-2 block">
+              {project.category}
+            </span>
+            <h3 class="font-heading font-bold text-base text-brand-navy mb-2">{project.title}</h3>
+            <p class="text-xs text-[#4A5568] leading-relaxed mb-4 flex-grow">
+              {project.desc}
+            </p>
+            <a href="/projekte" class="text-xs font-semibold text-brand-blue hover:text-brand-navy transition-colors mt-auto self-start rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+              Projekt ansehen →
+            </a>
+          </div>
         </div>
-        <div class="p-6 flex flex-col flex-grow">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-steel mb-2 block">
-            Interreligiöser Dialog
-          </span>
-          <h3 class="font-heading font-bold text-base text-brand-navy mb-2">Ramadan im Ländle</h3>
-          <p class="text-xs text-[#4A5568] leading-relaxed mb-4 flex-grow">
-            Dezentrale Fastenbrechen-Abende in ganz Baden-Württemberg in Kooperation mit dem Landesnetzwerk Bürgerschaftliches Engagement (LBE BW e.V.).
-          </p>
-          <a href="/projekte" class="text-xs font-semibold text-brand-blue hover:text-brand-navy mt-auto">Projekt ansehen →</a>
-        </div>
-      </div>
-
-      <!-- Project 2 -->
-      <div class="bg-white rounded-xl overflow-hidden border border-[#E5DFD4] shadow-2xs hover:shadow-md transition flex flex-col">
-        <div class="h-48 overflow-hidden bg-slate-100">
-          <img
-            src="/images/lernkreisbibelkoran.jpg"
-            alt="Lernkreis Bibel–Koran"
-            class="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
-            loading="lazy"
-          />
-        </div>
-        <div class="p-6 flex flex-col flex-grow">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-steel mb-2 block">
-            Wissenschaft & Theologie
-          </span>
-          <h3 class="font-heading font-bold text-base text-brand-navy mb-2">Lernkreis Bibel–Koran</h3>
-          <p class="text-xs text-[#4A5568] leading-relaxed mb-4 flex-grow">
-            Theologische Textarbeit zu gemeinsamen prophetischen und ethischen Quellen unter Leitung von Prof. Dr. Karl-Josef Kuschel im Hospitalhof Stuttgart.
-          </p>
-          <a href="/projekte" class="text-xs font-semibold text-brand-blue hover:text-brand-navy mt-auto">Projekt ansehen →</a>
-        </div>
-      </div>
-
-      <!-- Project 3 -->
-      <div class="bg-white rounded-xl overflow-hidden border border-[#E5DFD4] shadow-2xs hover:shadow-md transition flex flex-col">
-        <div class="h-48 overflow-hidden bg-slate-100">
-          <img
-            src="/images/Werbeflyer-Gemeinsam-gegen-Einsam.webp"
-            alt="Circle of Friends – Gemeinsam gegen Einsamkeit"
-            class="w-full h-full object-cover object-top hover:scale-103 transition-transform duration-300"
-            loading="lazy"
-          />
-        </div>
-        <div class="p-6 flex flex-col flex-grow">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-steel mb-2 block">
-            Gesellschaftlicher Zusammenhalt
-          </span>
-          <h3 class="font-heading font-bold text-base text-brand-navy mb-2">Gemeinsam gegen Einsamkeit</h3>
-          <p class="text-xs text-[#4A5568] leading-relaxed mb-4 flex-grow">
-            Offene Begegnungsräume und generationenübergreifende Initiativen im Rahmen der Bundesallianz gegen Einsamkeit (BMFSFJ).
-          </p>
-          <a href="/projekte" class="text-xs font-semibold text-brand-blue hover:text-brand-navy mt-auto">Projekt ansehen →</a>
-        </div>
-      </div>
+      ))}
     </div>
   </section>
 
@@ -366,7 +375,7 @@ const coreTopics = [
         </div>
         <a
           href="/aktuelles"
-          class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition inline-flex items-center gap-1"
+          class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
         >
           Alle Berichte lesen →
         </a>
@@ -394,29 +403,27 @@ const coreTopics = [
         <span class="text-xs font-semibold text-brand-steel uppercase tracking-wider block">
           Netzwerk & Institutionen
         </span>
-        <h3 class="text-lg font-heading font-bold text-brand-navy mt-1">
+        <h2 class="text-lg font-heading font-bold text-brand-navy mt-1">
           Kooperationspartner & Mitgliedschaften
-        </h3>
+        </h2>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-8 items-center justify-items-center opacity-85 hover:opacity-100 transition-opacity">
-        <a href="/ueber-uns/partner" title="BDDI" class="hover:scale-105 transition-transform">
-          <img src="/images/bdd_rgb.png" alt="BDDI" class="h-10 sm:h-12 w-auto max-w-[120px] object-contain" loading="lazy" />
-        </a>
-        <a href="/ueber-uns/partner" title="LBE BW" class="hover:scale-105 transition-transform">
-          <img src="/images/LBE-scaled.jpg" alt="LBE BW" class="h-8 sm:h-10 w-auto max-w-[130px] object-contain" loading="lazy" />
-        </a>
-        <a href="/ueber-uns/partner" title="Hospitalhof Stuttgart" class="hover:scale-105 transition-transform">
-          <img src="/images/logo_hospitalhof_rgb.png" alt="Hospitalhof" class="h-10 sm:h-12 w-auto max-w-[120px] object-contain" loading="lazy" />
-        </a>
-        <a href="/ueber-uns/partner" title="Haus Abraham" class="hover:scale-105 transition-transform">
-          <img src="/images/2017_HausAbraham_LOGO-gelbHintergrund-709-248-3001.jpg" alt="Haus Abraham" class="h-8 sm:h-10 w-auto max-w-[120px] object-contain" loading="lazy" />
-        </a>
-        <a href="/ueber-uns/partner" title="ACK" class="hover:scale-105 transition-transform">
-          <img src="/images/ACK.png" alt="ACK Baden-Württemberg" class="h-8 sm:h-10 w-auto max-w-[110px] object-contain" loading="lazy" />
-        </a>
-        <a href="/ueber-uns/partner" title="Allianz gegen Einsamkeit" class="hover:scale-105 transition-transform">
-          <img src="/images/BMBFSFJ_AllianzGegenEinsamkeit_Dachmarke_Logo_V2_RGB.png" alt="Allianz gegen Einsamkeit" class="h-8 sm:h-10 w-auto max-w-[130px] object-contain" loading="lazy" />
-        </a>
+        {partnerLogos.map((logo) => (
+          <a
+            href="/ueber-uns/partner"
+            title={logo.title}
+            class="hover:scale-105 transition-transform motion-reduce:transition-none motion-reduce:hover:scale-100 rounded-md p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+          >
+            <img
+              src={logo.src}
+              alt={logo.alt}
+              width={logo.dims.width}
+              height={logo.dims.height}
+              class={logo.cls}
+              loading="lazy"
+            />
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -427,7 +434,7 @@ const coreTopics = [
       <span class="text-xs font-semibold tracking-wider text-brand-steel uppercase block">
         Zivilgesellschaftliches Engagement
       </span>
-      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-brand-navy">
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-brand-navy text-balance">
         Möchten Sie den Dialog in Baden-Württemberg mitgestalten?
       </h2>
       <p class="text-sm sm:text-base text-[#4A5568] max-w-2xl mx-auto leading-relaxed">
@@ -437,13 +444,13 @@ const coreTopics = [
         <DonateButton label="Spenden & Fördern" href="/aktiv-werden#spenden" size="lg" />
         <a
           href="/mitglied-werden"
-          class="inline-flex items-center justify-center font-heading font-semibold px-6 py-3.5 text-sm sm:text-base rounded-md border border-[#D5CFC5] bg-white text-brand-navy hover:bg-slate-50 transition"
+          class="inline-flex items-center justify-center font-heading font-semibold px-6 py-3.5 text-sm sm:text-base rounded-md border border-[#D5CFC5] bg-white text-brand-navy hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
         >
           Mitglied werden
         </a>
         <a
           href="/kontakt"
-          class="inline-flex items-center justify-center font-heading font-semibold px-6 py-3.5 text-sm sm:text-base rounded-md text-brand-steel hover:text-brand-navy transition"
+          class="inline-flex items-center justify-center font-heading font-semibold px-6 py-3.5 text-sm sm:text-base rounded-md text-brand-steel hover:text-brand-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
         >
           Kontakt aufnehmen →
         </a>

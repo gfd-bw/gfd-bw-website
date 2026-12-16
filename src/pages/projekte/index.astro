@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import { getImageDimensions } from '../../utils/imageDimensions';
 
 const projects = [
   {
@@ -51,7 +52,7 @@ const projects = [
     desc: 'Regelmäßige Buchbesprechungen zu zeitgenössischer Literatur, Postkolonialismus, Feminismus und gesellschaftlicher Transformation.',
     points: ['Monatliche Treffen in Stuttgart und online', 'Auswahl inspirierender nationaler & internationaler Werke', 'Raum für tiefgehende persönliche Reflexion'],
   },
-];
+].map((p) => ({ ...p, dims: getImageDimensions(p.image) }));
 ---
 
 <BaseLayout title="Aktuelle Projekte" description="Aktuelle Projekte und Initiativen der Gesellschaft für Dialog Baden-Württemberg e.V.">
@@ -62,7 +63,7 @@ const projects = [
     <a
       slot="action"
       href="/projekte/archiv"
-      class="text-sm font-semibold text-brand-navy bg-white hover:bg-slate-50 border border-[#D5CFC5] px-5 py-2.5 rounded-md shadow-xs transition inline-flex items-center gap-1.5"
+      class="text-sm font-semibold text-brand-navy bg-white hover:bg-slate-50 border border-[#D5CFC5] px-5 py-2.5 rounded-md shadow-xs transition-colors inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
     >
       Zum Projektarchiv →
     </a>
@@ -71,12 +72,14 @@ const projects = [
   <div class="max-w-5xl mx-auto px-4 sm:px-8 py-16 space-y-10">
     <div class="grid grid-cols-1 gap-8">
       {projects.map((p) => (
-        <article class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition flex flex-col md:flex-row">
+        <article class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden flex flex-col md:flex-row">
           {p.image && (
             <div class="md:w-72 lg:w-80 flex-shrink-0 bg-slate-50 flex items-center justify-center p-4 border-b md:border-b-0 md:border-r border-gray-100">
               <img
                 src={p.image}
                 alt={p.title}
+                width={p.dims.width}
+                height={p.dims.height}
                 class="w-full h-48 md:h-full max-h-64 object-contain rounded-lg"
                 loading="lazy"
               />
@@ -88,7 +91,7 @@ const projects = [
                 {p.category}
               </span>
               <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
                 {p.status}
               </span>
             </div>
@@ -103,7 +106,7 @@ const projects = [
               <ul class="space-y-1 text-xs text-body-text">
                 {p.points.map((pt) => (
                   <li class="flex items-start gap-2">
-                    <svg class="w-3.5 h-3.5 text-brand-blue flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <svg class="w-3.5 h-3.5 text-brand-blue flex-shrink-0 mt-0.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                     <span>{pt}</span>
                   </li>
                 ))}

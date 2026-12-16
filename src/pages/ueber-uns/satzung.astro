@@ -1,9 +1,197 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+
+const pdfHref = '/downloads/Vereinssatzung-GfDBWeV-2018-2.pdf';
+
+type Item = { n?: string; text?: string; list?: string[]; ordered?: boolean };
+type Section = { id: string; title: string; items: Item[] };
+
+const sections: Section[] = [
+  {
+    id: 'p1',
+    title: '§ 1 Name, Sitz',
+    items: [
+      { n: '1.1', text: 'Der Verein führt den Namen „Gesellschaft für Dialog Baden-Württemberg“ (Kurzform: „GfD BW“) und soll in das Vereinsregister eingetragen werden; nach der Eintragung führt er den Namenszusatz „eingetragener Verein“ – in der abgekürzten Form „e.V.“.' },
+      { n: '1.2', text: 'Der Verein hat seinen Sitz in Stuttgart.' },
+      { n: '1.3', text: 'Das Geschäftsjahr ist das Kalenderjahr.' },
+    ],
+  },
+  {
+    id: 'p2',
+    title: '§ 2 Zweck des Vereins',
+    items: [
+      { n: '2.1', text: 'Der Verein verfolgt das Ziel, ein friedliches Zusammenleben innerhalb der Gesellschaft zwischen Angehörigen von unterschiedlichen Kulturen, Religionen und Nationen zu fördern. Er sieht seine Aufgabe in der Förderung von Dialog zwischen Angehörigen verschiedener Kulturen, Religionen und Nationalitäten, um dadurch den Abbau von Vorurteilen und Intoleranz zu erreichen.' },
+      { n: '2.2', text: 'Die Förderung des Bewusstseins über Gemeinsamkeiten der Individuen, obgleich sie Angehörige verschiedener Religionen, Kulturen und Nationalitäten sind, soll durch eine direkte Völkerverständigung zur Förderung einer internationalen Gesinnung führen.' },
+      { n: '2.3', text: 'Einheimischen und Einwanderern soll durch Studien- und Kulturreisen an Stätten der in der Gesellschaft vertretenen Religionen und Kulturen ermöglicht werden, mit Menschen vor Ort die kulturellen und religiösen Hintergründe ihrer Mitmenschen in der Heimat zu verstehen.' },
+      { n: '2.4', text: 'Die Veranstaltung von Kunstausstellungen und Kulturaustauschprogrammen dienen dem Zweck des visuellen Kennenlernens fremder Kulturen und Religionen anhand ihrer künstlerischen Interpretationen und gleichzeitig der Förderung dieser kulturell fremden Kunst in Deutschland, um ihre weitere Existenz zu unterstützen.' },
+      { n: '2.5', text: 'Die im praktischen Leben vorhandene Ungleichbehandlung von Frauen und Männern innerhalb verschiedener Kulturkreise in der Gesellschaft soll durch Aufklärung und Dialog aufgehoben werden, um die Gleichberechtigung der Geschlechter praktisch durchzusetzen.' },
+      {
+        n: '2.6',
+        text: 'Der Satzungszweck wird durch folgende Tätigkeiten verfolgt:',
+        list: [
+          'Organisation von Vortrags- und Diskussionsveranstaltungen',
+          'Durchführung von Tagungen und Seminarveranstaltungen',
+          'Planung von Studien- und Kulturreisen',
+          'Erstellung und Verbreitung von Arbeitsmaterialien zur Förderung des interkulturellen Dialogs',
+          'Initiierung, Durchführung und Unterstützung von Kulturaustauschprogrammen',
+          'Öffentlichkeitsarbeit über Medien und eigene Publikationen',
+          'Gestaltung und Durchführung von Nachbarschaftsprojekten, u.\u00a0a. gemeinsame Gesprächsabende von Bürgerinnen und Bürgern verschiedenster kultureller Herkunft, um den Dialog zwischen diesen Menschen zu eröffnen',
+          'Veranstaltung von Kunstausstellungen',
+        ],
+      },
+      { n: '2.7', text: 'Studienreisen, Kulturreisen, Kunstausstellungen und Kulturaustauschprogramme dienen keinem wirtschaftlichen Zweck. Sie werden je nach Situation und Anlass angemessen eventuell gemeinsam mit anderen gemeinnützigen Kooperationspartnern durchgeführt.' },
+    ],
+  },
+  {
+    id: 'p3',
+    title: '§ 3 Gemeinnützigkeit',
+    items: [
+      { text: 'Der eingetragene Verein „GfD BW“ verfolgt ausschließlich und unmittelbar gemeinnützige Zwecke im Sinne des Abschnitts „steuerbegünstigte Zwecke“ der Abgabenordnung. Der Verein „GfD BW“ ist selbstlos tätig und verfolgt keine eigenwirtschaftlichen Zwecke.' },
+    ],
+  },
+  {
+    id: 'p4',
+    title: '§ 4 Politische Neutralität',
+    items: [
+      { text: 'Der Verein verfolgt keine politischen Absichten. Er ist politisch neutral. Rechtsgrundlage ist die deutsche Gesetzgebung und Rechtsprechung.' },
+    ],
+  },
+  {
+    id: 'p5',
+    title: '§ 5 Mitgliedschaft',
+    items: [
+      { n: '5.1', text: 'Mitglieder des Vereins können natürliche und/oder juristische Personen werden, die sich bereit erklären, die Vereinszwecke und -ziele aktiv und/oder materiell zu unterstützen. Natürliche Personen können auch im Rahmen von Familienmitgliedschaften Mitglied werden. Bei Minderjährigen erfolgt der jeweilige Antrag auf Familienmitgliedschaft durch einen der erziehungsberechtigten Personen.' },
+      { n: '5.2', text: 'Der Verein besteht aus Fördermitgliedern und ordentlichen Mitgliedern sowie aus Ehrenmitgliedern.' },
+      { n: '5.3', text: 'Die Mitgliedschaft wird auf schriftlichen Antrag durch Beschluss des Vorstandes erworben. Die Bestätigung erfolgt schriftlich. Ablehnende Entscheidungen bedürfen keiner Begründung.' },
+      { n: '5.4', text: 'Der Vorstand kann durch Mehrheitsbeschluss, dem Zweck des Vereins besonders verdient gewordene Persönlichkeiten zu Ehrenmitgliedern ernennen.' },
+    ],
+  },
+  {
+    id: 'p6',
+    title: '§ 6 Rechte und Pflichten der Mitglieder',
+    items: [
+      { n: '6.1', text: 'Mitglieder ab dem 18. Lebensjahr haben das Stimmrecht in der Mitgliederversammlung. Sie haben das Recht, dem Vorstand und der Mitgliederversammlung Anträge zu unterbreiten.' },
+      { n: '6.2', text: 'Fördermitglieder sind in der Mitgliederversammlung nicht stimmberechtigt und können nicht für Vorstandsämter kandidieren bzw. gewählt werden.' },
+      {
+        n: '6.3',
+        text: 'Die Mitglieder sind verpflichtet:',
+        ordered: true,
+        list: [
+          'Die Ziele des Vereins nach besten Kräften zu fördern,',
+          'Das Vereinseigentum schonend und fürsorglich zu behandeln,',
+          'Den eventuellen Vereinsbeitrag zu entrichten.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'p7',
+    title: '§ 7 Beginn und Ende der Mitgliedschaft',
+    items: [
+      { n: '7.1', text: 'Die Aufnahme ist schriftlich beim Vorstand zu beantragen. Über die Aufnahme entscheidet der Vorstand.' },
+      { n: '7.2', text: 'Die Mitgliedschaft endet durch Austritt, Ausschluss oder Tod. Der Austritt eines Mitglieds ist nur zum Monatsende möglich. Er erfolgt durch schriftliche Erklärung gegenüber dem Vorsitzenden unter Einhaltung einer Frist von 21\u00a0Tagen.' },
+      { n: '7.3', text: 'Der Vereinsausschluss erfolgt durch Beschluss des Vorstandes. Wenn ein Mitglied gegen die Ziele und Interessen des Vereins schwer verstoßen hat, die Voraussetzung der Satzung nicht mehr erfüllt, wissentlich falsche Angaben zu seiner oder einer anderen Person macht oder trotz Mahnung mit dem Mitgliedsbeitrag für 3\u00a0Monate ab Fälligkeit im Rückstand bleibt, so kann es durch den Vorstand mit sofortiger Wirkung ausgeschlossen werden.' },
+      { n: '7.4', text: 'Dem Mitglied muss vor der Beschlussfassung Gelegenheit zur Rechtfertigung bzw. Stellungnahme gegeben werden. Gegen den Ausschließungsbeschluss kann innerhalb einer Frist von 30\u00a0Tagen nach Mitteilung des Ausschlusses Berufung eingelegt werden, über den die nächste Mitgliederversammlung entscheidet. Bis zur auf den Ausschluss folgenden Mitgliederversammlung ruhen die weiteren Rechte und Pflichten des Mitglieds.' },
+      { n: '7.5', text: 'Zu Ehrenmitgliedern können Persönlichkeiten durch den Vorstand ernannt werden, die sich in besonderer Weise um die Ziele des Vereins verdient gemacht haben. Ehrenmitglieder haben alle Rechte der Mitglieder, sind jedoch von der Beitragspflicht befreit.' },
+      { n: '7.6', text: 'Mit der Beendigung der Mitgliedschaft erlöschen alle Ansprüche aus dem Mitgliedschaftsverhältnis. Eine Rückgewähr von Beiträgen, Sacheinlagen, Spenden oder sonstigen Forderungen ist ausgeschlossen.' },
+    ],
+  },
+  {
+    id: 'p8',
+    title: '§ 8 Beitrag',
+    items: [
+      { n: '8.1', text: 'Es werden Mitgliedsbeiträge erhoben.' },
+      { n: '8.2', text: 'Außer Beiträgen können Spenden an den Verein geleistet werden, welche zum Vereinszweck Verwendung finden.' },
+      { n: '8.3', text: 'Ehrenmitglieder sind von der Beitragspflicht befreit.' },
+    ],
+  },
+  {
+    id: 'p9',
+    title: '§ 9 Organe des Vereins',
+    items: [
+      {
+        text: 'Organe des Vereins sind:',
+        list: ['Der Vorstand', 'Die Mitgliederversammlung', 'Der Beirat, als beratendes Gremium'],
+      },
+    ],
+  },
+  {
+    id: 'p10',
+    title: '§ 10 Der Vorstand und seine Zuständigkeit, Vereinsgeschäftsführung',
+    items: [
+      { n: '10.1', text: 'Der erweiterte Vorstand des Vereins kann aus bis zu elf Personen bestehen. Um die Gleichberechtigung der Geschlechter zu fördern, kann der Vorstand von einem Vorsitzenden und einer Vorsitzenden gleichberechtigt geführt werden. Der Vorstand besteht gemäß § 26 BGB aus dem Vorstandsvorsitzenden und dem Stellvertreter.' },
+      { n: '10.2', text: 'Der Vorstand wird durch Beschluss der Mitgliederversammlung auf die Dauer von zwei Jahren bestellt. Er bleibt bis zur Neuwahl des nächsten Vorstands im Amt. Das Amt eines Mitglieds des Vorstands endet mit seinem Ausscheiden aus dem Verein. Im Falle des Ausscheidens eines einfachen Vorstandmitgliedes ernennen die Vorstandsmitglieder eine Ersatzperson. Scheidet der Vorsitzende und/oder die Vorsitzende des Vorstandes aus, so ist eine außerordentliche Mitgliederversammlung zu einer Neuwahl einzuberufen.' },
+      { n: '10.3', text: 'Der Vorstand ist für alle Angelegenheiten des Vereins zuständig, soweit sie nicht durch die Satzung anderweitig geregelt sind.' },
+      { n: '10.4', text: 'Der Vorstand kann einen Geschäftsführer ernennen, welcher als Generalbevollmächtigter in Stellvertretung für den Vorstand vertretungsbefugt ist.' },
+    ],
+  },
+  {
+    id: 'p11',
+    title: '§ 11 Mitgliederversammlung',
+    items: [
+      {
+        text: 'Die Mitgliederversammlung findet spätestens alle zwei Jahre statt. Jedes ordentliche Mitglied hat eine Stimme. Das Stimmrecht ist nicht übertragbar. Eine Entscheidung über eine Satzungsänderung oder Auflösung des Vereins bedarf einer Zwei-Drittel-Mehrheit der anwesenden Mitglieder der Mitgliederversammlung. Die Mitgliederversammlung findet erst bei Anwesenheit der Mehrheit der Mitglieder am Versammlungsort statt. Die Mitgliederversammlung ist ausschließlich für folgende Angelegenheiten zuständig:',
+        list: ['Beschlussfassung und Änderung der Satzung', 'Auflösung des Vereins'],
+      },
+      { text: 'Die Mitgliederversammlung wird mindestens einmal in zwei Jahren vom Vorstandsvorsitzenden, bei seiner Verhinderung vom stellvertretenden Vorsitzenden, durch ein formloses Schreiben einberufen. Die Tagesordnung setzt der Vorstand. Die Einberufungsfrist beträgt zwei Wochen. Die Mitgliederversammlung wird vom Vorsitzenden, bei seiner Verhinderung vom stellvertretenden Vorsitzenden geleitet. Protokollführer wird der Schriftführer oder ein weiteres Mitglied des Vorstandes. Die Art der Abstimmung wird vom Versammlungsleiter bestimmt. Falls die Mehrheit der Mitglieder nicht anwesend ist, wird eine zweite Versammlung innerhalb von vier Wochen einberufen, die ohne Rücksicht auf die Zahl der erscheinenden Mitglieder beschlussfähig ist. Stimmenthaltungen gelten als ungültige Stimme. Über die Annahme von Beschlussanträgen entscheidet die Mitgliederversammlung. Durch Beschluss der Mitgliederversammlung kann die vom Vorstand festgelegte Tagesordnung ergänzt werden. Das Versammlungsprotokoll ist vom Versammlungsleiter und dem Protokollführer zu unterschreiben.' },
+    ],
+  },
+  {
+    id: 'p12',
+    title: '§ 12 Berufung der Mitgliederversammlung',
+    items: [
+      { text: 'Die Mitgliederversammlung ist zu berufen' },
+      { n: '12.1', text: 'Wenn es das Interesse des Vereins erfordert, jedoch mindestens' },
+      { n: '12.2', text: 'Einmal in zwei Jahren' },
+      { n: '12.3', text: 'Wenn Vorstandswahlen anstehen,' },
+      { n: '12.4', text: 'Bei Ausscheiden eines Mitgliedes des Vorstands binnen 3\u00a0Monaten' },
+      { n: '12.5', text: 'Wenn ein Drittel der Mitglieder die Berufung schriftlich unter Angabe des Zweckes und der Gründe verlangt.' },
+    ],
+  },
+  {
+    id: 'p13',
+    title: '§ 13 Form der Berufung',
+    items: [
+      { n: '13.1', text: 'Die Mitgliederversammlung ist vom Vorstand schriftlich unter Einhaltung einer Frist von zwei Wochen zu berufen.' },
+      { n: '13.2', text: 'Die Berufung der Versammlung muss den Gegenstand der Beschlussfassung (Tagesordnung) bezeichnen.' },
+      { n: '13.3', text: 'Die Frist beginnt mit dem Tag der Absendung der Einladung an die letzte bekannte Mitgliederanschrift. Teilnahmeberechtigt an der Mitgliederversammlung sind alle ordentlichen Mitglieder.' },
+    ],
+  },
+  {
+    id: 'p14',
+    title: '§ 14 Vermögen',
+    items: [
+      {
+        n: '14.1',
+        text: 'Die erforderlichen Geld- und Sachmittel des Vereins werden beschafft durch:',
+        ordered: true,
+        list: [
+          'Spenden',
+          'Mitgliedsbeiträge',
+          'Zuschüsse der EU, des Bundes, der Länder, der Kommunen und anderer öffentlicher Stellen.',
+          'Einnahmen aus diversen Veranstaltungen.',
+        ],
+      },
+      { n: '14.2', text: 'Alle Beträge, Einnahmen und Mittel des Vereins werden ausschließlich für satzungsmäßige Zwecke verwendet. Die Mitglieder erhalten keine Zuwendung aus Mitteln des Vereins.' },
+      { n: '14.3', text: 'Niemand darf durch Ausgaben, die dem Zweck des Vereins fremd sind, oder durch unverhältnismäßig hohe Vergütung begünstigt werden.' },
+      { n: '14.4', text: 'Spenden können durch den Vorstand abgelehnt werden.' },
+    ],
+  },
+  {
+    id: 'p15',
+    title: '§ 15 Vereinsauflösung',
+    items: [
+      { n: '15.1', text: 'Die Auflösung des Vereins erfolgt durch Beschluss der Mitgliederversammlung, wobei drei Viertel der abgegebenen Stimmen für die Auflösung stimmen müssen. Bei einer Auflösung des Vereins oder des Wegfalls des bisherigen gemeinnützigen Satzungszweckes fällt das Vermögen des Vereins an die Stadt Stuttgart, die es ausschließlich und unmittelbar für gemeinnützige, mildtätige oder kirchliche Zwecke zu verwenden hat.' },
+      { n: '15.2', text: 'Sofern die Mitgliederversammlung nichts anderes beschließt, sind der/die Vorsitzende und der/die stellvertretende Vorsitzende gemeinsam vertretungsberechtigte Liquidatoren.' },
+    ],
+  },
+];
+
+const linkClass = 'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 rounded-sm';
 ---
 
-<BaseLayout title="Vereinssatzung" description="Satzung der Gesellschaft für Dialog Baden-Württemberg e.V.">
+<BaseLayout title="Vereinssatzung" description="Satzung der Gesellschaft für Dialog Baden-Württemberg e.V. (Stand: November 2018) – Wortlaut und PDF-Download.">
   <PageHeader
     title="Vereinssatzung"
     subtitle="Rechtliche Grundlage, gemeinnützige Zwecke und organisatorische Verfassung unseres Vereins."
@@ -12,27 +200,71 @@ import PageHeader from '../../components/PageHeader.astro';
 
   <div class="max-w-5xl mx-auto px-4 sm:px-8 py-16 space-y-8 text-body-text text-sm sm:text-base leading-relaxed">
     <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-xs space-y-4">
-      <h2 class="text-2xl font-bold font-heading text-brand-navy">Gemeinnützigkeit & Vereinszweck</h2>
+      <h2 class="text-2xl font-bold font-heading text-brand-navy">Gemeinnützigkeit &amp; Vereinszweck</h2>
       <p>
-        Die Gesellschaft für Dialog Baden-Württemberg e.V. ist im Vereinsregister des Amtsgerichts Stuttgart unter der Registernummer <strong>VR - 720418</strong> eingetragen und vom zuständigen Finanzamt als gemeinnützig anerkannt.
+        Die Gesellschaft für Dialog Baden-Württemberg e.V. ist im Vereinsregister des Amtsgerichts Stuttgart unter der Registernummer <strong>VR&nbsp;720418</strong> eingetragen und vom zuständigen Finanzamt als gemeinnützig anerkannt.
       </p>
       <p>
-        Zweck des Vereins ist die Förderung der Religion, der Kunst und Kultur, der Jugendhilfe, der Erziehung, Volks- und Berufsbildung einschließlich der Studentenhilfe sowie die Förderung internationaler Gesinnung, der Toleranz auf allen Gebieten der Kultur und des Völkerverständigungsgedankens.
+        Der Verein fördert den Dialog zwischen Angehörigen verschiedener Kulturen, Religionen und Nationalitäten, um Vorurteile und Intoleranz abzubauen (siehe <a href="#p2" class={`font-semibold text-brand-blue hover:text-brand-navy underline ${linkClass}`}>§&nbsp;2</a>).
       </p>
     </div>
 
     <div class="bg-slate-50 border border-gray-200 rounded-xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div>
-        <h3 class="text-lg font-bold font-heading text-brand-navy mb-1">Offizielle Vereinssatzung herunterladen</h3>
-        <p class="text-xs text-body-text">Vollständiger Wortlaut der Satzung in der aktuellen Fassung als PDF.</p>
+        <h2 class="text-lg font-bold font-heading text-brand-navy mb-1">Offizielle Vereinssatzung herunterladen</h2>
+        <p class="text-xs text-body-text">Vollständiger Wortlaut der Satzung, Stand: November&nbsp;2018 (PDF, 6&nbsp;Seiten, ca.&nbsp;93&nbsp;KB).</p>
       </div>
       <a
-        href="#"
-        class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-navy text-white font-heading font-bold text-xs sm:text-sm px-6 py-3 rounded-lg shadow-sm transition flex-shrink-0"
+        href={pdfHref}
+        download
+        class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-navy text-white font-heading font-bold text-xs sm:text-sm px-6 py-3 rounded-lg shadow-sm transition-colors flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
       >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        Satzung (PDF) anfordern
+        <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        Satzung (PDF) herunterladen
       </a>
     </div>
+
+    <nav aria-labelledby="satzung-toc" class="bg-white p-8 rounded-xl border border-gray-100 shadow-xs">
+      <h2 id="satzung-toc" class="text-2xl font-bold font-heading text-brand-navy mb-4">Inhalt</h2>
+      <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-2">
+        {sections.map((s) => (
+          <li>
+            <a href={`#${s.id}`} class={`text-brand-blue hover:text-brand-navy hover:underline ${linkClass}`}>{s.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <article class="bg-white p-8 rounded-xl border border-gray-100 shadow-xs space-y-10" aria-labelledby="satzung-text">
+      <header class="space-y-1">
+        <h2 id="satzung-text" class="text-2xl font-bold font-heading text-brand-navy">Satzung der Gesellschaft für Dialog Baden-Württemberg e.V. (GfD-BW e.V.)</h2>
+        <p class="text-xs">Stand: November&nbsp;2018</p>
+      </header>
+
+      {sections.map((s) => (
+        <section id={s.id} aria-labelledby={`${s.id}-h`} class="space-y-4">
+          <h3 id={`${s.id}-h`} class="text-lg sm:text-xl font-bold font-heading text-brand-navy">{s.title}</h3>
+          {s.items.map((item) => (
+            <div class="space-y-2">
+              <p>
+                {item.n && <span class="font-bold text-brand-navy mr-2">§&nbsp;{item.n}</span>}
+                {item.text}
+              </p>
+              {item.list && (
+                item.ordered ? (
+                  <ol class="list-[lower-alpha] pl-8 space-y-1">
+                    {item.list.map((li) => <li>{li}</li>)}
+                  </ol>
+                ) : (
+                  <ul class="list-disc pl-8 space-y-1">
+                    {item.list.map((li) => <li>{li}</li>)}
+                  </ul>
+                )
+              )}
+            </div>
+          ))}
+        </section>
+      ))}
+    </article>
   </div>
 </BaseLayout>

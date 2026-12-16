@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import { getImageDimensions } from '../../utils/imageDimensions';
 
 export async function getStaticPaths() {
   const events = await getCollection('events');
@@ -18,12 +19,13 @@ interface Props {
 const { event } = Astro.props;
 const { Content } = await event.render();
 
-const dateFormatted = event.data.date.toLocaleDateString('de-DE', {
+const dateFormatted = new Intl.DateTimeFormat('de-DE', {
   weekday: 'long',
   year: 'numeric',
   month: 'long',
   day: 'numeric',
-});
+}).format(event.data.date);
+const imgDims = event.data.image ? getImageDimensions(event.data.image) : null;
 const isOnline = event.data.format === 'online' || event.data.location?.toLowerCase().includes('online') || event.data.location?.toLowerCase().includes('zoom');
 const format = event.data.format || (isOnline ? 'online' : 'praesenz');
 
@@ -119,41 +121,44 @@ const breadcrumbJsonLd = {
         <span class="text-slate-500 font-medium">Format:</span>
         {format === 'online' ? (
           <span class="inline-flex items-center gap-1.5 font-semibold text-sky-900 bg-sky-100/70 border border-sky-300 px-3 py-1 rounded-full">
-            <svg class="w-3.5 h-3.5 text-sky-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <svg class="w-3.5 h-3.5 text-sky-700" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             Virtuelle Veranstaltung (Online)
           </span>
         ) : format === 'hybrid' ? (
           <span class="inline-flex items-center gap-1.5 font-semibold text-amber-950 bg-amber-100/70 border border-amber-300 px-3 py-1 rounded-full">
-            <svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+            <svg class="w-3.5 h-3.5 text-amber-700" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
             Hybride Veranstaltung (Vor Ort & Online)
           </span>
         ) : (
           <span class="inline-flex items-center gap-1.5 font-semibold text-slate-800 bg-[#EFECE6] border border-[#DDD6C9] px-3 py-1 rounded-full">
-            <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            <svg class="w-3.5 h-3.5 text-slate-600" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
             Präsenzveranstaltung (Vor Ort)
           </span>
         )}
       </div>
 
       <div class="text-slate-600 flex items-center gap-2">
-        <svg class="w-4 h-4 text-brand-steel" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        <span>{dateFormatted}</span>
+        <svg class="w-4 h-4 text-brand-steel" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <time datetime={event.data.date.toISOString()}>{dateFormatted}</time>
       </div>
     </div>
 
-    {event.data.image && (
+    {event.data.image && imgDims && (
       <div class="rounded-lg overflow-hidden border border-[#E5DFD5] max-h-[460px] w-full bg-[#FAF8F5] flex items-center justify-center">
         <img
           src={event.data.image}
           alt={event.data.title}
+          width={imgDims.width}
+          height={imgDims.height}
           class="w-full h-full object-contain max-h-[460px]"
           loading="eager"
+          fetchpriority="high"
         />
       </div>
     )}
 
     <!-- Event Body Content -->
-    <div class="bg-white p-8 sm:p-12 rounded-lg border border-[#E5DFD5] shadow-xs prose prose-slate max-w-none prose-headings:font-heading prose-headings:text-brand-navy prose-a:text-brand-steel prose-a:underline hover:prose-a:text-brand-navy">
+    <div class="bg-white p-8 sm:p-12 rounded-lg border border-[#E5DFD5] shadow-xs prose prose-slate max-w-none prose-headings:font-heading prose-headings:text-brand-navy prose-headings:scroll-mt-24 prose-a:text-brand-steel prose-a:underline hover:prose-a:text-brand-navy">
       <Content />
     </div>
 
@@ -164,11 +169,11 @@ const breadcrumbJsonLd = {
         <div class="bg-white p-6 sm:p-8 rounded-lg border border-sky-200/80 shadow-xs space-y-4 md:col-span-1">
           <div class="flex items-center gap-2.5 border-b border-sky-100 pb-3">
             <div class="w-8 h-8 rounded-md bg-sky-100 flex items-center justify-center text-sky-800">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
             </div>
             <div>
               <span class="text-[11px] font-semibold text-sky-800 uppercase tracking-wider block">Online-Teilnahme</span>
-              <h3 class="font-heading font-bold text-base text-brand-navy">Virtueller Raum (Zoom)</h3>
+              <h2 class="font-heading font-bold text-base text-brand-navy">Virtueller Raum (Zoom)</h2>
             </div>
           </div>
 
@@ -182,10 +187,10 @@ const breadcrumbJsonLd = {
                 href={event.data.zoomUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 w-full bg-sky-700 hover:bg-sky-800 text-white font-heading font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-md shadow-xs transition"
+                class="inline-flex items-center justify-center gap-2 w-full bg-sky-700 hover:bg-sky-800 text-white font-heading font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-md shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2"
               >
                 <span>Zoom-Meeting beitreten</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
 
               {(event.data.zoomMeetingId || event.data.zoomPasscode) && (
@@ -193,13 +198,13 @@ const breadcrumbJsonLd = {
                   {event.data.zoomMeetingId && (
                     <div class="flex justify-between">
                       <span class="text-slate-600">Meeting-ID:</span>
-                      <code class="font-mono font-semibold">{event.data.zoomMeetingId}</code>
+                      <code class="font-mono font-semibold" translate="no">{event.data.zoomMeetingId}</code>
                     </div>
                   )}
                   {event.data.zoomPasscode && (
                     <div class="flex justify-between">
                       <span class="text-slate-600">Kenncode:</span>
-                      <code class="font-mono font-semibold">{event.data.zoomPasscode}</code>
+                      <code class="font-mono font-semibold" translate="no">{event.data.zoomPasscode}</code>
                     </div>
                   )}
                 </div>
@@ -212,7 +217,7 @@ const breadcrumbJsonLd = {
               </p>
               <a
                 href={`mailto:info@gfd-bw.org?subject=Zugangslink%20Veranstaltung:%20${encodeURIComponent(event.data.title)}`}
-                class="inline-flex items-center gap-1 text-sky-800 font-semibold hover:underline"
+                class="inline-flex items-center gap-1 text-sky-800 font-semibold hover:underline rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700"
               >
                 Zugangslink per E-Mail anfragen →
               </a>
@@ -229,13 +234,13 @@ const breadcrumbJsonLd = {
         ]}>
           <div class="flex items-center gap-2.5 border-b border-[#F0EBE1] pb-3">
             <div class="w-8 h-8 rounded-md bg-[#F4F0E8] flex items-center justify-center text-brand-navy">
-              <svg class="w-4 h-4 text-brand-steel" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <svg class="w-4 h-4 text-brand-steel" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             </div>
             <div>
               <span class="text-[11px] font-semibold text-brand-steel uppercase tracking-wider block">Veranstaltungsort</span>
-              <h3 class="font-heading font-bold text-base text-brand-navy">
+              <h2 class="font-heading font-bold text-base text-brand-navy">
                 {event.data.location || 'Baden-Württemberg'}
-              </h3>
+              </h2>
             </div>
           </div>
 
@@ -255,9 +260,9 @@ const breadcrumbJsonLd = {
                 href={googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-1.5 bg-[#FAF8F5] hover:bg-[#F2ECE1] text-brand-navy font-semibold px-4 py-2.5 rounded-md border border-[#D5CFC5] shadow-2xs transition"
+                class="inline-flex items-center justify-center gap-1.5 bg-[#FAF8F5] hover:bg-[#F2ECE1] text-brand-navy font-semibold px-4 py-2.5 rounded-md border border-[#D5CFC5] shadow-2xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
               >
-                <svg class="w-3.5 h-3.5 text-brand-steel" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                <svg class="w-3.5 h-3.5 text-brand-steel" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
                 <span>Route planen (Google Maps)</span>
               </a>
 
@@ -266,7 +271,7 @@ const breadcrumbJsonLd = {
                   href={appleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center text-slate-500 hover:text-brand-navy hover:underline px-2 py-1 transition text-[11px]"
+                  class="inline-flex items-center justify-center text-slate-500 hover:text-brand-navy hover:underline px-2 py-1 transition-colors text-[11px] rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
                 >
                   In Apple Maps öffnen ↗
                 </a>
@@ -279,12 +284,12 @@ const breadcrumbJsonLd = {
 
     <!-- Bottom Navigation -->
     <div class="mt-8 pt-6 border-t border-[#E8E2D8] flex justify-between items-center text-xs">
-      <a href="/veranstaltungen" class="font-semibold text-brand-navy hover:text-brand-steel flex items-center gap-1">
+      <a href="/veranstaltungen" class="font-semibold text-brand-navy hover:text-brand-steel transition-colors flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
         <span>← Alle Veranstaltungen</span>
       </a>
       <a
         href={`mailto:info@gfd-bw.org?subject=Rückfrage:%20${encodeURIComponent(event.data.title)}`}
-        class="font-semibold text-brand-steel hover:text-brand-navy flex items-center gap-1"
+        class="font-semibold text-brand-steel hover:text-brand-navy transition-colors flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
       >
         <span>Frage zu diesem Event stellen →</span>
       </a>

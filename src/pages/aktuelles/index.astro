@@ -15,17 +15,27 @@ const sortedPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.
   />
 
   <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {sortedPosts.map((post) => (
-        <PostCard
-          title={post.data.title}
-          date={post.data.date}
-          slug={post.slug}
-          categories={post.data.categories}
-          description={post.data.description}
-          image={post.data.image}
-        />
-      ))}
-    </div>
+    {sortedPosts.length > 0 ? (
+      <>
+        <h2 class="sr-only">Alle Beiträge ({sortedPosts.length})</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {sortedPosts.map((post) => (
+          <PostCard
+            title={post.data.title}
+            date={post.data.date}
+            slug={post.slug}
+            categories={post.data.categories}
+            description={post.data.description}
+            image={post.data.image}
+          />
+        ))}
+        </div>
+      </>
+    ) : (
+      <div class="bg-white p-8 sm:p-12 rounded-xl border border-gray-100 shadow-xs text-center space-y-2">
+        <h2 class="font-heading font-bold text-lg text-brand-navy">Derzeit liegen keine Beiträge vor</h2>
+        <p class="text-xs sm:text-sm text-body-text">Neue Berichte und Pressemitteilungen erscheinen in Kürze an dieser Stelle.</p>
+      </div>
+    )}
   </div>
 </BaseLayout>

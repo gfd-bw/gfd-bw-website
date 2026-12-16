@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import { getImageDimensions } from '../../utils/imageDimensions';
 
 const memberships = [
   {
@@ -21,7 +22,7 @@ const memberships = [
     logo: '/images/BMBFSFJ_AllianzGegenEinsamkeit_Dachmarke_Logo_V2_RGB.png',
     description: 'Offizieller Partner der Regierungsinitiative gegen Einsamkeit und soziale Isolation in der Gesellschaft.',
   },
-];
+].map((m) => ({ ...m, dims: getImageDimensions(m.logo) }));
 
 const partners = [
   {
@@ -84,7 +85,7 @@ const partners = [
     logo: '/images/Stuttgarter-Lehrhaus.png',
     description: 'Forum für interreligiösen Dialog, Philosophie und theologische Studien in Stuttgart.',
   },
-];
+].map((p) => ({ ...p, dims: getImageDimensions(p.logo) }));
 ---
 
 <BaseLayout title="Partnerorganisationen" description="Kooperationen und Netzwerkpartner der Gesellschaft für Dialog Baden-Württemberg e.V.">
@@ -109,12 +110,14 @@ const partners = [
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {memberships.map((m) => (
-          <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-xs hover:border-brand-blue hover:shadow-md transition flex flex-col">
+          <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-xs flex flex-col">
             <div class="h-20 flex items-center justify-center p-2 mb-4 bg-slate-50/60 rounded-lg">
               <img
                 src={m.logo}
                 alt={m.name}
-                class="max-h-16 max-w-full object-contain"
+                width={m.dims.width}
+                height={m.dims.height}
+                class="max-h-16 max-w-full w-auto h-auto object-contain"
                 loading="lazy"
               />
             </div>
@@ -137,12 +140,14 @@ const partners = [
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {partners.map((p) => (
-          <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-xs hover:border-brand-blue hover:shadow-md transition flex flex-col">
+          <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-xs flex flex-col">
             <div class="h-20 flex items-center justify-center p-2 mb-4 bg-slate-50/60 rounded-lg">
               <img
                 src={p.logo}
                 alt={p.name}
-                class="max-h-16 max-w-full object-contain"
+                width={p.dims.width}
+                height={p.dims.height}
+                class="max-h-16 max-w-full w-auto h-auto object-contain"
                 loading="lazy"
               />
             </div>

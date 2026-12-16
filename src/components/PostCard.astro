@@ -1,4 +1,6 @@
 ---
+import { getImageDimensions } from '../utils/imageDimensions';
+
 interface Props {
   title: string;
   date: Date;
@@ -10,20 +12,23 @@ interface Props {
 
 const { title, date, slug, categories = [], description, image } = Astro.props;
 
-const dateFormatted = date.toLocaleDateString('de-DE', {
+const dateFormatted = new Intl.DateTimeFormat('de-DE', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
-});
+}).format(date);
+const imgDims = image ? getImageDimensions(image) : null;
 ---
 
-<article class="bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel/50 transition-all flex flex-col overflow-hidden h-full group hover:shadow-xs">
-  {image && (
+<article class="bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel/50 transition-colors flex flex-col overflow-hidden h-full group hover:shadow-xs">
+  {image && imgDims && (
     <div class="h-44 w-full overflow-hidden bg-[#F3EFE9] relative border-b border-[#EBE5DC]">
       <img
         src={image}
         alt={title}
-        class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+        width={imgDims.width}
+        height={imgDims.height}
+        class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         loading="lazy"
       />
     </div>
@@ -34,15 +39,15 @@ const dateFormatted = date.toLocaleDateString('de-DE', {
       <time datetime={date.toISOString()}>{dateFormatted}</time>
       {categories.length > 0 && (
         <>
-          <span class="text-slate-300">•</span>
+          <span class="text-slate-300" aria-hidden="true">•</span>
           <span class="text-brand-steel font-medium">{categories.join(', ')}</span>
         </>
       )}
     </div>
 
     <!-- Title -->
-    <h3 class="font-heading font-bold text-base sm:text-lg text-brand-navy leading-snug mb-2.5 group-hover:text-brand-steel transition">
-      <a href={`/aktuelles/${slug}`}>
+    <h3 class="font-heading font-bold text-base sm:text-lg text-brand-navy leading-snug mb-2.5 group-hover:text-brand-steel transition-colors">
+      <a href={`/aktuelles/${slug}`} class="rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
         {title}
       </a>
     </h3>
@@ -58,10 +63,10 @@ const dateFormatted = date.toLocaleDateString('de-DE', {
     <div class="pt-3 border-t border-[#EFECE6] mt-auto">
       <a
         href={`/aktuelles/${slug}`}
-        class="inline-flex items-center text-xs font-semibold text-brand-navy group-hover:text-brand-steel transition gap-1.5"
+        class="inline-flex items-center text-xs font-semibold text-brand-navy group-hover:text-brand-steel transition-colors gap-1.5 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
       >
         <span>Beitrag lesen</span>
-        <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
       </a>
     </div>
   </div>

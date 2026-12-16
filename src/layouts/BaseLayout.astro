@@ -110,10 +110,11 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="de" class="scroll-smooth">
+<html lang="de" class="motion-safe:scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAF8F5" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
@@ -143,8 +144,14 @@ const structuredData = {
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body class="bg-body-bg text-body-text font-body min-h-screen flex flex-col antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-brand-navy focus:text-white focus:font-heading focus:font-semibold focus:text-sm focus:px-4 focus:py-2.5 focus:rounded-md focus:shadow-lg focus-visible:ring-2 focus-visible:ring-brand-light"
+    >
+      Zum Hauptinhalt springen
+    </a>
     <Header />
-    <main class="flex-grow">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
       <slot />
     </main>
     <Footer />

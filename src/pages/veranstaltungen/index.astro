@@ -26,7 +26,7 @@ const recentPast = pastEvents.slice(0, 6);
     <a
       slot="action"
       href="/veranstaltungen/archiv"
-      class="text-sm font-semibold text-brand-navy bg-white hover:bg-slate-50 border border-[#D5CFC5] px-5 py-2.5 rounded-md shadow-xs transition inline-flex items-center gap-1.5"
+      class="text-sm font-semibold text-brand-navy bg-white hover:bg-slate-50 border border-[#D5CFC5] px-5 py-2.5 rounded-md shadow-xs transition-colors inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
     >
       Zum Veranstaltungsarchiv ({allEvents.length}) →
     </a>
@@ -34,17 +34,17 @@ const recentPast = pastEvents.slice(0, 6);
 
   <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16 space-y-16">
     <!-- Upcoming Events Section -->
-    {upcoming.length > 0 && (
-      <div>
-        <div class="flex items-center justify-between mb-6">
-          <div>
-            <span class="text-xs font-semibold text-brand-blue uppercase tracking-wider block mb-1">Vormerken & Teilnehmen</span>
-            <h2 class="text-xl sm:text-2xl font-bold font-heading text-brand-navy">
-              Anstehende Termine ({upcoming.length})
-            </h2>
-          </div>
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs font-semibold text-brand-blue uppercase tracking-wider block mb-1">Vormerken & Teilnehmen</span>
+          <h2 class="text-xl sm:text-2xl font-bold font-heading text-brand-navy">
+            Anstehende Termine ({upcoming.length})
+          </h2>
         </div>
+      </div>
 
+      {upcoming.length > 0 ? (
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {upcoming.map((evt) => (
             <EventCard
@@ -60,12 +60,25 @@ const recentPast = pastEvents.slice(0, 6);
             />
           ))}
         </div>
-      </div>
-    )}
+      ) : (
+        <div class="bg-white p-8 rounded-xl border border-[#E5DFD5] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p class="font-heading font-semibold text-sm sm:text-base text-brand-navy">Aktuell werden neue Termine vorbereitet.</p>
+            <p class="text-xs sm:text-sm text-body-text">Abonnieren Sie unseren Newsletter, um Einladungen zu kommenden Veranstaltungen rechtzeitig zu erhalten.</p>
+          </div>
+          <a
+            href="/newsletter"
+            class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors flex-shrink-0 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+          >
+            Newsletter abonnieren →
+          </a>
+        </div>
+      )}
+    </div>
 
     <!-- Recent Past Highlights -->
     <div>
-      <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
         <div>
           <span class="text-xs font-semibold text-brand-steel uppercase tracking-wider block mb-1">Rückblick</span>
           <h2 class="text-xl sm:text-2xl font-bold font-heading text-brand-navy">
@@ -74,7 +87,7 @@ const recentPast = pastEvents.slice(0, 6);
         </div>
         <a
           href="/veranstaltungen/archiv"
-          class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition inline-flex items-center gap-1"
+          class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
         >
           Alle {pastEvents.length} vergangenen Events im Archiv →
         </a>
@@ -100,14 +113,14 @@ const recentPast = pastEvents.slice(0, 6);
     <!-- Quick Note / Registration info -->
     <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="space-y-1">
-        <h3 class="font-heading font-bold text-base sm:text-lg text-brand-navy">Möchten Sie eine Veranstaltung vorschlagen oder mitwirken?</h3>
+        <h2 class="font-heading font-bold text-base sm:text-lg text-brand-navy">Möchten Sie eine Veranstaltung vorschlagen oder mitwirken?</h2>
         <p class="text-xs sm:text-sm text-body-text">
           Wir unterstützen Kooperationen mit Schulen, Kirchen, Moscheegemeinden und zivilgesellschaftlichen Trägern.
         </p>
       </div>
       <a
         href="/kontakt"
-        class="bg-brand-blue hover:bg-brand-navy text-white text-xs sm:text-sm font-heading font-bold px-6 py-3 rounded-lg shadow-sm transition flex-shrink-0"
+        class="bg-brand-blue hover:bg-brand-navy text-white text-xs sm:text-sm font-heading font-bold px-6 py-3 rounded-lg shadow-sm transition-colors flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
       >
         Kontakt aufnehmen
       </a>

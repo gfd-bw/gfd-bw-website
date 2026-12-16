@@ -16,19 +16,22 @@ const sorted = allEvents.sort((a, b) => b.data.date.getTime() - a.data.date.getT
   />
 
   <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16">
+    <h2 class="sr-only">Alle archivierten Veranstaltungen ({sorted.length})</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {sorted.map((evt) => (
-        <EventCard
-          title={evt.data.title}
-          date={evt.data.date}
-          slug={evt.slug}
-          location={evt.data.location}
-          format={evt.data.format}
-          description={evt.data.description}
-          categories={evt.data.categories}
-          past={true}
-          image={evt.data.image}
-        />
+        <div class="cv-auto h-full">
+          <EventCard
+            title={evt.data.title}
+            date={evt.data.date}
+            slug={evt.slug}
+            location={evt.data.location}
+            format={evt.data.format}
+            description={evt.data.description}
+            categories={evt.data.categories}
+            past={true}
+            image={evt.data.image}
+          />
+        </div>
       ))}
     </div>
   </div>

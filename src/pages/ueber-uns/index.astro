@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import { getImageDimensions } from '../../utils/imageDimensions';
+
+const heroSrc = '/images/Luftaufnahme_vom_Birkenkopf_in_Stuttgart-scaled.jpg';
+const heroDims = getImageDimensions(heroSrc);
 ---
 
 <BaseLayout title="Über uns" description="Unsere Ziele, Vision und unser Engagement – Gesellschaft für Dialog Baden-Württemberg e.V.">
@@ -14,10 +18,13 @@ import PageHeader from '../../components/PageHeader.astro';
     <!-- Hero Photo -->
     <div class="rounded-lg overflow-hidden border border-[#E5DFD5] h-64 sm:h-80 md:h-96 w-full shadow-xs">
       <img
-        src="/images/Luftaufnahme_vom_Birkenkopf_in_Stuttgart-scaled.jpg"
+        src={heroSrc}
         alt="Blick auf Stuttgart – Heimat der Gesellschaft für Dialog Baden-Württemberg"
+        width={heroDims.width}
+        height={heroDims.height}
         class="w-full h-full object-cover"
         loading="eager"
+        fetchpriority="high"
       />
     </div>
 
@@ -51,35 +58,35 @@ import PageHeader from '../../components/PageHeader.astro';
 
     <!-- Subpage Navigation Cards -->
     <section class="pt-2">
-      <h3 class="text-xl font-bold font-heading text-brand-navy mb-6">Weitere Informationen über die GfD BW</h3>
+      <h2 class="text-xl font-bold font-heading text-brand-navy mb-6">Weitere Informationen über die GfD BW</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <a href="/ueber-uns/vorstand" class="p-6 bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel transition group">
-          <h4 class="font-heading font-bold text-base text-brand-navy group-hover:text-brand-steel mb-2">Der Vorstand</h4>
+        <a href="/ueber-uns/vorstand" class="p-6 bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
+          <h3 class="font-heading font-bold text-base text-brand-navy group-hover:text-brand-steel transition-colors mb-2">Der Vorstand</h3>
           <p class="text-xs text-slate-600">Lernen Sie die Vorstandsmitglieder und die Geschäftsführung unseres Vereins kennen.</p>
         </a>
 
-        <a href="/ueber-uns/ziele" class="p-6 bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel transition group">
-          <h4 class="font-heading font-bold text-base text-brand-navy group-hover:text-brand-steel mb-2">Unsere Ziele</h4>
+        <a href="/ueber-uns/ziele" class="p-6 bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
+          <h3 class="font-heading font-bold text-base text-brand-navy group-hover:text-brand-steel transition-colors mb-2">Unsere Ziele</h3>
           <p class="text-xs text-slate-600">Ausführliche Erläuterung unserer Satzungsziele, Prinzipien und Leitlinien.</p>
         </a>
 
-        <a href="/ueber-uns/hizmet-bewegung" class="p-6 bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel transition group">
-          <h4 class="font-heading font-bold text-base text-brand-navy group-hover:text-brand-steel mb-2">Hizmet-Bewegung</h4>
+        <a href="/ueber-uns/hizmet-bewegung" class="p-6 bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
+          <h3 class="font-heading font-bold text-base text-brand-navy group-hover:text-brand-steel transition-colors mb-2">Hizmet-Bewegung</h3>
           <p class="text-xs text-slate-600">Hintergründe zu den weltanschaulichen und philosophischen Wurzeln unserer Dialogarbeit.</p>
         </a>
 
-        <a href="/ueber-uns/partner" class="p-6 bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel transition group">
-          <h4 class="font-heading font-bold text-base text-brand-navy group-hover:text-brand-steel mb-2">Partnerorganisationen</h4>
+        <a href="/ueber-uns/partner" class="p-6 bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
+          <h3 class="font-heading font-bold text-base text-brand-navy group-hover:text-brand-steel transition-colors mb-2">Partnerorganisationen</h3>
           <p class="text-xs text-slate-600">Unsere Kooperationspartner aus Kirchen, Staat, Wissenschaft und Zivilgesellschaft.</p>
         </a>
 
-        <a href="/ueber-uns/satzung" class="p-6 bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel transition group">
-          <h4 class="font-heading font-bold text-base text-brand-navy group-hover:text-brand-steel mb-2">Vereinssatzung</h4>
+        <a href="/ueber-uns/satzung" class="p-6 bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
+          <h3 class="font-heading font-bold text-base text-brand-navy group-hover:text-brand-steel transition-colors mb-2">Vereinssatzung</h3>
           <p class="text-xs text-slate-600">Die rechtliche Grundlage unseres gemeinnützigen Vereins als Download und Einblick.</p>
         </a>
 
-        <a href="/kontakt" class="p-6 bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel transition group">
-          <h4 class="font-heading font-bold text-base text-brand-navy group-hover:text-brand-steel mb-2">Kontakt & Standorte</h4>
+        <a href="/kontakt" class="p-6 bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
+          <h3 class="font-heading font-bold text-base text-brand-navy group-hover:text-brand-steel transition-colors mb-2">Kontakt & Standorte</h3>
           <p class="text-xs text-slate-600">Ansprechpartner, Geschäftsstellen in Stuttgart und Mannheim sowie Öffnungszeiten.</p>
         </a>
       </div>

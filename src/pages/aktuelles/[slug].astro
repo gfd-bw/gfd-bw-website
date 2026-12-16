@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import { getImageDimensions } from '../../utils/imageDimensions';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -18,11 +19,12 @@ interface Props {
 const { post } = Astro.props;
 const { Content } = await post.render();
 
-const dateFormatted = post.data.date.toLocaleDateString('de-DE', {
+const dateFormatted = new Intl.DateTimeFormat('de-DE', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
-});
+}).format(post.data.date);
+const imgDims = post.data.image ? getImageDimensions(post.data.image) : null;
 const siteUrl = 'https://gfd-bw.org';
 const postUrl = `${siteUrl}/aktuelles/${post.slug}`;
 const imageUrl = post.data.image ? `${siteUrl}${post.data.image.startsWith('/') ? post.data.image : '/' + post.data.image}` : undefined;
@@ -87,24 +89,27 @@ const breadcrumbJsonLd = {
   />
 
   <article class="max-w-4xl mx-auto px-4 sm:px-8 py-16 space-y-8">
-    {post.data.image && (
+    {post.data.image && imgDims && (
       <div class="rounded-xl overflow-hidden shadow-sm max-h-[460px] w-full bg-slate-50 flex items-center justify-center">
         <img
           src={post.data.image}
           alt={post.data.title}
+          width={imgDims.width}
+          height={imgDims.height}
           class="w-full h-full object-contain max-h-[460px]"
           loading="eager"
+          fetchpriority="high"
         />
       </div>
     )}
 
-    <div class="bg-white p-8 sm:p-12 rounded-xl border border-gray-100 shadow-sm prose prose-slate max-w-none prose-headings:font-heading prose-headings:text-brand-navy prose-a:text-brand-blue">
+    <div class="bg-white p-8 sm:p-12 rounded-xl border border-gray-100 shadow-sm prose prose-slate max-w-none prose-headings:font-heading prose-headings:text-brand-navy prose-headings:scroll-mt-24 prose-a:text-brand-blue">
       <Content />
     </div>
 
     <div class="mt-8 pt-6 border-t border-gray-200 flex justify-between items-center text-xs">
-      <a href="/aktuelles" class="font-semibold text-brand-blue hover:text-brand-navy">← Alle Beiträge</a>
-      <a href="/kontakt" class="font-semibold text-brand-blue hover:text-brand-navy">Presseanfrage stellen →</a>
+      <a href="/aktuelles" class="font-semibold text-brand-blue hover:text-brand-navy transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">← Alle Beiträge</a>
+      <a href="/kontakt" class="font-semibold text-brand-blue hover:text-brand-navy transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">Presseanfrage stellen →</a>
     </div>
   </article>
 </BaseLayout>
