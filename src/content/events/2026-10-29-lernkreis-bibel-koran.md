@@ -1,15 +1,13 @@
 ---
-title: "Lernkreis \"Bibel-Koran\""
+title: "Lernkreis „Bibel-Koran“: „Entfeindung“ – Eine Schlüsselkategorie des Dialogs"
 date: 2026-10-29
 location: "Stiftung Stuttgarter Lehrhaus"
-address: "Calwer Str. 36, 70173 Stuttgart"
+address: "Rosenbergstr. 192, 70193 Stuttgart"
 format: "hybrid"
-zoomUrl: "https://zoom.us/j/82415082026"
-zoomMeetingId: "824 1508 2026"
-zoomPasscode: "dialog"
-description: "Auch in diesem Jahr laden das Stuttgarter Lehrhaus und die Gesellschaft für Dialog Baden-Württemberg wieder zum Lernkreis „Bibel–Koran\" mit Prof. Dr. Karl-Josef Kuschel ein (Präsenz & Online via Zoom)."
-categories: []
-past: false
+registrationUrl: "mailto:info@stuttgarter-lehrhaus.de?subject=Anmeldung%20Lernkreis%20Bibel-Koran"
+description: "Auch in diesem Jahr laden das Stuttgarter Lehrhaus und die Gesellschaft für Dialog Baden-Württemberg wieder zum Lernkreis „Bibel–Koran“ mit Prof. Dr. Karl-Josef Kuschel ein (Präsenz & Online via Zoom)."
+categories: ["Interreligiöser Dialog"]
+past: true
 image: "/images/lernkreisbibelkoran.jpg"
 ---
 

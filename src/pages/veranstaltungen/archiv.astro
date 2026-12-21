@@ -3,36 +3,71 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventCard from '../../components/EventCard.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { getCollection } from 'astro:content';
+import { getEventEndTimestamp, isEventPast } from '../../utils/events';
 
 const allEvents = await getCollection('events');
-const sorted = allEvents.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const nowMs = Date.now();
+const sorted = [...allEvents].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const initialPastCount = sorted.filter((e) => isEventPast(e, nowMs)).length;
 ---
 
 <BaseLayout title="Veranstaltungsarchiv" description="Archiv aller vergangenen Veranstaltungen der Gesellschaft für Dialog Baden-Württemberg e.V.">
   <PageHeader
     title="Veranstaltungsarchiv"
-    subtitle={`Chronologische Dokumentation aller ${allEvents.length} bisherigen Veranstaltungen, Dialogforen und Begegnungsabende seit 2018.`}
+    subtitle={`Chronologische Dokumentation aller ${initialPastCount} bisherigen Veranstaltungen, Dialogforen und Begegnungsabende seit 2018.`}
     backLink={{ href: '/veranstaltungen', label: 'Zu den aktuellen Terminen' }}
   />
 
   <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16">
-    <h2 class="sr-only">Alle archivierten Veranstaltungen ({sorted.length})</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {sorted.map((evt) => (
-        <div class="cv-auto h-full">
-          <EventCard
-            title={evt.data.title}
-            date={evt.data.date}
-            slug={evt.slug}
-            location={evt.data.location}
-            format={evt.data.format}
-            description={evt.data.description}
-            categories={evt.data.categories}
-            past={true}
-            image={evt.data.image}
-          />
-        </div>
-      ))}
+    <h2 class="sr-only">Alle archivierten Veranstaltungen (<span id="archive-sr-count">{initialPastCount}</span>)</h2>
+    <div id="archive-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {sorted.map((evt) => {
+        const pastAtBuild = isEventPast(evt, nowMs);
+        const cutoffMs = getEventEndTimestamp(evt);
+        return (
+          <div
+            data-archive-item
+            data-archive-upcoming={pastAtBuild ? undefined : 'true'}
+            data-event-end={pastAtBuild ? undefined : String(cutoffMs)}
+            class={`cv-auto h-full ${pastAtBuild ? '' : 'hidden'}`}
+          >
+            <EventCard
+              title={evt.data.title}
+              date={evt.data.date}
+              slug={evt.slug}
+              location={evt.data.location}
+              format={evt.data.format}
+              description={evt.data.description}
+              categories={evt.data.categories}
+              past={true}
+              image={evt.data.image}
+            />
+          </div>
+        );
+      })}
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  const now = Date.now();
+  const pendingArchiveItems = document.querySelectorAll<HTMLElement>('[data-archive-upcoming="true"]');
+  let newlyArchived = 0;
+
+  for (const item of pendingArchiveItems) {
+    const cutoff = Number(item.dataset.eventEnd);
+    if (Number.isFinite(cutoff) && now > cutoff) {
+      item.classList.remove('hidden');
+      item.removeAttribute('data-archive-upcoming');
+      newlyArchived++;
+    }
+  }
+
+  if (newlyArchived > 0) {
+    const srCount = document.getElementById('archive-sr-count');
+    if (srCount) {
+      const prev = Number(srCount.textContent) || 0;
+      srCount.textContent = String(prev + newlyArchived);
+    }
+  }
+</script>

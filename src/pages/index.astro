@@ -5,23 +5,24 @@ import PostCard from '../components/PostCard.astro';
 import DonateButton from '../components/DonateButton.astro';
 import { getCollection } from 'astro:content';
 import { getImageDimensions } from '../utils/imageDimensions';
+import { getEventEndTimestamp, isEventPast, partitionEvents } from '../utils/events';
 
 const allEvents = await getCollection('events');
-const upcomingEvents = allEvents
-  .filter((e) => !e.data.past)
-  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+const nowMs = Date.now();
+const { upcoming: upcomingEvents, past: pastEvents } = partitionEvents(allEvents, nowMs);
 
-const pastEvents = allEvents
-  .filter((e) => e.data.past)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+// Include all upcoming + top 3 past so client live-check can keep 3 slots filled if events expire
+const homepageCandidates = [...upcomingEvents, ...pastEvents.slice(0, 3)];
 
-// Homepage shows upcoming events first, filled up to 3 with latest past events
-const featuredEvents = [...upcomingEvents, ...pastEvents].slice(0, 3);
-
-const nextEvent = upcomingEvents.length > 0 ? upcomingEvents[0] : null;
-const nextEventDateFormatted = nextEvent
-  ? new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }).format(nextEvent.data.date)
-  : '';
+const dateLongFmt = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const upcomingBannerItems = upcomingEvents.map((evt) => ({
+  title: evt.data.title,
+  slug: evt.slug,
+  dateIso: evt.data.date.toISOString(),
+  dateFormatted: dateLongFmt.format(evt.data.date),
+  cutoffMs: getEventEndTimestamp(evt),
+}));
+const nextEvent = upcomingBannerItems[0] ?? null;
 
 const allPosts = await getCollection('posts');
 const recentPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
@@ -180,20 +181,25 @@ const partnerLogos = [
 
   <!-- Live Notice: Next Upcoming Event -->
   {nextEvent && (
-    <div class="bg-[#F0F5FA] border-b border-[#D8E6F1] py-3.5 px-4 sm:px-8 text-xs sm:text-sm">
+    <div
+      id="next-event-banner"
+      data-upcoming-events={JSON.stringify(upcomingBannerItems)}
+      class="bg-[#F0F5FA] border-b border-[#D8E6F1] py-3.5 px-4 sm:px-8 text-xs sm:text-sm"
+    >
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0 max-w-full">
           <span class="px-2 py-0.5 rounded bg-brand-navy text-white text-[10px] font-semibold uppercase tracking-wider flex-shrink-0">
             Nächster Termin
           </span>
-          <time datetime={nextEvent.data.date.toISOString()} class="font-semibold text-brand-navy flex-shrink-0">
-            {nextEventDateFormatted}:
+          <time id="next-event-time" datetime={nextEvent.dateIso} class="font-semibold text-brand-navy flex-shrink-0">
+            {nextEvent.dateFormatted}:
           </time>
-          <span class="text-[#3D4752] truncate">
-            {nextEvent.data.title}
+          <span id="next-event-title" class="text-[#3D4752] truncate">
+            {nextEvent.title}
           </span>
         </div>
         <a
+          id="next-event-link"
           href={`/veranstaltungen/${nextEvent.slug}`}
           class="font-semibold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 flex-shrink-0 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
         >
@@ -294,19 +300,22 @@ const partnerLogos = [
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {featuredEvents.map((evt) => (
-          <EventCard
-            title={evt.data.title}
-            date={evt.data.date}
-            slug={evt.slug}
-            location={evt.data.location}
-            format={evt.data.format}
-            description={evt.data.description}
-            categories={evt.data.categories}
-            past={evt.data.past}
-            image={evt.data.image}
-          />
+      <div id="home-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {homepageCandidates.map((evt, idx) => (
+          <div data-home-event-slot class={`h-full ${idx >= 3 ? 'hidden' : ''}`}>
+            <EventCard
+              title={evt.data.title}
+              date={evt.data.date}
+              slug={evt.slug}
+              location={evt.data.location}
+              format={evt.data.format}
+              description={evt.data.description}
+              categories={evt.data.categories}
+              past={isEventPast(evt, nowMs)}
+              image={evt.data.image}
+              cutoffMs={getEventEndTimestamp(evt)}
+            />
+          </div>
         ))}
       </div>
     </div>
@@ -458,3 +467,80 @@ const partnerLogos = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const now = Date.now();
+
+  // 1. Live-update "Nächster Termin" banner
+  const banner = document.getElementById('next-event-banner');
+  if (banner) {
+    try {
+      const items = JSON.parse(banner.dataset.upcomingEvents || '[]') as Array<{
+        title: string;
+        slug: string;
+        dateIso: string;
+        dateFormatted: string;
+        cutoffMs: number;
+      }>;
+      const activeNext = items.find((item) => now <= item.cutoffMs);
+      if (!activeNext) {
+        banner.classList.add('hidden');
+      } else if (activeNext !== items[0]) {
+        const timeEl = document.getElementById('next-event-time');
+        const titleEl = document.getElementById('next-event-title');
+        const linkEl = document.getElementById('next-event-link') as HTMLAnchorElement | null;
+        if (timeEl) {
+          timeEl.setAttribute('datetime', activeNext.dateIso);
+          timeEl.textContent = `${activeNext.dateFormatted}:`;
+        }
+        if (titleEl) {
+          titleEl.textContent = activeNext.title;
+        }
+        if (linkEl) {
+          linkEl.href = `/veranstaltungen/${activeNext.slug}`;
+        }
+      }
+    } catch {
+      // Ignore malformed attribute
+    }
+  }
+
+  // 2. Live-update 3-card featured events grid
+  const homeGrid = document.getElementById('home-events-grid');
+  if (homeGrid) {
+    const slots = Array.from(homeGrid.querySelectorAll<HTMLElement>('[data-home-event-slot]'));
+    let anyExpired = false;
+
+    for (const slot of slots) {
+      const card = slot.querySelector<HTMLElement>('[data-event-card]');
+      if (!card) continue;
+      if (card.dataset.eventPast === 'false') {
+        const cutoff = Number(card.dataset.eventEnd);
+        if (Number.isFinite(cutoff) && now > cutoff) {
+          card.dataset.eventPast = 'true';
+          card.querySelector('[data-past-badge]')?.classList.remove('hidden');
+          anyExpired = true;
+        }
+      }
+    }
+
+    if (anyExpired) {
+      // Re-order: upcoming ascending first, then past descending
+      slots.sort((slotA, slotB) => {
+        const cardA = slotA.querySelector<HTMLElement>('[data-event-card]');
+        const cardB = slotB.querySelector<HTMLElement>('[data-event-card]');
+        const pastA = cardA?.dataset.eventPast === 'true';
+        const pastB = cardB?.dataset.eventPast === 'true';
+        if (pastA !== pastB) return pastA ? 1 : -1;
+        const dateA = Number(cardA?.dataset.eventDate || 0);
+        const dateB = Number(cardB?.dataset.eventDate || 0);
+        return pastA ? dateB - dateA : dateA - dateB;
+      });
+
+      slots.forEach((slot, idx) => {
+        slot.classList.toggle('hidden', idx >= 3);
+        homeGrid.appendChild(slot);
+      });
+    }
+  }
+</script>

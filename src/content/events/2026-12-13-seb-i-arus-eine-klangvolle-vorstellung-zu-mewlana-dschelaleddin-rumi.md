@@ -4,7 +4,7 @@ date: 2026-12-13
 location: "Schwabenlandhalle / Hölderlinsaal"
 description: "Seb-i Arus bedeutet „Vermählungsnacht\" und bezeichnet den Todestag des Mewlana Dschelaleddin Rumi am 17. Dezember 2026. Für den großen Sufi-Meister und Dichter Mewlana Dschelaleddin Rumi war der Tod k"
 categories: []
-past: false
+past: true
 image: "/images/sebiarus.jpg"
 ---
 

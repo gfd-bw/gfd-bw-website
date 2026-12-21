@@ -4,7 +4,7 @@ date: 2026-10-24
 location: ""
 description: "Erleben Sie mit uns das interkulturelle Spanien – seine vielfältige Kultur, bewegte Geschichte und die besondere Atmosphäre gemeinsamer Begegnungen. Freuen Sie sich auf inspirierende Gespräche, spanne"
 categories: []
-past: false
+past: true
 image: "/images/Trialogreise-nach-Spanien-2026-3.pdf"
 ---
 

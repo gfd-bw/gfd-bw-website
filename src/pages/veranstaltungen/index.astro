@@ -3,18 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventCard from '../../components/EventCard.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { getCollection } from 'astro:content';
+import { getEventEndTimestamp, partitionEvents } from '../../utils/events';
 
 const allEvents = await getCollection('events');
-
-// Split into upcoming (chronological nearest first) and past (most recent first)
-const upcoming = allEvents
-  .filter((e) => !e.data.past)
-  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
-
-const pastEvents = allEvents
-  .filter((e) => e.data.past)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-
+const { upcoming, past: pastEvents } = partitionEvents(allEvents);
 const recentPast = pastEvents.slice(0, 6);
 ---
 
@@ -28,7 +20,7 @@ const recentPast = pastEvents.slice(0, 6);
       href="/veranstaltungen/archiv"
       class="text-sm font-semibold text-brand-navy bg-white hover:bg-slate-50 border border-[#D5CFC5] px-5 py-2.5 rounded-md shadow-xs transition-colors inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
     >
-      Zum Veranstaltungsarchiv ({allEvents.length}) →
+      <span>Zum Veranstaltungsarchiv (<span data-past-count>{pastEvents.length}</span>) →</span>
     </a>
   </PageHeader>
 
@@ -37,43 +29,50 @@ const recentPast = pastEvents.slice(0, 6);
     <div>
       <div class="flex items-center justify-between mb-6">
         <div>
-          <span class="text-xs font-semibold text-brand-blue uppercase tracking-wider block mb-1">Vormerken & Teilnehmen</span>
+          <span class="text-xs font-semibold text-brand-blue uppercase tracking-wider block mb-1">Vormerken &amp; Teilnehmen</span>
           <h2 class="text-xl sm:text-2xl font-bold font-heading text-brand-navy">
-            Anstehende Termine ({upcoming.length})
+            Anstehende Termine (<span id="upcoming-count">{upcoming.length}</span>)
           </h2>
         </div>
       </div>
 
-      {upcoming.length > 0 ? (
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {upcoming.map((evt) => (
-            <EventCard
-              title={evt.data.title}
-              date={evt.data.date}
-              slug={evt.slug}
-              location={evt.data.location}
-              format={evt.data.format}
-              description={evt.data.description}
-              categories={evt.data.categories}
-              past={false}
-              image={evt.data.image}
-            />
-          ))}
+      <div
+        id="upcoming-events-grid"
+        class={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ${upcoming.length === 0 ? 'hidden' : ''}`}
+      >
+        {upcoming.map((evt) => (
+          <EventCard
+            title={evt.data.title}
+            date={evt.data.date}
+            slug={evt.slug}
+            location={evt.data.location}
+            format={evt.data.format}
+            description={evt.data.description}
+            categories={evt.data.categories}
+            past={false}
+            image={evt.data.image}
+            cutoffMs={getEventEndTimestamp(evt)}
+          />
+        ))}
+      </div>
+
+      <div
+        id="upcoming-empty-state"
+        class={`bg-white p-8 rounded-xl border border-[#E5DFD5] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+          upcoming.length > 0 ? 'hidden' : ''
+        }`}
+      >
+        <div class="space-y-1">
+          <p class="font-heading font-semibold text-sm sm:text-base text-brand-navy">Aktuell werden neue Termine vorbereitet.</p>
+          <p class="text-xs sm:text-sm text-body-text">Abonnieren Sie unseren Newsletter, um Einladungen zu kommenden Veranstaltungen rechtzeitig zu erhalten.</p>
         </div>
-      ) : (
-        <div class="bg-white p-8 rounded-xl border border-[#E5DFD5] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <p class="font-heading font-semibold text-sm sm:text-base text-brand-navy">Aktuell werden neue Termine vorbereitet.</p>
-            <p class="text-xs sm:text-sm text-body-text">Abonnieren Sie unseren Newsletter, um Einladungen zu kommenden Veranstaltungen rechtzeitig zu erhalten.</p>
-          </div>
-          <a
-            href="/newsletter"
-            class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors flex-shrink-0 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
-          >
-            Newsletter abonnieren →
-          </a>
-        </div>
-      )}
+        <a
+          href="/newsletter"
+          class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors flex-shrink-0 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+        >
+          Newsletter abonnieren →
+        </a>
+      </div>
     </div>
 
     <!-- Recent Past Highlights -->
@@ -82,18 +81,18 @@ const recentPast = pastEvents.slice(0, 6);
         <div>
           <span class="text-xs font-semibold text-brand-steel uppercase tracking-wider block mb-1">Rückblick</span>
           <h2 class="text-xl sm:text-2xl font-bold font-heading text-brand-navy">
-            Vergangene Veranstaltungen & Höhepunkte
+            Vergangene Veranstaltungen &amp; Höhepunkte
           </h2>
         </div>
         <a
           href="/veranstaltungen/archiv"
           class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
         >
-          Alle {pastEvents.length} vergangenen Events im Archiv →
+          <span>Alle <span data-past-count>{pastEvents.length}</span> vergangenen Events im Archiv →</span>
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="recent-past-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {recentPast.map((evt) => (
           <EventCard
             title={evt.data.title}
@@ -127,3 +126,53 @@ const recentPast = pastEvents.slice(0, 6);
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  const now = Date.now();
+  const upcomingGrid = document.getElementById('upcoming-events-grid');
+  const emptyState = document.getElementById('upcoming-empty-state');
+  const pastGrid = document.getElementById('recent-past-grid');
+  const upcomingCountEl = document.getElementById('upcoming-count');
+  const pastCountEls = document.querySelectorAll<HTMLElement>('[data-past-count]');
+
+  if (upcomingGrid && pastGrid) {
+    const cards = Array.from(upcomingGrid.querySelectorAll<HTMLElement>('[data-event-card]'));
+    const expiredCards = cards.filter((card) => {
+      const cutoff = Number(card.dataset.eventEnd);
+      return Number.isFinite(cutoff) && now > cutoff;
+    });
+
+    if (expiredCards.length > 0) {
+      // Sort expired cards most-recent-first before prepending to pastGrid
+      expiredCards.sort((a, b) => Number(b.dataset.eventDate || 0) - Number(a.dataset.eventDate || 0));
+
+      // Prepend in reverse so the newest expired card lands at index 0
+      for (let i = expiredCards.length - 1; i >= 0; i--) {
+        const card = expiredCards[i];
+        card.dataset.eventPast = 'true';
+        card.querySelector('[data-past-badge]')?.classList.remove('hidden');
+        pastGrid.prepend(card);
+      }
+
+      // Keep recent past highlights capped at 6 cards
+      while (pastGrid.children.length > 6) {
+        pastGrid.lastElementChild?.remove();
+      }
+
+      const remainingCount = upcomingGrid.querySelectorAll('[data-event-card]').length;
+      if (upcomingCountEl) {
+        upcomingCountEl.textContent = String(remainingCount);
+      }
+
+      for (const el of pastCountEls) {
+        const current = Number(el.textContent) || 0;
+        el.textContent = String(current + expiredCards.length);
+      }
+
+      if (remainingCount === 0) {
+        upcomingGrid.classList.add('hidden');
+        emptyState?.classList.remove('hidden');
+      }
+    }
+  }
+</script>

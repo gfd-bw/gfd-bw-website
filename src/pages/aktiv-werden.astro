@@ -1,9 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import {
+  DEFAULT_DONATION_AMOUNT,
+  DEFAULT_DONATION_PURPOSE,
+  DONATION_BANK,
+  DONATION_IBAN,
+  DONATION_IBAN_FORMATTED,
+  DONATION_RECIPIENT,
+  renderGiroCodeSvg,
+} from '../utils/girocode';
+
+const presetAmounts = [10, 25, 50, 100];
+const initialQrSvg = await renderGiroCodeSvg({
+  amount: DEFAULT_DONATION_AMOUNT,
+  purpose: DEFAULT_DONATION_PURPOSE,
+});
 ---
 
-<BaseLayout title="Aktiv werden & Spenden" description="Gemeinsam für Dialog und Vielfalt – Werden Sie ehrenamtlich aktiv oder unterstützen Sie uns mit einer Spende.">
+<BaseLayout title="Aktiv werden & Spenden" description="Gemeinsam für Dialog und Vielfalt – Werden Sie ehrenamtlich aktiv oder unterstützen Sie uns gebührenfrei mit einer Spende per GiroCode oder Überweisung.">
   <PageHeader
     title="Aktiv werden & Fördern"
     subtitle="Unsere Projekte zeigen: Dialog verbindet Menschen, baut Brücken und schafft Vertrauen. Ihre Unterstützung macht den Unterschied."
@@ -67,56 +82,274 @@ import PageHeader from '../components/PageHeader.astro';
       </div>
     </section>
 
-    <!-- Donation Section -->
-    <section id="spenden" class="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 sm:p-12 space-y-8 scroll-mt-24">
-      <div class="max-w-3xl">
-        <span class="text-xs font-bold text-brand-blue uppercase tracking-wider block mb-1">Gemeinnützigkeit anerkannt</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold font-heading text-brand-navy mb-3">Unterstützen Sie uns mit einer Spende</h2>
+    <!-- Donation Section (Option A: Interactive GiroCode + Direct Bank Transfer, 0% Fees) -->
+    <section id="spenden" class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-12 space-y-8 scroll-mt-24">
+      <div class="max-w-3xl space-y-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-brand-blue uppercase tracking-wider">Gemeinnützigkeit anerkannt</span>
+          <span class="text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+            100&nbsp;% Ihrer Spende kommen an (0&nbsp;% Gebühren)
+          </span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold font-heading text-brand-navy">Unterstützen Sie uns mit einer Spende</h2>
         <p class="text-xs sm:text-sm text-body-text leading-relaxed">
-          Als eingetragener gemeinnütziger Verein finanzieren wir unsere Projekte, Bildungsangebote und Begegnungsabende größtenteils durch Mitgliedsbeiträge und Spenden. Ihre Spende ist steuerlich abzugsfähig.
+          Als eingetragener gemeinnütziger Verein finanzieren wir unsere Projekte, Bildungsangebote und Begegnungsabende größtenteils durch Mitgliedsbeiträge und Spenden. Wählen Sie Ihren Wunschbetrag und scannen Sie den GiroCode bequem mit Ihrer Banking-App – oder überweisen Sie direkt auf unser Spendenkonto.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-        <!-- Online Spende (Stripe / PayPal) -->
-        <div class="bg-slate-50 p-6 rounded-xl border border-gray-200 space-y-4">
-          <h3 class="font-heading font-bold text-base text-brand-navy">Online spenden (Kreditkarte / PayPal / Klarna)</h3>
-          <p class="text-xs text-body-text">
-            Sicher, unkompliziert und direkt online über unsere verschlüsselte Spendenseite unterstützen.
-          </p>
-          <div class="pt-2">
-            <!-- Replace with real Stripe Payment Link or PayPal donate button -->
-            <a
-              href="https://donate.stripe.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 w-full bg-brand-blue hover:bg-brand-navy text-white font-heading font-bold px-6 py-3.5 rounded-lg shadow-sm transition-colors text-sm text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
-            >
-              <svg class="w-4 h-4 fill-current" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-              Jetzt online spenden
-            </a>
-          </div>
-          <p class="text-[11px] text-gray-500">
-            * Eine Spendenbescheinigung (Zuwendungsbestätigung) zur Vorlage beim Finanzamt wird auf Wunsch ab 50&nbsp;€ automatisch oder per formloser E-Mail ausgestellt.
-          </p>
-        </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Amount Selector, Purpose & Bank Details -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-slate-50 p-6 rounded-xl border border-gray-200 space-y-5">
+            <h3 class="font-heading font-bold text-base text-brand-navy">1. Betrag &amp; Verwendungszweck wählen</h3>
 
-        <!-- Banküberweisung -->
-        <div class="bg-slate-50 p-6 rounded-xl border border-gray-200 space-y-4">
-          <h3 class="font-heading font-bold text-base text-brand-navy">Banküberweisung / Dauerauftrag</h3>
-          <p class="text-xs text-body-text">
-            Sie können Ihre Zuwendung auch direkt auf unser Vereinskonto überweisen:
-          </p>
-          <div class="space-y-1.5 text-xs text-body-text bg-white p-4 rounded-lg border border-gray-200 font-mono">
-            <div><strong class="font-sans font-semibold">Empfänger:</strong> Gesellschaft für Dialog BW e.V.</div>
-            <div><strong class="font-sans font-semibold">Konto:</strong> Spendenkonto GfD BW</div>
-            <div><strong class="font-sans font-semibold">Verwendungszweck:</strong> Spende Dialogarbeit / Projektname</div>
-            <div class="text-[11px] text-gray-500 font-sans pt-1">
-              (Genaue IBAN bitte per E-Mail an info@gfd-bw.org anfragen oder dem Mitgliedsantrag entnehmen)
+            <!-- Preset Amount Buttons -->
+            <div class="space-y-2">
+              <span class="block text-xs font-bold uppercase tracking-wider text-brand-navy">Schnellauswahl</span>
+              <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" role="group" aria-label="Spendenbetrag vorauswählen">
+                {presetAmounts.map((amt) => (
+                  <button
+                    type="button"
+                    data-amount-preset={String(amt)}
+                    aria-pressed={amt === DEFAULT_DONATION_AMOUNT ? 'true' : 'false'}
+                    class={`giro-preset-btn px-3 py-2.5 rounded-lg font-heading font-bold text-xs sm:text-sm tabular-nums border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 ${
+                      amt === DEFAULT_DONATION_AMOUNT
+                        ? 'bg-brand-blue text-white border-brand-blue shadow-xs'
+                        : 'bg-white text-brand-navy border-gray-200 hover:border-brand-blue'
+                    }`}
+                  >
+                    {amt}&nbsp;€
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  data-amount-preset=""
+                  aria-pressed="false"
+                  class="giro-preset-btn px-3 py-2.5 rounded-lg font-heading font-bold text-xs sm:text-sm border bg-white text-brand-navy border-gray-200 hover:border-brand-blue transition-colors col-span-2 sm:col-span-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+                >
+                  Frei
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Amount & Purpose Inputs -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div class="sm:col-span-5">
+                <label for="spende-betrag" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">
+                  Wunschbetrag (€)
+                </label>
+                <div class="relative">
+                  <input
+                    type="text"
+                    id="spende-betrag"
+                    name="spende-betrag"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    value={String(DEFAULT_DONATION_AMOUNT)}
+                    placeholder="z. B. 25,00…"
+                    class="w-full pl-3.5 pr-9 py-2.5 text-sm tabular-nums rounded-lg border border-gray-200 bg-white text-brand-navy font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 focus-visible:border-brand-blue"
+                  />
+                  <span class="absolute inset-y-0 right-3 flex items-center text-xs font-bold text-slate-400 pointer-events-none" aria-hidden="true">
+                    €
+                  </span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-7">
+                <label for="spende-zweck" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">
+                  Verwendungszweck
+                </label>
+                <input
+                  type="text"
+                  id="spende-zweck"
+                  name="spende-zweck"
+                  autocomplete="off"
+                  maxlength="140"
+                  value={DEFAULT_DONATION_PURPOSE}
+                  placeholder="z. B. Spende Dialogarbeit…"
+                  class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-gray-200 bg-white text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 focus-visible:border-brand-blue"
+                />
+              </div>
             </div>
           </div>
+
+          <!-- Direct Bank Details (Manual Transfer / Standing Order) -->
+          <div class="bg-slate-50 p-6 rounded-xl border border-gray-200 space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="font-heading font-bold text-base text-brand-navy">Bankverbindung (Überweisung / Dauerauftrag)</h3>
+              <button
+                type="button"
+                id="copy-iban-btn"
+                data-iban={DONATION_IBAN}
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-blue hover:text-brand-navy bg-white hover:bg-brand-light/40 border border-gray-200 px-3 py-1.5 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+              >
+                <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span id="copy-iban-label" aria-live="polite">IBAN kopieren</span>
+              </button>
+            </div>
+
+            <dl class="space-y-2 text-xs sm:text-sm text-body-text bg-white p-4 rounded-lg border border-gray-200">
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 pb-2 border-b border-gray-100">
+                <dt class="font-semibold text-slate-500">Empfänger</dt>
+                <dd class="font-semibold text-brand-navy sm:text-right">{DONATION_RECIPIENT}</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 pb-2 border-b border-gray-100">
+                <dt class="font-semibold text-slate-500">IBAN</dt>
+                <dd class="font-mono font-bold text-brand-navy tracking-wide sm:text-right" translate="no">{DONATION_IBAN_FORMATTED}</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 pb-2 border-b border-gray-100">
+                <dt class="font-semibold text-slate-500">Kreditinstitut</dt>
+                <dd class="text-brand-navy sm:text-right">{DONATION_BANK}</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4">
+                <dt class="font-semibold text-slate-500">Verwendungszweck</dt>
+                <dd id="bank-purpose-preview" class="text-brand-navy sm:text-right break-words">{DEFAULT_DONATION_PURPOSE}</dd>
+              </div>
+            </dl>
+
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong class="text-brand-navy">Steuerlich abzugsfähig:</strong> Für Spenden bis <strong>300&nbsp;€</strong> genügt dem Finanzamt Ihr Kontoauszug bzw. Ihre Buchungsbestätigung als vereinfachter Zuwendungsnachweis (§&nbsp;50 Abs.&nbsp;4 EStDV). Ab 300,01&nbsp;€ – oder auf Wunsch auch darunter – stellen wir Ihnen gerne eine Spendenbescheinigung aus: Geben Sie dazu einfach Ihre Anschrift im Verwendungszweck an oder schreiben Sie kurz an <a href="mailto:info@gfd-bw.org?subject=Spendenbescheinigung" class="text-brand-blue font-semibold hover:underline rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">info@gfd-bw.org</a>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Live GiroCode QR Card -->
+        <div class="lg:col-span-5 bg-slate-50 p-6 sm:p-7 rounded-xl border border-gray-200 flex flex-col items-center text-center space-y-4">
+          <div class="space-y-1">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-blue bg-white border border-gray-200 px-2.5 py-0.5 rounded-full">
+              GiroCode · SEPA-QR
+            </span>
+            <h3 class="font-heading font-bold text-base sm:text-lg text-brand-navy">2. Mit Banking-App scannen</h3>
+          </div>
+
+          <div
+            id="girocode-svg-container"
+            class="w-52 h-52 sm:w-56 sm:h-56 bg-white p-3 rounded-xl border border-gray-200 shadow-xs flex items-center justify-center"
+            set:html={initialQrSvg}
+          />
+
+          <div
+            id="girocode-summary"
+            aria-live="polite"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-navy bg-white border border-gray-200 px-3.5 py-1.5 rounded-full tabular-nums"
+          >
+            Betrag im Code: 25,00&nbsp;€
+          </div>
+
+          <p class="text-xs text-body-text leading-relaxed max-w-xs">
+            Öffnen Sie Ihre Banking-App (z.&nbsp;B. Sparkasse, VR&nbsp;Banking, ING, DKB) und wählen Sie <strong>„QR-Code&nbsp;/ Fotoüberweisung“</strong>. Alle Zahlungsdaten werden automatisch ausgefüllt – lokal in Ihrem Browser ohne Drittanbieter.
+          </p>
         </div>
       </div>
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  import { DEFAULT_DONATION_PURPOSE, renderGiroCodeSvg } from '../utils/girocode';
+
+  const amountInput = document.getElementById('spende-betrag') as HTMLInputElement | null;
+  const purposeInput = document.getElementById('spende-zweck') as HTMLInputElement | null;
+  const presetBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.giro-preset-btn'));
+  const qrContainer = document.getElementById('girocode-svg-container');
+  const qrSummary = document.getElementById('girocode-summary');
+  const purposePreview = document.getElementById('bank-purpose-preview');
+  const copyBtn = document.getElementById('copy-iban-btn') as HTMLButtonElement | null;
+  const copyLabel = document.getElementById('copy-iban-label');
+
+  const currencyFmt = new Intl.NumberFormat('de-DE', {
+    style: 'currency',
+    currency: 'EUR',
+  });
+
+  function parseEuroAmount(raw: string): number | null {
+    const trimmed = raw.trim().replace(/\s+/g, '').replace('€', '');
+    if (!trimmed) return null;
+    // Handle German format like 1.250,50 or 25,50 as well as 25.50
+    const normalized = trimmed.includes(',')
+      ? trimmed.replace(/\./g, '').replace(',', '.')
+      : trimmed;
+    const num = Number(normalized);
+    if (!Number.isFinite(num) || num < 0.01 || num > 999999999.99) return null;
+    return Math.round(num * 100) / 100;
+  }
+
+  function syncPresetHighlight(parsedAmount: number | null) {
+    const matchedPreset =
+      parsedAmount !== null && presetBtns.some((b) => Number(b.dataset.amountPreset) === parsedAmount)
+        ? String(parsedAmount)
+        : '';
+
+    for (const btn of presetBtns) {
+      const btnVal = btn.dataset.amountPreset ?? '';
+      const isActive = btnVal === matchedPreset;
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      btn.classList.toggle('bg-brand-blue', isActive);
+      btn.classList.toggle('text-white', isActive);
+      btn.classList.toggle('border-brand-blue', isActive);
+      btn.classList.toggle('shadow-xs', isActive);
+      btn.classList.toggle('bg-white', !isActive);
+      btn.classList.toggle('text-brand-navy', !isActive);
+      btn.classList.toggle('border-gray-200', !isActive);
+    }
+  }
+
+  let renderSeq = 0;
+
+  async function updateGiroCode() {
+    if (!amountInput || !purposeInput || !qrContainer || !qrSummary) return;
+    const seq = ++renderSeq;
+    const amount = parseEuroAmount(amountInput.value);
+    const purpose = purposeInput.value.trim() || DEFAULT_DONATION_PURPOSE;
+
+    syncPresetHighlight(amount);
+    if (purposePreview) {
+      purposePreview.textContent = purpose;
+    }
+
+    const svg = await renderGiroCodeSvg({ amount, purpose });
+    if (seq !== renderSeq) return;
+
+    qrContainer.innerHTML = svg;
+    qrSummary.textContent =
+      amount !== null
+        ? `Betrag im Code: ${currencyFmt.format(amount)}`
+        : 'Betrag frei in Banking-App wählbar';
+  }
+
+  for (const btn of presetBtns) {
+    btn.addEventListener('click', () => {
+      if (!amountInput) return;
+      const preset = btn.dataset.amountPreset ?? '';
+      amountInput.value = preset;
+      if (!preset) {
+        amountInput.focus();
+      }
+      void updateGiroCode();
+    });
+  }
+
+  amountInput?.addEventListener('input', () => {
+    void updateGiroCode();
+  });
+
+  purposeInput?.addEventListener('input', () => {
+    void updateGiroCode();
+  });
+
+  let copyResetTimer: number | undefined;
+  copyBtn?.addEventListener('click', async () => {
+    const iban = copyBtn.dataset.iban;
+    if (!iban || !copyLabel) return;
+    try {
+      await navigator.clipboard.writeText(iban);
+      copyLabel.textContent = 'IBAN kopiert ✓';
+      window.clearTimeout(copyResetTimer);
+      copyResetTimer = window.setTimeout(() => {
+        copyLabel.textContent = 'IBAN kopieren';
+      }, 2500);
+    } catch {
+      copyLabel.textContent = iban;
+    }
+  });
+</script>

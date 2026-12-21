@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { getImageDimensions } from '../../utils/imageDimensions';
+import { getEventEndTimestamp, isEventPast } from '../../utils/events';
 
 export async function getStaticPaths() {
   const events = await getCollection('events');
@@ -26,6 +27,8 @@ const dateFormatted = new Intl.DateTimeFormat('de-DE', {
   day: 'numeric',
 }).format(event.data.date);
 const imgDims = event.data.image ? getImageDimensions(event.data.image) : null;
+const cutoffMs = getEventEndTimestamp(event);
+const eventIsPast = isEventPast(event);
 const isOnline = event.data.format === 'online' || event.data.location?.toLowerCase().includes('online') || event.data.location?.toLowerCase().includes('zoom');
 const format = event.data.format || (isOnline ? 'online' : 'praesenz');
 
@@ -137,9 +140,16 @@ const breadcrumbJsonLd = {
         )}
       </div>
 
-      <div class="text-slate-600 flex items-center gap-2">
+      <div class="text-slate-600 flex items-center gap-2 flex-wrap">
         <svg class="w-4 h-4 text-brand-steel" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
         <time datetime={event.data.date.toISOString()}>{dateFormatted}</time>
+        <span
+          id="detail-past-badge"
+          data-event-end={eventIsPast ? undefined : String(cutoffMs)}
+          class={`px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[11px] font-medium border border-slate-200 ${eventIsPast ? '' : 'hidden'}`}
+        >
+          Vergangen
+        </span>
       </div>
     </div>
 
@@ -216,7 +226,7 @@ const breadcrumbJsonLd = {
                 Der Zoom-Zugangslink wird rechtzeitig freigeschaltet bzw. nach kurzer Voranmeldung per E-Mail zugestellt.
               </p>
               <a
-                href={`mailto:info@gfd-bw.org?subject=Zugangslink%20Veranstaltung:%20${encodeURIComponent(event.data.title)}`}
+                href={event.data.registrationUrl || `mailto:info@gfd-bw.org?subject=Zugangslink%20Veranstaltung:%20${encodeURIComponent(event.data.title)}`}
                 class="inline-flex items-center gap-1 text-sky-800 font-semibold hover:underline rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700"
               >
                 Zugangslink per E-Mail anfragen →
@@ -296,3 +306,13 @@ const breadcrumbJsonLd = {
     </div>
   </article>
 </BaseLayout>
+
+<script>
+  const badge = document.getElementById('detail-past-badge');
+  if (badge && badge.dataset.eventEnd) {
+    const cutoff = Number(badge.dataset.eventEnd);
+    if (Number.isFinite(cutoff) && Date.now() > cutoff) {
+      badge.classList.remove('hidden');
+    }
+  }
+</script>

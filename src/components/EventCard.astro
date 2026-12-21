@@ -11,6 +11,7 @@ interface Props {
   categories?: string[];
   past?: boolean;
   image?: string;
+  cutoffMs?: number;
 }
 
 const {
@@ -23,6 +24,7 @@ const {
   categories = [],
   past = false,
   image,
+  cutoffMs,
 } = Astro.props;
 
 const day = new Intl.DateTimeFormat('de-DE', { day: '2-digit' }).format(date);
@@ -31,7 +33,13 @@ const year = new Intl.DateTimeFormat('de-DE', { year: 'numeric' }).format(date);
 const imgDims = image ? getImageDimensions(image) : null;
 ---
 
-<article class="bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel/50 transition-colors flex flex-col overflow-hidden h-full group hover:shadow-xs">
+<article
+  data-event-card
+  data-event-date={String(date.getTime())}
+  data-event-past={past ? 'true' : 'false'}
+  data-event-end={cutoffMs !== undefined ? String(cutoffMs) : undefined}
+  class="bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel/50 transition-colors flex flex-col overflow-hidden h-full group hover:shadow-xs"
+>
   {image && imgDims && (
     <div class="h-44 w-full overflow-hidden bg-[#F3EFE9] relative border-b border-[#EBE5DC]">
       <img
@@ -54,7 +62,12 @@ const imgDims = image ? getImageDimensions(image) : null;
         </span>
         <span class="text-xs text-slate-500">
           <span>{year}</span>
-          {past && <span class="ml-2 inline-block px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-medium border border-slate-200">Vergangen</span>}
+          <span
+            data-past-badge
+            class={`ml-2 inline-block px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-medium border border-slate-200 ${past ? '' : 'hidden'}`}
+          >
+            Vergangen
+          </span>
         </span>
       </time>
 
