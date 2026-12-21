@@ -38,9 +38,9 @@ Dokumentation der Anforderungen und Platzhalter, die auf der Website der **Gesel
 ## 3. Weitere offene Punkte / Platzhalter im Projekt
 
 - [x] **Vereinskonto / IBAN hinterlegen (`src/pages/aktiv-werden.astro`):** Offizielle IBAN (`DE56 6005 0101 0002 2656 47`, BW-Bank) hinterlegt.
-- [ ] **Formular-Benachrichtigungen & Bestätigungsseiten prüfen (`kontakt`, `mitgliedschaft`, `newsletter`):**
-  - In Netlify E-Mail-Benachrichtigungen an `info@gfd-bw.org` für eingehende Formulare einrichten.
-  - Optional eigene deutsche Danke-/Bestätigungsseite (`/danke`) nach dem Absenden hinterlegen (statt der Standard-Netlify-Meldung).
+- [x] **Deutsche Danke-/Bestätigungsseite (`/danke`) für alle Formulare (`src/pages/danke.astro`):** Eigene Bestätigungsseite mit kontextabhängigem Text (`kontakt`, `mitgliedschaft`, `newsletter`), `noindex` und Sitemap-Ausschluss hinterlegt.
+- [ ] **Formular-Benachrichtigungen im Netlify-Dashboard prüfen (`kontakt`, `mitgliedschaft`, `newsletter`):**
+  - In Netlify unter *Forms → Form notifications* E-Mail-Benachrichtigungen an `info@gfd-bw.org` einrichten.
 - [ ] **Decap / Netlify CMS Authentifizierung (`public/admin/config.yml`):**
   - Für den produktiven Login unter `/admin` GitHub-OAuth über Netlify (oder einen OAuth-Proxy) konfigurieren, damit Redakteure Veranstaltungen und Beiträge im Browser pflegen können.
 - [ ] **Datenschutzerklärung an produktives Setup anpassen (`src/pages/datenschutz.astro`):**

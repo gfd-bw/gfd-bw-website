@@ -17,6 +17,7 @@ interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   jsonLd?: Record<string, any> | Array<Record<string, any>>;
+  noindex?: boolean;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   publishedTime,
   modifiedTime,
   jsonLd,
+  noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://gfd-bw.org');
@@ -119,6 +121,7 @@ const structuredData = {
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->

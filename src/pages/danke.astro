@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="Vielen Dank"
+  description="Ihre Nachricht ist bei der Gesellschaft für Dialog Baden-Württemberg e.V. eingegangen."
+  noindex={true}
+>
+  <PageHeader
+    title="Vielen Dank!"
+    subtitle="Ihre Angaben wurden erfolgreich an die Gesellschaft für Dialog Baden-Württemberg e.V. übermittelt."
+    backLink={{ href: '/', label: 'Zurück zur Startseite' }}
+  />
+
+  <div class="max-w-3xl mx-auto px-4 sm:px-8 py-16">
+    <div class="bg-white p-8 sm:p-12 rounded-2xl border border-gray-100 shadow-sm text-center space-y-6">
+      <div class="w-14 h-14 mx-auto rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
+        <svg class="w-7 h-7" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+
+      <div class="space-y-3 max-w-xl mx-auto">
+        <h2 id="danke-heading" class="text-2xl sm:text-3xl font-bold font-heading text-brand-navy">
+          Ihre Übermittlung ist bei uns eingegangen
+        </h2>
+        <p id="danke-body" class="text-sm sm:text-base text-body-text leading-relaxed">
+          Herzlichen Dank für Ihr Interesse und Ihr Vertrauen. Wir bearbeiten Ihr Anliegen zeitnah und melden uns bei Rückfragen in Kürze bei Ihnen zurück.
+        </p>
+      </div>
+
+      <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center bg-brand-blue hover:bg-brand-navy text-white font-heading font-bold text-xs sm:text-sm px-6 py-3 rounded-lg shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+        >
+          Zur Startseite
+        </a>
+        <a
+          href="/veranstaltungen"
+          class="inline-flex items-center justify-center bg-white hover:bg-slate-50 text-brand-navy font-heading font-semibold text-xs sm:text-sm px-6 py-3 rounded-lg border border-[#D5CFC5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+        >
+          Anstehende Veranstaltungen
+        </a>
+        <a
+          href="/aktiv-werden"
+          class="inline-flex items-center justify-center text-brand-blue hover:text-brand-navy font-heading font-semibold text-xs sm:text-sm px-4 py-3 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+        >
+          Aktiv werden &amp; Spenden →
+        </a>
+      </div>
+
+      <p class="pt-4 border-t border-gray-100 text-xs text-slate-500">
+        Bei dringenden Anliegen erreichen Sie unsere Geschäftsstelle auch direkt unter
+        <a
+          href="mailto:info@gfd-bw.org"
+          class="text-brand-blue font-semibold hover:underline rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+        >
+          info@gfd-bw.org
+        </a>
+        oder telefonisch unter <span class="font-medium text-brand-navy">+49 (0) 711 – 912&nbsp;580&nbsp;75</span>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const headingEl = document.getElementById('danke-heading');
+  const bodyEl = document.getElementById('danke-body');
+
+  if (headingEl && bodyEl) {
+    const params = new URLSearchParams(window.location.search);
+    const explicitForm = params.get('form') || '';
+    const ref = document.referrer || '';
+
+    if (explicitForm === 'mitgliedschaft' || ref.includes('/mitglied-werden')) {
+      headingEl.textContent = 'Vielen Dank für Ihren Mitgliedschaftsantrag!';
+      bodyEl.textContent =
+        'Ihr Antrag ist bei uns eingegangen. Der Vorstand prüft Ihre Angaben und sendet Ihnen zeitnah eine schriftliche Bestätigung sowie alle weiteren Informationen zur Mitgliedschaft zu.';
+    } else if (explicitForm === 'newsletter' || ref.includes('/newsletter')) {
+      headingEl.textContent = 'Vielen Dank für Ihre Newsletter-Anmeldung!';
+      bodyEl.textContent =
+        'Wir haben Ihre E-Mail-Adresse aufgenommen. Ab sofort erhalten Sie ca. 1–2 Mal pro Monat unsere Einladungen zu aktuellen Veranstaltungen, Dialogformaten und Projektberichten.';
+    } else if (explicitForm === 'kontakt' || ref.includes('/kontakt')) {
+      headingEl.textContent = 'Vielen Dank für Ihre Nachricht!';
+      bodyEl.textContent =
+        'Ihre Anfrage ist bei unserer Geschäftsstelle eingegangen. Wir melden uns in der Regel innerhalb von 1–2 Werktagen bei Ihnen zurück.';
+    }
+  }
+</script>

@@ -11,15 +11,16 @@ import PageHeader from '../components/PageHeader.astro';
 
   <div class="max-w-4xl mx-auto px-4 sm:px-8 py-16 space-y-12">
     <div class="bg-white p-8 sm:p-12 rounded-xl border border-gray-100 shadow-sm space-y-6">
-      <h2 class="font-heading font-bold text-2xl text-brand-navy">Mitgliedschaftsantrag</h2>
+      <h2 class="font-heading font-bold text-2xl text-brand-navy">Antrag auf Fördermitgliedschaft</h2>
       <p class="text-xs sm:text-sm text-body-text leading-relaxed">
-        Als Mitglied der Gesellschaft für Dialog Baden-Württemberg e.V. unterstützen Sie unsere Arbeit ideell und finanziell. Sie werden zu Mitgliederversammlungen eingeladen, können an internen Weiterbildungen teilnehmen und unsere Schwerpunkte aktiv mitbestimmen.
+        Als Fördermitglied der Gesellschaft für Dialog Baden-Württemberg e.V. unterstützen Sie unsere Dialog- und Bildungsarbeit ideell und finanziell, erhalten regelmäßige Einblicke in unsere Projekte und stärken nachhaltig das gesellschaftliche Miteinander.
       </p>
 
       <!-- Netlify Membership Application Form -->
       <form
         name="mitgliedschaft"
         method="POST"
+        action="/danke/"
         data-netlify="true"
         netlify-honeypot="bot-field"
         class="space-y-6 pt-4 border-t border-gray-100"
@@ -68,11 +69,10 @@ import PageHeader from '../components/PageHeader.astro';
         </div>
 
         <div>
-          <label for="art" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">Art der Mitgliedschaft *</label>
+          <label for="art" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">Art der Fördermitgliedschaft *</label>
           <select id="art" name="art" required class="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 bg-white text-body-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/40 focus-visible:border-brand-blue">
-            <option value="Ordentliche Mitgliedschaft">Ordentliches Mitglied (aktive Mitwirkung)</option>
-            <option value="Fördermitgliedschaft">Fördermitglied (finanzielle Unterstützung)</option>
-            <option value="Schüler / Studierende">Ermäßigte Mitgliedschaft (Schüler, Studierende, Azubis)</option>
+            <option value="Fördermitgliedschaft">Fördermitgliedschaft (regulär)</option>
+            <option value="Ermäßigte Fördermitgliedschaft (Schüler / Studierende / Azubis)">Ermäßigte Fördermitgliedschaft (Schüler, Studierende, Azubis)</option>
           </select>
         </div>
 
