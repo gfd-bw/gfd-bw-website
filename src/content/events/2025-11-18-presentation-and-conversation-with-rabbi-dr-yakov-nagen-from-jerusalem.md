@@ -2,7 +2,7 @@
 title: "Presentation and Conversation with Rabbi Dr. Yakov Nagen from Jerusalem"
 date: 2025-11-18
 location: ""
-description: "Under the title “Healing the Middle East – A Renewed Paradigm for a Shared Future” , Rabbi Dr. Yakov Nagen will share a vision for a model of peace and understanding in the Middle East, rooted in reli"
+description: "Under the title “Healing the Middle East – A Renewed Paradigm for a Shared Future” , Rabbi Dr."
 categories: []
 past: true
 image: "/images/Online-Seminar-with-Rabbi-Dr.-Nagen.webp"

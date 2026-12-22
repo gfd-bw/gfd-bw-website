@@ -10,42 +10,42 @@ const galleryPhotos = [
     category: 'Interreligiöser Dialog',
   },
   {
-    src: '/images/025A02521-scaled.jpg',
+    src: '/images/025A02521-scaled.webp',
     title: 'Interreligiöses Gesprächsforum',
     category: 'Begegnungen',
   },
   {
-    src: '/images/14490340600_cd3eeb1bbe_o-scaled.jpg',
+    src: '/images/14490340600_cd3eeb1bbe_o-scaled.webp',
     title: 'Konzert Symphony of the Earth',
     category: 'Kunst & Kultur',
   },
   {
-    src: '/images/Frauenmahl1-scaled.jpg',
+    src: '/images/Frauenmahl1-scaled.webp',
     title: 'Interreligiöses Frauenmahl',
     category: 'Gendergerechtigkeit',
   },
   {
-    src: '/images/IMG_5995-scaled.jpg',
+    src: '/images/IMG_5995-scaled.webp',
     title: 'Jugendworkshop & Werte-Botschafter',
     category: 'Jugendarbeit',
   },
   {
-    src: '/images/Deutscher_Dialogpreis_2023.jpg',
+    src: '/images/Deutscher_Dialogpreis_2023.webp',
     title: 'Verleihung Deutscher Dialogpreis',
     category: 'Auszeichnung',
   },
   {
-    src: '/images/sebiarus.jpg',
+    src: '/images/sebiarus.webp',
     title: 'Şeb-i Arûs Gedenkabend',
     category: 'Spiritualität & Kultur',
   },
   {
-    src: '/images/stuttgartergespraeche.jpg',
+    src: '/images/stuttgartergespraeche.webp',
     title: 'Stuttgarter Gespräche',
     category: 'Gesellschaft & Politik',
   },
   {
-    src: '/images/PHOTO-2026-06-10-11-31-53.jpg',
+    src: '/images/PHOTO-2026-06-10-11-31-53.webp',
     title: 'Trialogreise Begegnungen',
     category: 'Studienreisen',
   },
@@ -76,7 +76,7 @@ const galleryPhotos = [
                 width={photo.dims.width}
                 height={photo.dims.height}
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                loading="lazy"
+                loading="lazy" decoding="async"
               />
             </div>
             <div class="p-4">

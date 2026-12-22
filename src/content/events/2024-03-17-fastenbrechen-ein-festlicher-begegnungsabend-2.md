@@ -2,7 +2,7 @@
 title: "FASTENBRECHEN - ein festlicher Begegnungsabend"
 date: 2024-03-17
 location: "Evangelisches Bildungszentrum Hospitalhof"
-description: "Herzliche Einladung Iftar إفطار FASTENBRECHEN - ein festlicher Begegnungsabend Haus Abraham, die Gesellschaft für Dialog Baden-Württemberg und das Evangelische Bildungszentrum Hospitalhof Stuttgart "
+description: "Herzliche Einladung Iftar إفطار FASTENBRECHEN - ein festlicher Begegnungsabend Haus Abraham, die Gesellschaft für Dialog Baden-Württemberg und das…"
 categories: []
 past: true
 image: "/images/Fastenbrechen-2024-Hospitalhof-Kopie-scaled.jpg"

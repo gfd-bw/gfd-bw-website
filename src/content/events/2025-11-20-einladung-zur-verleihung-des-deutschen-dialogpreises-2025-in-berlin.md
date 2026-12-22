@@ -2,7 +2,7 @@
 title: "Einladung zur Verleihung des Deutschen Dialogpreises 2025 in Berlin"
 date: 2025-11-20
 location: ""
-description: "12Herzlich laden wir Sie zur Verleihung des Deutschen Dialogpreises 2025 ein! Der Preis wird vom Bund Deutscher Dialog Institutionen (BDDI) vergeben und zeichnet Persönlichkeiten und Institutionen aus"
+description: "12Herzlich laden wir Sie zur Verleihung des Deutschen Dialogpreises 2025 ein!"
 categories: []
 past: true
 image: "/images/Deutscher-Dialogpreis.webp"

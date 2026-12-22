@@ -2,7 +2,7 @@
 title: "Lesung & Gespräch: Goethe und der Koran mit Prof. Dr. Karl-Josef Kuschel"
 date: 2025-10-01
 location: ""
-description: "Goethe war fasziniert vom Orient – und vom Koran. Doch wie spiegeln sich diese Einflüsse in seinem Werk wider? Was bedeuten seine Gedanken für das heutige interkulturelle und interreligiöse Verständni"
+description: "Goethe war fasziniert vom Orient – und vom Koran. Doch wie spiegeln sich diese Einflüsse in seinem Werk wider?"
 categories: []
 past: true
 image: "/images/LesungGespraech-mit-Prof.Kuschel.webp"

@@ -2,7 +2,7 @@
 title: "Einladung zur Auftaktveranstaltung des Bibel–Koran-Lernkreises dieses Semesters mit Prof. Dr. Karl-Josef Kuschel"
 date: 2025-12-11
 location: ""
-description: "Herzlich laden wir Sie zur Auftaktveranstaltung der neuen Runde des Bibel–Koran-Lernkreises ein. An diesem ersten Abend wollen wir uns gemeinsam dem Thema widmen: „Wie heute den Koran verstehen? – Ein"
+description: "Herzlich laden wir Sie zur Auftaktveranstaltung der neuen Runde des Bibel–Koran-Lernkreises ein."
 categories: []
 past: true
 image: "/images/Flyer-Bibel-Koran-PNG-1.webp"

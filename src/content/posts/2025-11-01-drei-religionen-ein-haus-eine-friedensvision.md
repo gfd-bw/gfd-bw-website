@@ -2,7 +2,7 @@
 title: "Drei Religionen – Ein Haus – Eine Friedensvision"
 date: 2025-11-01
 categories: ["Aktuelles", "Projekte", "Veranstaltungen"]
-description: "PDF Drei Religionen – Ein Haus – Eine Friedensvision Im Rahmen der Ökumenischen Friedensdekade 2025 laden wir herzlich ein zur Vorstellung des außergewöhnlichen Projekts House of One – ein Symbol für "
+description: "PDF Drei Religionen – Ein Haus – Eine Friedensvision Im Rahmen der Ökumenischen Friedensdekade 2025 laden wir herzlich ein zur Vorstellung des…"
 image: "/images/House-of-One-Seite-1.webp"
 ---
 

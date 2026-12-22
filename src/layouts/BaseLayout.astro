@@ -1,13 +1,20 @@
 ---
-import '@fontsource/montserrat/400.css';
-import '@fontsource/montserrat/600.css';
-import '@fontsource/montserrat/700.css';
-import '@fontsource/roboto/400.css';
-import '@fontsource/roboto/500.css';
-import '@fontsource/roboto/700.css';
+import '@fontsource/montserrat/latin-600.css';
+import '@fontsource/montserrat/latin-ext-600.css';
+import '@fontsource/montserrat/latin-700.css';
+import '@fontsource/montserrat/latin-ext-700.css';
+import '@fontsource/roboto/latin-400.css';
+import '@fontsource/roboto/latin-ext-400.css';
+import '@fontsource/roboto/latin-500.css';
+import '@fontsource/roboto/latin-ext-500.css';
+import '@fontsource/roboto/latin-700.css';
+import '@fontsource/roboto/latin-ext-700.css';
+import montserrat700Woff2 from '@fontsource/montserrat/files/montserrat-latin-700-normal.woff2?url';
+import roboto400Woff2 from '@fontsource/roboto/files/roboto-latin-400-normal.woff2?url';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { isRenderableImage } from '../utils/events';
 
 interface Props {
   title: string;
@@ -31,18 +38,23 @@ const {
   noindex = false,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://gfd-bw.org');
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://gfd-bw.org';
+const normalizedPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '');
+const canonicalURL = new URL(normalizedPath, siteUrl);
+
+const cleanDescription =
+  description.length > 165
+    ? description.slice(0, 162).replace(/\s+\S*$/, '').replace(/[,;:\-–—\s]+$/, '') + '…'
+    : description.trim();
 
 // Avoid title duplication
 const fullTitle = title.includes('Gesellschaft für Dialog')
   ? title
   : `${title} | Gesellschaft für Dialog Baden-Württemberg e.V.`;
 
-const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://gfd-bw.org';
-
-// Default OG Image fallback
+// Default OG Image fallback (never emit non-image formats such as .pdf)
 const defaultOgImage = `${siteUrl}/images/Luftaufnahme_vom_Birkenkopf_in_Stuttgart-scaled.jpg`;
-const ogImageUrl = image
+const ogImageUrl = isRenderableImage(image)
   ? (image.startsWith('http') ? image : `${siteUrl}${image.startsWith('/') ? image : '/' + image}`)
   : defaultOgImage;
 
@@ -118,16 +130,18 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FAF8F5" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={montserrat700Woff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={roboto400Woff2} as="font" type="font/woff2" crossorigin />
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={cleanDescription} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
     <meta property="og:site_name" content="Gesellschaft für Dialog Baden-Württemberg e.V." />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={cleanDescription} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:locale" content="de_DE" />
@@ -139,7 +153,7 @@ const structuredData = {
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={cleanDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={fullTitle} />
 

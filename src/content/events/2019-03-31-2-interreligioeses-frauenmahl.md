@@ -2,7 +2,7 @@
 title: "2. Interreligiöses Frauenmahl"
 date: 2019-03-31
 location: ""
-description: "[Bildquelle: https://www.kdfb-drs.de/fileadmin/ ] Frauen weben Leben - Aufeinander hören - miteinander essen - einander begegnen Hier gelangst du zum Bericht von der evangelischen Landeskirche in Würt"
+description: "[Bildquelle: ] Frauen weben Leben - Aufeinander hören - miteinander essen - einander begegnen Hier gelangst du zum Bericht von der evangelischen…"
 categories: []
 past: true
 image: "/images/2.-interreligiöses-Frauenmahl-2019.jpg"

@@ -14,14 +14,14 @@ const board = [
     name: 'Sidki Okumusoglu',
     role: 'Stellvertretender Vorsitzender',
     email: 'okumusoglu@gfd-bw.org',
-    image: '/images/IMG_0949.jpg',
+    image: '/images/IMG_0949.webp',
     description: 'Koordiniert vereinsinterne Initiativen, die Zusammenarbeit der Regionalstandorte sowie strategische Partnerschaften.',
   },
   {
     name: 'Yasemin Kurt',
     role: 'Geschäftsführerin und Projektleitung',
     email: 'kurt@gfd-bw.org',
-    image: '/images/yasemin-kurt.jpeg',
+    image: '/images/yasemin-kurt.webp',
     description: 'Verantwortlich für das operative Projektmanagement, Veranstaltungsreihen, Öffentlichkeitsarbeit und die Betreuung von Ehrenamtlichen.',
   },
 ];
@@ -46,7 +46,7 @@ const board = [
                 class="w-full h-full object-cover object-top"
                 width="112"
                 height="112"
-                loading="lazy"
+                loading="lazy" decoding="async"
               />
             ) : (
               <div class="w-full h-full flex items-center justify-center font-heading font-bold text-2xl text-brand-navy bg-brand-light">

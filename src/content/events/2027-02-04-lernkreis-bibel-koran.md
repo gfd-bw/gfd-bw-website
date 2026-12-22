@@ -8,7 +8,7 @@ registrationUrl: "mailto:info@stuttgarter-lehrhaus.de?subject=Anmeldung%20Lernkr
 description: "Veranstaltungsreihe mit Prof. Dr. Karl-Josef Kuschel – Themenabend „Heine und der Islam“ im Stuttgarter Lehrhaus sowie online über Zoom (18:00 – 19:30 Uhr)."
 categories: ["Interreligiöser Dialog"]
 past: false
-image: "/images/lernkreisbibelkoran.jpg"
+image: "/images/lernkreisbibelkoran.webp"
 ---
 
 Auch in diesem Jahr laden das Stuttgarter Lehrhaus und die Gesellschaft für Dialog Baden-Württemberg wieder zum Lernkreis „Bibel–Koran“ mit Prof. Dr. Karl-Josef Kuschel ein. Die neue Veranstaltungsreihe verbindet interreligiöse Fragestellungen mit literarischen und historischen Perspektiven. Im Mittelpunkt stehen das Prinzip der „Entfeindung“ sowie die Auseinandersetzung Lessings, Goethes und Heines mit dem Islam.

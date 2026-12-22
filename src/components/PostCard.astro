@@ -1,5 +1,6 @@
 ---
 import { getImageDimensions } from '../utils/imageDimensions';
+import { isRenderableImage } from '../utils/events';
 
 interface Props {
   title: string;
@@ -11,23 +12,25 @@ interface Props {
 }
 
 const { title, date, slug, categories = [], description, image } = Astro.props;
+const safeImage = isRenderableImage(image) ? image : undefined;
 
 const dateFormatted = new Intl.DateTimeFormat('de-DE', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 }).format(date);
-const imgDims = image ? getImageDimensions(image) : null;
+const imgDims = safeImage ? getImageDimensions(safeImage) : null;
 ---
 
 <article class="bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel/50 transition-colors flex flex-col overflow-hidden h-full group hover:shadow-xs">
-  {image && imgDims && (
+  {safeImage && imgDims && (
     <div class="h-44 w-full overflow-hidden bg-[#F3EFE9] relative border-b border-[#EBE5DC]">
       <img
-        src={image}
+        src={safeImage}
         alt={title}
         width={imgDims.width}
         height={imgDims.height}
+        decoding="async"
         class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         loading="lazy"
       />

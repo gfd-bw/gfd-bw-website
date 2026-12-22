@@ -2,7 +2,7 @@
 title: "Weiblich. Migrantisch. Kreativ. – Deine Stimme, deine Kraft!"
 date: 2025-10-24
 location: ""
-description: "Weiblich. Migrantisch. Kreativ. – Deine Stimme, deine Kraft! Du bist eine junge Frau zwischen 1 8 und 28 Jahren , hast eine Migrationsgeschichte und Lust, dich kreativ auszudrücken ? Dann ist Weiblich"
+description: "Weiblich. Migrantisch. Kreativ. – Deine Stimme, deine Kraft! Du bist eine junge Frau zwischen 1 8 und 28 Jahren , hast eine Migrationsgeschichte und Lust…"
 categories: []
 past: true
 image: "/images/Werbeflyer-Weiblich.Migrantisch.Kreativ-zweiseitig-1.webp"

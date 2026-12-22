@@ -4,10 +4,10 @@ date: 2026-12-02
 location: "Hospitalhof Stuttgart"
 address: "Büchsenstr. 33, 70174 Stuttgart"
 format: "praesenz"
-description: "Mit kurzen Impulsen, Musikbeiträgen, Adventsgebäck und Tee kommen wir im Hospitalhof Stuttgart ins Gespräch über Adventstraditionen, ihre Hintergründe und die Bedeutung dieser Festzeit."
+description: "Die Adventszeit ist nicht nur für die Kirchen, sondern für die ganze Gesellschaft eine besondere Zeit, unabhängig von der eigenen religiösen und…"
 categories: ["Interreligiöser Dialog"]
 past: true
-image: "/images/PHOTO-2026-11-22-21-35-47.jpg"
+image: "/images/PHOTO-2026-11-22-21-35-47.webp"
 ---
 
 Die Adventszeit ist nicht nur für die Kirchen, sondern für die ganze Gesellschaft eine besondere Zeit, unabhängig von der eigenen religiösen und kulturellen Prägung – eine Zeit zwischen Innigkeit und Konsum, zwischen Hektik und Besinnlichkeit. Mit kurzen Impulsen, Musikbeiträgen, Adventsgebäck und Tee kommen wir ins Gespräch über Adventstraditionen und ihre Hintergründe ebenso wie über die Bedeutung dieser Festzeit für Familien, Nachbarschaften, Kindergärten, Betriebe, Weihnachtsmärkte, das öffentliche Leben in der Stadt.

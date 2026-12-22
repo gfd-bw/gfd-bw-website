@@ -2,7 +2,7 @@
 title: "Lernkreis Bibel-Koran mit Prof. Dr. Kuschel - Leben nach dem Tod: Was erwarten Muslime, was Christen?"
 date: 2026-03-23
 location: "Stuttgarter Lehrhaus im Paul-Gerhard-Zentrum"
-description: "Die Gesellschaft für Dialog Baden-Württemberg und die Stiftung Stuttgarter Lehrhaus für interreligiösen Dialog laden herzlich ein zur Fortsetzung der Lernkreisreihe „Die Bibel im Koran“ In einer Zeit,"
+description: "Die Gesellschaft für Dialog Baden-Württemberg und die Stiftung Stuttgarter Lehrhaus für interreligiösen Dialog laden herzlich ein zur Fortsetzung der…"
 categories: []
 past: true
 ---

@@ -7,7 +7,7 @@ const topics = [
   {
     title: 'Interreligiöser & Interkultureller Dialog',
     slug: 'interreligioeser-dialog',
-    image: '/images/025A02521-scaled.jpg',
+    image: '/images/025A02521-scaled.webp',
     desc: 'Begegnung von Menschen verschiedener Glaubensrichtungen und Herkunft auf Augenhöhe, Trialogreisen, Fastenbrechen und theologische Lernkreise.',
   },
   {
@@ -19,19 +19,19 @@ const topics = [
   {
     title: 'Gender & Geschlechtergerechtigkeit',
     slug: 'gender-und-geschlechtergerechtigkeit',
-    image: '/images/Frauenmahl1-scaled.jpg',
+    image: '/images/Frauenmahl1-scaled.webp',
     desc: 'Frauenförderung im interkulturellen Kontext, interreligiöses Frauenmahl, literarische Clubs und Formate für weibliche Selbstwirksamkeit.',
   },
   {
     title: 'Jugendarbeit & Bildung',
     slug: 'jugend',
-    image: '/images/IMG_5995-scaled.jpg',
+    image: '/images/IMG_5995-scaled.webp',
     desc: 'Zukunft gestalten: Werte-Botschafter-Schulungen, Schreibwerkstätten wie INK & FLOW und Formate für junge Menschen.',
   },
   {
     title: 'Kunst & Kultur',
     slug: 'kunst-kultur',
-    image: '/images/14490340600_cd3eeb1bbe_o-scaled.jpg',
+    image: '/images/14490340600_cd3eeb1bbe_o-scaled.webp',
     desc: 'Kultur als Brücke: Konzerte wie Symphony of the Earth, Lesungen, spirituelle Abende (z.B. Şeb-i Arûs) und Kunstausstellungen.',
   },
 ].map((t) => ({ ...t, dims: getImageDimensions(t.image) }));
@@ -58,7 +58,7 @@ const topics = [
                 width={t.dims.width}
                 height={t.dims.height}
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                loading="lazy"
+                loading="lazy" decoding="async"
               />
             </div>
           )}

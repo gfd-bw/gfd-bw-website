@@ -27,14 +27,14 @@ const nextEvent = upcomingBannerItems[0] ?? null;
 const allPosts = await getCollection('posts');
 const recentPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
 
-const heroImage = '/images/025A02521-scaled.jpg';
+const heroImage = '/images/025A02521-scaled.webp';
 const heroDims = getImageDimensions(heroImage);
 
 const coreTopics = [
   {
     title: 'Interreligiöser & Interkultureller Dialog',
     href: '/themen/interreligioeser-dialog',
-    image: '/images/025A02521-scaled.jpg',
+    image: '/images/025A02521-scaled.webp',
     desc: 'Bibel-Koran-Lernkreise mit Prof. Dr. Kuschel, Trialogreisen, Fastenbrechen und theologische Gesprächsforen auf Augenhöhe.',
   },
   {
@@ -46,19 +46,19 @@ const coreTopics = [
   {
     title: 'Frauen, Gender & Gerechtigkeit',
     href: '/themen/gender-und-geschlechtergerechtigkeit',
-    image: '/images/Frauenmahl1-scaled.jpg',
+    image: '/images/Frauenmahl1-scaled.webp',
     desc: 'Das Interreligiöse Frauenmahl, Women’s Literature Clubs, Empowerment und geschlechtergerechte Teilhabe in Kultur und Glaube.',
   },
   {
     title: 'Jugendarbeit & Wertebildung',
     href: '/themen/jugend',
-    image: '/images/IMG_5995-scaled.jpg',
+    image: '/images/IMG_5995-scaled.webp',
     desc: 'Kreativwerkstätten wie INK & FLOW, Werte-Botschafter-Schulungen und Bildungsräume für die nächste Generation.',
   },
   {
     title: 'Kunst, Kultur & Spiritualität',
     href: '/themen/kunst-kultur',
-    image: '/images/14490340600_cd3eeb1bbe_o-scaled.jpg',
+    image: '/images/14490340600_cd3eeb1bbe_o-scaled.webp',
     desc: 'Interkulturelle Konzerte wie „Symphony of the Earth“, Gedenkabende zu Mewlana Rumi (Şeb-i Arûs) und Lesungen.',
   },
 ].map((t) => ({ ...t, dims: getImageDimensions(t.image) }));
@@ -67,7 +67,7 @@ const featuredProjects = [
   {
     category: 'Interreligiöser Dialog',
     title: 'Ramadan im Ländle',
-    image: '/images/Ramadan-im-Laendle-Logo-scaled.jpg',
+    image: '/images/Ramadan-im-Laendle-Logo-scaled.webp',
     alt: 'Ramadan im Ländle',
     imgExtra: '',
     desc: 'Dezentrale Fastenbrechen-Abende in ganz Baden-Württemberg in Kooperation mit dem Landesnetzwerk Bürgerschaftliches Engagement (LBE BW e.V.).',
@@ -75,7 +75,7 @@ const featuredProjects = [
   {
     category: 'Wissenschaft & Theologie',
     title: 'Lernkreis Bibel–Koran',
-    image: '/images/lernkreisbibelkoran.jpg',
+    image: '/images/lernkreisbibelkoran.webp',
     alt: 'Lernkreis Bibel–Koran',
     imgExtra: '',
     desc: 'Theologische Textarbeit zu gemeinsamen prophetischen und ethischen Quellen unter Leitung von Prof. Dr. Karl-Josef Kuschel im Hospitalhof Stuttgart.',
@@ -166,7 +166,7 @@ const partnerLogos = [
                 height={heroDims.height}
                 class="w-full h-full object-cover"
                 loading="eager"
-                fetchpriority="high"
+                fetchpriority="high" decoding="async"
               />
             </div>
             <div class="pt-3 px-1 text-xs text-[#6B7280] flex items-center justify-between">
@@ -259,7 +259,7 @@ const partnerLogos = [
               width={topic.dims.width}
               height={topic.dims.height}
               class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-              loading="lazy"
+              loading="lazy" decoding="async"
             />
           </div>
           <div class="p-6 sm:p-8 flex flex-col flex-grow justify-between">
@@ -350,7 +350,7 @@ const partnerLogos = [
               width={project.dims.width}
               height={project.dims.height}
               class={`w-full h-full object-cover ${project.imgExtra} hover:scale-103 transition-transform duration-300 motion-reduce:transition-none motion-reduce:hover:scale-100`}
-              loading="lazy"
+              loading="lazy" decoding="async"
             />
           </div>
           <div class="p-6 flex flex-col flex-grow">
@@ -429,7 +429,7 @@ const partnerLogos = [
               width={logo.dims.width}
               height={logo.dims.height}
               class={logo.cls}
-              loading="lazy"
+              loading="lazy" decoding="async"
             />
           </a>
         ))}

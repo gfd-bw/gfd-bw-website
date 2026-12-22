@@ -2,7 +2,7 @@
 title: "Buchvorstellung „Fethullah Gülen: A life of Hizmet“"
 date: 2021-05-20
 location: ""
-description: "Am 20.05.2021 fand eine Buchvorstellung zur ersten kritischen Biographie Fethullah Gülens statt. In englischer Sprache nahm uns der Historiker Jon Pahl mit auf eine Reise, auf der wir Weisheit und Kon"
+description: "Am 20.05.2021 fand eine Buchvorstellung zur ersten kritischen Biographie Fethullah Gülens statt."
 categories: []
 past: true
 image: "/images/A-Life-of-Hizmet_1024x1024.jpg"

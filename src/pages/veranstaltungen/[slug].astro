@@ -3,7 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { getImageDimensions } from '../../utils/imageDimensions';
-import { getEventEndTimestamp, isEventPast } from '../../utils/events';
+import { getEventEndTimestamp, isEventPast, buildSchemaPostalAddress, isRenderableImage } from '../../utils/events';
 
 export async function getStaticPaths() {
   const events = await getCollection('events');
@@ -26,7 +26,8 @@ const dateFormatted = new Intl.DateTimeFormat('de-DE', {
   month: 'long',
   day: 'numeric',
 }).format(event.data.date);
-const imgDims = event.data.image ? getImageDimensions(event.data.image) : null;
+const safeImage = isRenderableImage(event.data.image) ? event.data.image : undefined;
+const imgDims = safeImage ? getImageDimensions(safeImage) : null;
 const cutoffMs = getEventEndTimestamp(event);
 const eventIsPast = isEventPast(event);
 const isOnline = event.data.format === 'online' || event.data.location?.toLowerCase().includes('online') || event.data.location?.toLowerCase().includes('zoom');
@@ -34,7 +35,10 @@ const format = event.data.format || (isOnline ? 'online' : 'praesenz');
 
 const siteUrl = 'https://gfd-bw.org';
 const eventUrl = `${siteUrl}/veranstaltungen/${event.slug}`;
-const imageUrl = event.data.image ? `${siteUrl}${event.data.image.startsWith('/') ? event.data.image : '/' + event.data.image}` : undefined;
+const defaultOgImage = `${siteUrl}/images/Luftaufnahme_vom_Birkenkopf_in_Stuttgart-scaled.jpg`;
+const imageUrl = safeImage
+  ? `${siteUrl}${safeImage.startsWith('/') ? safeImage : '/' + safeImage}`
+  : defaultOgImage;
 
 const locationQuery = event.data.address || event.data.location || '';
 const googleMapsUrl = locationQuery
@@ -66,17 +70,14 @@ const eventJsonLd = {
     : {
         '@type': 'Place',
         name: event.data.location || 'Gesellschaft für Dialog Baden-Württemberg e.V.',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: event.data.address,
-          addressLocality: event.data.location?.includes('Mannheim') ? 'Mannheim' : 'Stuttgart',
-          addressRegion: 'Baden-Württemberg',
-          addressCountry: 'DE',
-        },
+        address: buildSchemaPostalAddress(event.data.location, event.data.address),
       },
-  image: imageUrl ? [imageUrl] : undefined,
+  image: [imageUrl],
   organizer: {
+    '@type': 'Organization',
     '@id': `${siteUrl}/#organization`,
+    name: 'Gesellschaft für Dialog Baden-Württemberg e.V.',
+    url: siteUrl,
   },
 };
 
@@ -108,7 +109,7 @@ const breadcrumbJsonLd = {
 <BaseLayout
   title={event.data.title}
   description={event.data.description || `${event.data.title} – Veranstaltung der Gesellschaft für Dialog Baden-Württemberg e.V. am ${dateFormatted}.`}
-  image={event.data.image}
+  image={safeImage}
   jsonLd={[eventJsonLd, breadcrumbJsonLd]}
 >
   <PageHeader
@@ -153,17 +154,41 @@ const breadcrumbJsonLd = {
       </div>
     </div>
 
-    {event.data.image && imgDims && (
+    {safeImage && imgDims && (
       <div class="rounded-lg overflow-hidden border border-[#E5DFD5] max-h-[460px] w-full bg-[#FAF8F5] flex items-center justify-center">
         <img
-          src={event.data.image}
+          src={safeImage}
           alt={event.data.title}
           width={imgDims.width}
           height={imgDims.height}
+          decoding="async"
           class="w-full h-full object-contain max-h-[460px]"
           loading="eager"
           fetchpriority="high"
         />
+      </div>
+    )}
+
+    {event.data.flyerPdf && (
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white rounded-lg border border-[#E5DFD5] shadow-xs">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-brand-light flex items-center justify-center text-brand-navy flex-shrink-0">
+            <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </div>
+          <div>
+            <span class="font-heading font-bold text-sm text-brand-navy block">Veranstaltungsflyer & Programm (PDF)</span>
+            <span class="text-xs text-slate-500">Alle Details zum Herunterladen und Ausdrucken</span>
+          </div>
+        </div>
+        <a
+          href={event.data.flyerPdf}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-blue text-white font-heading font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-md shadow-xs transition-colors flex-shrink-0"
+        >
+          <span>PDF herunterladen</span>
+          <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        </a>
       </div>
     )}
 

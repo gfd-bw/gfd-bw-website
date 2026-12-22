@@ -3,7 +3,7 @@ title: "Jahresempfang unseres Landesverbands"
 date: 2024-02-22
 endDate: 2024-03-07
 location: "Lessing-Schulen"
-description: "Gerade in diesen Zeiten, die unsere Gesellschaft auf eine Zerreißprobe stellen und uns mit unterschiedlichen Herausforderungen wie Pandemien, Kriege, Nationalismus und Rechtsextremismus, Antisemitismu"
+description: "Gerade in diesen Zeiten, die unsere Gesellschaft auf eine Zerreißprobe stellen und uns mit unterschiedlichen Herausforderungen wie Pandemien, Kriege…"
 categories: []
 past: true
 image: "/images/LBE2-scaled.jpg"

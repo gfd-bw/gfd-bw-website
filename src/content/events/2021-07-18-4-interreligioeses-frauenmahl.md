@@ -2,7 +2,7 @@
 title: "4. Interreligiöses Frauenmahl - „Yakamoz – Die Reflexion des Mondes auf dem Wasser“"
 date: 2021-07-18
 location: "Evangelisches Bildungszentrum Hospitalhof"
-description: "[Bildquelle: Interreligiöses Frauenmahl 2020 ] Aufeinander hören – miteinander essen – einander begegnen: Hier zur Einladung der KDFB Wir freuen uns auf unsere zweite Präsensveranstaltung in diesem Ja"
+description: "[Bildquelle: Interreligiöses Frauenmahl 2020 ] Aufeinander hören – miteinander essen – einander begegnen: Hier zur Einladung der KDFB Wir freuen uns auf…"
 categories: []
 past: true
 image: "/images/interreligiöses-Frauenmahl-2020.jpg"

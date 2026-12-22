@@ -3,7 +3,7 @@ title: "6. Abrahamitisches Symposium"
 date: 2019-11-20
 endDate: 2019-11-23
 location: "Universität Tübingen"
-description: "Bericht 6. Abrahamitisches Symposium Tübingen Die Veranstaltung begann mit einem Grußwort von Herrn Burak Alpertonga (GFD), Herrn Dr. Günther Gebhardt (Stiftung Weltethos) und Herrn Karl-Hermann Blick"
+description: "Bericht 6. Abrahamitisches Symposium Tübingen Die Veranstaltung begann mit einem Grußwort von Herrn Burak Alpertonga (GFD), Herrn Dr."
 categories: []
 past: true
 ---

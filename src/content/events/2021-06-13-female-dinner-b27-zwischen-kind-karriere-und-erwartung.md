@@ -2,7 +2,7 @@
 title: "Female Dinner (B27) - Zwischen Kind, Karriere und Erwartung"
 date: 2021-06-13
 location: "Evangelisches Bildungszentrum Hospitalhof"
-description: "Hier zum Beitrag vom Hospitalhof Am 13.06.2021 fand unser erstes Female Dinner (B27) statt. Diese neue Veranstaltungsreihe bringt Frauen bis 35 Jahre zusammen und ermöglicht Vernetzung und Austausch. "
+description: "Hier zum Beitrag vom Hospitalhof Am 13.06.2021 fand unser erstes Female Dinner (B27) statt."
 categories: []
 past: true
 image: "/images/female-dinner-bild.jpg"

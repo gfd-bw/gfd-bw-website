@@ -2,7 +2,7 @@
 title: "Lernkreis Bibel-Koran mit Prof. Dr. Kuschel - Anfang des Lebens, Auferweckung zu neuem Leben"
 date: 2026-02-12
 location: "Stuttgarter Lehrhaus im Paul-Gerhard-Zentrum"
-description: "Die Gesellschaft für Dialog Baden-Württemberg und die Stiftung Stuttgarter Lehrhaus für interreligiösen Dialog laden herzlich ein zur Fortsetzung der Lernkreisreihe „ Die Bibel im Koran “ In einer Zei"
+description: "Die Gesellschaft für Dialog Baden-Württemberg und die Stiftung Stuttgarter Lehrhaus für interreligiösen Dialog laden herzlich ein zur Fortsetzung der…"
 categories: []
 past: true
 ---

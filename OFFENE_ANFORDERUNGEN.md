@@ -45,3 +45,23 @@ Dokumentation der Anforderungen und Platzhalter, die auf der Website der **Gesel
   - Für den produktiven Login unter `/admin` GitHub-OAuth über Netlify (oder einen OAuth-Proxy) konfigurieren, damit Redakteure Veranstaltungen und Beiträge im Browser pflegen können.
 - [ ] **Datenschutzerklärung an produktives Setup anpassen (`src/pages/datenschutz.astro`):**
   - Sobald ein externer Spendendienstleister (z. B. betterplace, HelpDirect oder PayPal) eingebunden und der finale Hosting-Anbieter (z. B. Netlify) live geschaltet ist, die konkreten Auftragsverarbeiter in der Datenschutzerklärung ergänzen.
+
+---
+
+## 4. SEO- & Performance-Optimierung (Core Web Vitals & Strukturierte Daten)
+
+**Status:** Umgesetzt & verifiziert (22.12.2026)  
+**Betroffene Dateien:** `src/content/config.ts`, `public/admin/config.yml`, `scripts/optimize-images.mjs`, `tailwind.config.mjs`, `astro.config.mjs`, `netlify.toml`, `public/robots.txt`, `src/pages/404.astro`, `src/layouts/BaseLayout.astro`, `src/utils/events.ts`, `src/pages/veranstaltungen/[slug].astro`, `src/pages/aktuelles/[slug].astro`
+
+### Umsetzung
+- [x] **PDF-Titelbilder repariert & eigenes `flyerPdf`-Feld eingeführt:**
+  - 4 PDF-Dateien im Feld `image:` durch gerenderte `.webp`-Vorschaubilder ersetzt und PDFs als Download-Button (`flyerPdf`) auf den Event-Detailseiten sowie in Sveltia CMS (`public/admin/config.yml`) eingebunden.
+- [x] **Bildkomprimierung (-91 %) & Altlasten-Bereinigung:**
+  - Header-Logo von `422,8 KB` auf `~21 KB` reduziert, über 50 Großbilder nach `.webp` konvertiert, Partnerlogos skaliert und ungenutzte Dateien aus `public/images/` entfernt (`147 MB → ~13 MB`).
+  - Clientseitige WebP-Konvertierung beim Upload in Sveltia CMS sowie `npm run optimize:images` (`scripts/optimize-images.mjs`) eingerichtet.
+- [x] **Artikel-Typografie (`@tailwindcss/typography`) aktiviert:**
+  - Saubere Absatz-, Überschriften- und Listenformatierung (`.prose`) auf allen Event- und Beitragsseiten hergestellt.
+- [x] **Technisches SEO, JSON-LD, Meta-Descriptions & Caching:**
+  - Dynamische Orts- und Ländererkennung (`buildSchemaPostalAddress`) für Schema.org `Event` JSON-LD (behebt pauschales `Stuttgart`-Tagging).
+  - Über 85 beim Import abgeschnittene/leere Meta-Descriptions bereinigt, spanischen Demo-Slug nach `2020-02-14-lesung-mit-jochen-thies.md` inkl. `301`-Redirect umbenannt.
+  - Eigene `404.astro`, `Disallow: /admin/` in `robots.txt`, `trailingSlash: 'never'`, Font-Subsetting (`latin`/`latin-ext`) mit WOFF2-Preload sowie `Cache-Control`-Header in `netlify.toml` eingerichtet.

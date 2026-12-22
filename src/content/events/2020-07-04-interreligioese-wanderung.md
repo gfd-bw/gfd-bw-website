@@ -2,7 +2,7 @@
 title: "Interreligiöse Wanderung"
 date: 2020-07-04
 location: ""
-description: "Am Samstag, 04.07.2020, wanderten wir mit 16 TeilnehmerInnen zusammen von Stuttgart-Degerloch bis zum Bürgerwald. Dabei kamen wir unter anderem an der Schwälblesklinge und den „Heslacher Wasserfällen“"
+description: "Am Samstag, 04.07.2020, wanderten wir mit 16 TeilnehmerInnen zusammen von Stuttgart-Degerloch bis zum Bürgerwald."
 categories: []
 past: true
 image: "/images/Luftaufnahme_vom_Birkenkopf_in_Stuttgart-scaled.jpg"

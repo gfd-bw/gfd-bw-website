@@ -2,7 +2,7 @@
 title: "Gemeinsam gegen Einsamkeit – „Circle of Friends“"
 date: 2025-09-16
 categories: ["Aktuelles", "Projekte", "Veranstaltungen"]
-description: "PDF Gemeinsam gegen Einsamkeit – „Circle of Friends“ Ein innovatives Kurskonzept für mehr Miteinander Einsamkeit betrifft immer mehr Menschen – unabhängig von Alter oder Lebenssituation. Die Gesellsch"
+description: "PDF Gemeinsam gegen Einsamkeit – „Circle of Friends“ Ein innovatives Kurskonzept für mehr Miteinander Einsamkeit betrifft immer mehr Menschen – unabhängig…"
 image: "/images/Werbeflyer-Gemeinsam-gegen-Einsam.webp"
 ---
 

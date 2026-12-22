@@ -7,25 +7,25 @@ const pastProjects = [
   {
     title: 'Deutscher Dialogpreis 2023 & 2025',
     year: '2023 / 2025',
-    image: '/images/Deutscher_Dialogpreis_2023.jpg',
+    image: '/images/Deutscher_Dialogpreis_2023.webp',
     desc: 'Bundesweite Auszeichnung für herausragende Persönlichkeiten und Initiativen, die sich um den interreligiösen Dialog, Demokratieförderung und Zusammenhalt verdient gemacht haben.',
   },
   {
     title: 'Trialogreise nach Israel & Palästina',
     year: '2023',
-    image: '/images/PHOTO-2026-06-10-11-31-53.jpg',
+    image: '/images/PHOTO-2026-06-10-11-31-53.webp',
     desc: 'Eine interreligiöse Studien- und Begegnungsreise mit Teilnehmenden aus Judentum, Christentum und Islam zu historischen Stätten und zivilgesellschaftlichen Dialogpartnern vor Ort.',
   },
   {
     title: 'Trialogreise nach Spanien (Andalusien)',
     year: '2026',
-    image: '/images/Andalusien.png',
+    image: '/images/Andalusien.webp',
     desc: 'Begegnungen auf den Spuren der Convivencia – des historischen Zusammenlebens der drei monotheistischen Religionen in Córdoba, Sevilla und Granada.',
   },
   {
     title: 'Interreligiöses Frauenmahl (Reihe 1 bis 4)',
     year: '2021 – 2024',
-    image: '/images/Frauenmahl1-scaled.jpg',
+    image: '/images/Frauenmahl1-scaled.webp',
     desc: 'Vierteilige Reihe mit festlichen Abendessen, Tischreden von Theologinnen und intensivem spirituellem Gedankenaustausch.',
   },
   {
@@ -55,7 +55,7 @@ const pastProjects = [
               width={p.dims.width}
               height={p.dims.height}
               class="w-full h-full object-cover"
-              loading="lazy"
+              loading="lazy" decoding="async"
             />
           </div>
         )}

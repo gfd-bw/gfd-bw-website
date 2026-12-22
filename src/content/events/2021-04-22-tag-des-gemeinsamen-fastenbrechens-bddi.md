@@ -2,7 +2,7 @@
 title: "Tag des gemeinsamen Fastenbrechens - BDDI"
 date: 2021-04-22
 location: ""
-description: "Am 22.04.2021 ist der Tag des gemeinsamen Fastenbrechens. Normalerweise organisieren wir jedes Jahr an Ramadan Fastenbrechen-Veranstaltungen mit zahlreichen Gästen. Da wegen der aktuellen Lage auch di"
+description: "Am 22.04.2021 ist der Tag des gemeinsamen Fastenbrechens. Normalerweise organisieren wir jedes Jahr an Ramadan Fastenbrechen-Veranstaltungen mit…"
 categories: []
 past: true
 image: "/images/Tag-des-gemeinsamen-Iftar-1.png"

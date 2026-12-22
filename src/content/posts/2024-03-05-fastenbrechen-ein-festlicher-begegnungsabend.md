@@ -2,7 +2,7 @@
 title: "FASTENBRECHEN - Ein festlicher Begegnungsabend"
 date: 2024-03-05
 categories: ["Aktuelles", "Projekte", "Veranstaltungen"]
-description: "Herzliche Einladung Sonntag, 17. März 2024 18:00 bis 20:30Uhr FASTENBRECHEN - ein festlicher Begegnungsabend Haus Abraham, die Gesellschaft für Dialog Baden-Württemberg und das Evangelische Bildungsze"
+description: "Herzliche Einladung Sonntag, 17. März 2024 18:00 bis 20:30Uhr FASTENBRECHEN - ein festlicher Begegnungsabend Haus Abraham, die Gesellschaft für Dialog…"
 image: "/images/Abraham.jpg"
 ---
 

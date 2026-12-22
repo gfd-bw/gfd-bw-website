@@ -2,7 +2,7 @@
 title: "Islam Kompakt"
 date: 2023-02-24
 categories: ["Aktuelles", "Projekte", "Veranstaltungen"]
-description: "Der Islam – eine Religion, die heute mehr denn je als Werkzeug politischer Ideologien und gewaltbereiter Extremisten missbraucht wird, hinterlässt ein verzerrtes und Vorurteil behaftetes Bild vom Isla"
+description: "Der Islam – eine Religion, die heute mehr denn je als Werkzeug politischer Ideologien und gewaltbereiter Extremisten missbraucht wird, hinterlässt ein…"
 image: "/images/islam-kompakt-logo-neu.jpg"
 ---
 

@@ -2,7 +2,7 @@
 title: "House of One - Grundsteinlegung des Drei-Religionen-Hauses"
 date: 2021-05-26
 categories: ["Allgemein", "Interreligiöser Dialog"]
-description: "Am 27. Mai 2021 wurde endlich das Grundstein des House of One gelegt - Und Frau Berrin Ileri aus unserem erweiterten Vorstand war live dabei! Das House of One, welches seit 2011 als Pilotenprojekt ges"
+description: "Am 27. Mai 2021 wurde endlich das Grundstein des House of One gelegt - Und Frau Berrin Ileri aus unserem erweiterten Vorstand war live dabei!"
 image: "/images/House-of-One-Rabbiner-Imam-Pfarrer-kopie.jpg"
 ---
 

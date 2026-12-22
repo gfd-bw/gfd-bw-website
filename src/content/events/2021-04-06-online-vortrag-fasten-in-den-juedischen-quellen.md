@@ -2,7 +2,7 @@
 title: "Online-Vortrag: Fasten in den jüdischen Quellen"
 date: 2021-04-06
 location: ""
-description: "[Bild: Jeder jüdische Feiertag beginnt am Vorabend mit einem Kiddusch – einem Segenspruch für Wein und Brot (Challa). Zum Fastenende macht man das ebenfalls.] \"Mein Herz ist geschlagen, ... dass ich s"
+description: "[Bild: Jeder jüdische Feiertag beginnt am Vorabend mit einem Kiddusch – einem Segenspruch für Wein und Brot (Challa)."
 categories: []
 past: true
 image: "/images/Challa-Wein-min-3.jpg"

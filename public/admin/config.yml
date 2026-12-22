@@ -10,6 +10,18 @@ local_backend: true
 media_folder: "public/images"
 public_folder: "/images"
 
+# Automatische Bildoptimierung beim Upload in Sveltia CMS (WebP & max. 1600px)
+media_libraries:
+  default:
+    config:
+      max_file_size: 10485760
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
 # Deutsche Benutzeroberfläche
 locale: "de"
 
@@ -43,10 +55,11 @@ collections:
       - { label: "Zoom-Meeting-Link (nur für Online & Hybrid)", name: "zoomUrl", widget: "string", required: false, hint: "z.B. https://zoom.us/j/82415082026" }
       - { label: "Zoom Meeting-ID (optional)", name: "zoomMeetingId", widget: "string", required: false, hint: "z.B. 824 1508 2026" }
       - { label: "Zoom Kenncode / Passwort (optional)", name: "zoomPasscode", widget: "string", required: false }
-      - { label: "Kurzbeschreibung (Vorschau & Google-Suche)", name: "description", widget: "text", required: false }
+      - { label: "Kurzbeschreibung (Vorschau & Google-Suche)", name: "description", widget: "text", required: false, hint: "Ideal: 130–160 Zeichen für Google-Suchergebnisse" }
       - { label: "Kategorien", name: "categories", widget: "list", required: false, hint: "z.B. 'Interreligiöser Dialog', 'Demokratie', 'Frauenmahl'" }
-      - { label: "Titelbild / Veranstaltungsflyer", name: "image", widget: "image", required: false }
-      - { label: "Bereits vergangen?", name: "past", widget: "boolean", default: false, hint: "Kann manuell oder per Datum gefiltert werden" }
+      - { label: "Titelbild (nur JPG, PNG, WebP)", name: "image", widget: "image", required: false, hint: "Bitte nur Bilddateien hochladen – PDFs gehören ins Feld darunter." }
+      - { label: "Veranstaltungsflyer / Programm als PDF (optional)", name: "flyerPdf", widget: "file", required: false, hint: "Erzeugt automatisch einen PDF-Download-Button auf der Veranstaltungsseite." }
+      - { label: "Bereits vergangen?", name: "past", widget: "boolean", default: false, hint: "Wird zusätzlich automatisch anhand des Datums geprüft" }
       - { label: "Ausführlicher Beschreibungstext", name: "body", widget: "markdown" }
 
   # 2. Aktuelles / Berichte

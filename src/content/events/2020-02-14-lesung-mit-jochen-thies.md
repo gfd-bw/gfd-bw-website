@@ -2,7 +2,7 @@
 title: "Lesung mit Jochen Thies"
 date: 2020-02-14
 location: ""
-description: "Vor 75 Jahren begann die Schlussphase des Zweiten Weltkriegs. Eine Streitmacht, wie sie die Welt noch nicht gesehen hatte, landete am 6. Juni 1944 in der Normandie. Ein knappes Jahr später war Europa "
+description: "Vor 75 Jahren begann die Schlussphase des Zweiten Weltkriegs. Eine Streitmacht, wie sie die Welt noch nicht gesehen hatte, landete am 6."
 categories: []
 past: true
 ---

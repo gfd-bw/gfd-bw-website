@@ -2,7 +2,7 @@
 title: "Maria im Christentum und Islam"
 date: 2021-01-21
 location: ""
-description: "In der Veranstaltung am 21.1. kam es zu einer spannenden Diskussion zum Thema „Maria in den Religionen“, das von der Theologin Barbara Janz-Spaeth und dem Theologen Samet Er geführt wurde. Dabei warf "
+description: "In der Veranstaltung am 21.1. kam es zu einer spannenden Diskussion zum Thema „Maria in den Religionen“, das von der Theologin Barbara Janz-Spaeth und dem…"
 categories: []
 past: true
 ---

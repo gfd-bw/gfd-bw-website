@@ -2,7 +2,7 @@
 title: "Online-Vortrag: Fasten im Islam - Spiritualität, Gesundheit und Gesellschaft"
 date: 2021-04-08
 location: ""
-description: "Am 08.04.2021 sprach die Islam-Theologin Ürüncü über den Wert und die Grundlagen des Fastens im Islam - sowie spirituelle und gesellschaftliche Auswirkungen. Der Fastenmonat Ramadan verläuft in Zeiten"
+description: "Am 08.04.2021 sprach die Islam-Theologin Ürüncü über den Wert und die Grundlagen des Fastens im Islam - sowie spirituelle und gesellschaftliche…"
 categories: []
 past: true
 image: "/images/Datteln.jpg"

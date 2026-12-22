@@ -3,7 +3,7 @@ title: "Vielfalt Lesen - Women's literature Club"
 date: 2024-03-01
 endDate: 2024-03-07
 location: "Wilma Wunder"
-description: "Trete ein in die Welt des interkulturellen Buchclubs, wo Worte zu Brücken zwischen Kulturen werden. Tauche ein in Erzählungen, die die Facetten der menschlichen Erfahrung in all ihrer Vielfalt einfang"
+description: "Trete ein in die Welt des interkulturellen Buchclubs, wo Worte zu Brücken zwischen Kulturen werden."
 categories: []
 past: true
 image: "/images/viels-scaled.jpg"

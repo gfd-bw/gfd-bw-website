@@ -8,9 +8,9 @@ address: ''
 zoomUrl: ''
 zoomMeetingId: ''
 zoomPasscode: ''
-description: 'Wie entstehen extremistische Einstellungen? Was verbindet Islamismus und Rechtsextremismus – und worin unterscheiden sie sich? Und vor allem: Was können wir als Gesellschaft und als Individuen tun, um'
+description: "Wie entstehen extremistische Einstellungen? Was verbindet Islamismus und Rechtsextremismus – und worin unterscheiden sie sich?"
 categories: []
-image: /images/stuttgartergespraeche.jpg
+image: /images/stuttgartergespraeche.webp
 past: true
 ---
 

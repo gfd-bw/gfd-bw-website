@@ -2,7 +2,7 @@
 title: "3. Interreligiöses Frauenmahl"
 date: 2020-07-19
 location: ""
-description: "[Bildquelle: https://www.kdfb-drs.de/fileadmin/ ] Aufeinander hören – miteinander essen – einander begegnen: Hier gelangst du zum Bericht vom Evangelischen Gemeindeblatt Bei unserem diesjährigen inter"
+description: "[Bildquelle: ] Aufeinander hören – miteinander essen – einander begegnen: Hier gelangst du zum Bericht vom Evangelischen Gemeindeblatt Bei unserem…"
 categories: []
 past: true
 image: "/images/Interreligiöses-Frauenmahl-2020-2.jpg"

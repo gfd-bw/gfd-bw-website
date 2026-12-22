@@ -71,3 +71,73 @@ export function partitionEvents(events: EventEntry[], nowMs: number = Date.now()
 
   return { upcoming, past };
 }
+
+/**
+ * Prüft, ob ein Bildpfad tatsächlich ein im Browser darstellbares Bildformat ist
+ * (schützt vor versehentlich hinterlegten PDF-, TIFF- oder HEIC-Dateien).
+ */
+export function isRenderableImage(src?: string | null): src is string {
+  if (!src || typeof src !== 'string') return false;
+  const clean = src.split('?')[0].toLowerCase().trim();
+  if (!clean) return false;
+  return !clean.endsWith('.pdf') && !clean.endsWith('.tiff') && !clean.endsWith('.tif') && !clean.endsWith('.heic');
+}
+
+const KNOWN_LOCATIONS: Array<{
+  match: RegExp;
+  locality: string;
+  region?: string;
+  country: string;
+}> = [
+  { match: /stuttgart|hospitalhof|bad cannstatt|lessing-schulen|cafe 44|café 44|wilma wunder/i, locality: 'Stuttgart', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /mannheim/i, locality: 'Mannheim', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /tübingen|tuebingen/i, locality: 'Tübingen', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /\bulm\b/i, locality: 'Ulm', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /pforzheim/i, locality: 'Pforzheim', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /schorndorf/i, locality: 'Schorndorf', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /remseck/i, locality: 'Remseck am Neckar', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /ludwigsburg/i, locality: 'Ludwigsburg', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /esslingen/i, locality: 'Esslingen am Neckar', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /reutlingen/i, locality: 'Reutlingen', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /karlsruhe/i, locality: 'Karlsruhe', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /heidelberg/i, locality: 'Heidelberg', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /freiburg/i, locality: 'Freiburg im Breisgau', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /heilbronn/i, locality: 'Heilbronn', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /tuttlingen/i, locality: 'Tuttlingen', region: 'Baden-Württemberg', country: 'DE' },
+  { match: /berlin/i, locality: 'Berlin', region: 'Berlin', country: 'DE' },
+  { match: /frankfurt/i, locality: 'Frankfurt am Main', region: 'Hessen', country: 'DE' },
+  { match: /spanien|madrid|andalusien|córdoba|sevilla|granada/i, locality: 'Madrid', country: 'ES' },
+  { match: /israel|jerusalem|tel aviv/i, locality: 'Jerusalem', country: 'IL' },
+];
+
+export function buildSchemaPostalAddress(location?: string, address?: string): Record<string, string> {
+  const combined = `${address || ''} ${location || ''}`.trim();
+  const result: Record<string, string> = {
+    '@type': 'PostalAddress',
+  };
+
+  if (address) {
+    const plzMatch = address.match(/^(.*?)[,\s]+(\d{5})\s+([A-ZÄÖÜa-zäöüß][A-ZÄÖÜa-zäöüß\s\-]+)$/);
+    if (plzMatch) {
+      if (plzMatch[1].trim()) result.streetAddress = plzMatch[1].trim().replace(/,$/, '');
+      result.postalCode = plzMatch[2];
+      result.addressLocality = plzMatch[3].trim();
+      result.addressCountry = 'DE';
+      return result;
+    }
+    result.streetAddress = address;
+  }
+
+  for (const entry of KNOWN_LOCATIONS) {
+    if (entry.match.test(combined)) {
+      result.addressLocality = entry.locality;
+      if (entry.region) result.addressRegion = entry.region;
+      result.addressCountry = entry.country;
+      return result;
+    }
+  }
+
+  result.addressRegion = 'Baden-Württemberg';
+  result.addressCountry = 'DE';
+  return result;
+}

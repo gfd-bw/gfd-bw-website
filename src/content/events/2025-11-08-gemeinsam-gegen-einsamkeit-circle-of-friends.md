@@ -2,7 +2,7 @@
 title: "Gemeinsam gegen Einsamkeit – „Circle of Friends“"
 date: 2025-11-08
 location: ""
-description: "Ein innovatives Kurskonzept für mehr Miteinander Einsamkeit betrifft immer mehr Menschen – unabhängig von Alter oder Lebenssituation. Die Gesellschaft für Dialog Baden-Württemberg engagiert sich gemei"
+description: "Ein innovatives Kurskonzept für mehr Miteinander Einsamkeit betrifft immer mehr Menschen – unabhängig von Alter oder Lebenssituation."
 categories: []
 past: true
 image: "/images/Werbeflyer-Gemeinsam-gegen-Einsam.webp"

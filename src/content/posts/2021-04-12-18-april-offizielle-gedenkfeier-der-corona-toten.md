@@ -2,7 +2,7 @@
 title: "18. April - Offizielle Gedenkfeier der Corona-Toten"
 date: 2021-04-12
 categories: ["Gesellschaft und Politik"]
-description: "Seit Beginn der Pandemie im März 2020 sind in Deutschland nun mehr als 78.000 Menschen in Zusammenhang mit dem Virus Sars-Cov-2 gestorben (Stand: 12.04.2021). Es handelt sich um 78.000 Verstorbene, um"
+description: "Seit Beginn der Pandemie im März 2020 sind in Deutschland nun mehr als 78.000 Menschen in Zusammenhang mit dem Virus Sars-Cov-2 gestorben (Stand…"
 image: "/images/Gedenkfeier-Artikel.jpg"
 ---
 

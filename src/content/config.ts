@@ -17,6 +17,7 @@ const events = defineCollection({
     categories: z.array(z.string()).default([]),
     past: z.boolean().default(false),
     image: z.string().optional(),
+    flyerPdf: z.string().optional(),
   }),
 });
 

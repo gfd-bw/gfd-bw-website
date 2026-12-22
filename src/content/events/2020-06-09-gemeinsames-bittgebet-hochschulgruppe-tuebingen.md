@@ -2,7 +2,7 @@
 title: "Gemeinsames Bittgebet (Hochschulgruppe Tübingen)"
 date: 2020-06-09
 location: ""
-description: "Anlässlich des Ausnahmezustandes aufgrund der Corona-Pandemie hat unsere Hochschulgruppe in Tübingen am 09. Juni 2020 ein gemeinsames Bittgebet für die Welt verrichtet. Acht verschieden Vereine unters"
+description: "Anlässlich des Ausnahmezustandes aufgrund der Corona-Pandemie hat unsere Hochschulgruppe in Tübingen am 09."
 categories: []
 past: true
 ---
