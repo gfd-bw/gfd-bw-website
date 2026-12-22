@@ -59,7 +59,12 @@ async function run() {
   }
 
   // 3. Collect all currently referenced /images/... paths across src/
-  const referencedSet = new Set(['/images/Logo-GfD-BW--scaled.png', '/images/Logo-GfD-BW.webp']);
+  const referencedSet = new Set([
+    '/images/Logo-GfD-BW--scaled.png',
+    '/images/Logo-GfD-BW-320.png',
+    '/images/Logo-GfD-BW-466.png',
+    '/images/Logo-GfD-BW.webp',
+  ]);
   for (const sf of srcFiles) {
     const content = fs.readFileSync(sf, 'utf8');
     const matches = content.matchAll(/\/images\/[^\s"'\)\]>`;,]+/g);
@@ -75,6 +80,8 @@ async function run() {
   for (const relPath of [...referencedSet]) {
     if (
       relPath === '/images/Logo-GfD-BW--scaled.png' ||
+      relPath === '/images/Logo-GfD-BW-320.png' ||
+      relPath === '/images/Logo-GfD-BW-466.png' ||
       relPath === '/images/Logo-GfD-BW.webp' ||
       relPath === '/images/Luftaufnahme_vom_Birkenkopf_in_Stuttgart-scaled.jpg'
     ) {

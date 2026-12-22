@@ -7,9 +7,9 @@ export default {
     extend: {
       colors: {
         brand: {
-          blue: '#4685AE',
+          blue: '#356F96',
           navy: '#1E3A5F',
-          steel: '#4A7C9E',
+          steel: '#386888',
           light: '#EAF2F8',
         },
         body: {

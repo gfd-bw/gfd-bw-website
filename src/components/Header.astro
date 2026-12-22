@@ -84,13 +84,16 @@ const navItems = [
     <!-- Brand Logo -->
     <a href="/" class="flex items-center gap-3 group py-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue" aria-label="Gesellschaft für Dialog Baden-Württemberg e.V. Startseite">
       <img
-        src="/images/Logo-GfD-BW--scaled.png"
+        src="/images/Logo-GfD-BW-320.png"
+        srcset="/images/Logo-GfD-BW-320.png 320w, /images/Logo-GfD-BW-466.png 466w"
+        sizes="(min-width: 640px) 160px, 233px"
         alt="Gesellschaft für Dialog Baden-Württemberg e.V."
         class="h-10 sm:h-12 w-auto object-contain max-w-[220px] sm:max-w-[260px]"
-        width="260"
-        height="50"
+        width="160"
+        height="48"
         loading="eager"
-        fetchpriority="high" decoding="async"
+        fetchpriority="high"
+        decoding="async"
       />
     </a>
 
