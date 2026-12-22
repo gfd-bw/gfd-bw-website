@@ -22,7 +22,7 @@ const dateFormatted = new Intl.DateTimeFormat('de-DE', {
 const imgDims = safeImage ? getImageDimensions(safeImage) : null;
 ---
 
-<article class="bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel/50 transition-colors flex flex-col overflow-hidden h-full group hover:shadow-xs">
+<article class="relative bg-white rounded-lg border border-[#E5DFD5] hover:border-brand-steel/50 transition-colors flex flex-col overflow-hidden h-full group hover:shadow-xs">
   {safeImage && imgDims && (
     <div class="h-44 w-full overflow-hidden bg-[#F3EFE9] relative border-b border-[#EBE5DC]">
       <img
@@ -50,7 +50,7 @@ const imgDims = safeImage ? getImageDimensions(safeImage) : null;
 
     <!-- Title -->
     <h3 class="font-heading font-bold text-base sm:text-lg text-brand-navy leading-snug mb-2.5 group-hover:text-brand-steel transition-colors">
-      <a href={`/aktuelles/${slug}`} class="rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+      <a href={`/aktuelles/${slug}`} class="after:absolute after:inset-0 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
         {title}
       </a>
     </h3>
@@ -62,15 +62,12 @@ const imgDims = safeImage ? getImageDimensions(safeImage) : null;
       </p>
     )}
 
-    <!-- Read More -->
-    <div class="pt-3 border-t border-[#EFECE6] mt-auto">
-      <a
-        href={`/aktuelles/${slug}`}
-        class="inline-flex items-center text-xs font-semibold text-brand-navy group-hover:text-brand-steel transition-colors gap-1.5 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
-      >
+    <!-- Read More Indicator (entire card is clickable via the title link) -->
+    <div class="pt-3 border-t border-[#EFECE6] mt-auto" aria-hidden="true">
+      <span class="inline-flex items-center text-xs font-semibold text-brand-navy group-hover:text-brand-steel transition-colors gap-1.5">
         <span>Beitrag lesen</span>
         <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-      </a>
+      </span>
     </div>
   </div>
 </article>
