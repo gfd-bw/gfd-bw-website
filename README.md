@@ -114,9 +114,9 @@ Beim nächsten Build (`npm run build`) werden automatisch alle Übersichtsseiten
 
 ---
 
-## 🌐 Bereitstellung (Netlify / Vercel)
+## 🌐 Bereitstellung (Netlify)
 
-Die Website ist für **Netlify** (oder Vercel / GitHub Pages) vorkonfiguriert:
+Die Website ist für **Netlify** vorkonfiguriert:
 1. Repository auf GitHub pushen.
 2. Neues Projekt in Netlify mit dem Repository verknüpfen.
 3. Build-Befehl: `npm run build`
