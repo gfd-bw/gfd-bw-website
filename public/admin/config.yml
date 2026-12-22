@@ -1,7 +1,9 @@
 backend:
   name: github
-  repo: sidkioku/gfd-bw-website
+  repo: gfd-bw/gfd-bw-website
   branch: master
+  base_url: https://gfd-bw.org
+  auth_endpoint: api/auth
 
 # Erlaubt lokales Testen im Entwicklungsmodus
 local_backend: true

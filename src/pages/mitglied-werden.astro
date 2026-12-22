@@ -16,13 +16,11 @@ import PageHeader from '../components/PageHeader.astro';
         Als Fördermitglied der Gesellschaft für Dialog Baden-Württemberg e.V. unterstützen Sie unsere Dialog- und Bildungsarbeit ideell und finanziell, erhalten regelmäßige Einblicke in unsere Projekte und stärken nachhaltig das gesellschaftliche Miteinander.
       </p>
 
-      <!-- Netlify Membership Application Form -->
+      <!-- TODO: Externen Formular-Endpunkt (z. B. Web3Forms oder Formspree) in `action` eintragen -->
       <form
         name="mitgliedschaft"
         method="POST"
-        action="/danke/"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
+        action="/danke?form=mitgliedschaft"
         class="space-y-6 pt-4 border-t border-gray-100"
       >
         <p class="hidden">

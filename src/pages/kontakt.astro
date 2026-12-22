@@ -59,7 +59,7 @@ import PageHeader from '../components/PageHeader.astro';
       </div>
     </div>
 
-    <!-- Contact Form (Netlify Form) -->
+    <!-- Contact Form -->
     <div class="bg-white p-8 sm:p-12 rounded-lg border border-[#E5DFD5] shadow-xs space-y-6">
       <div class="space-y-1">
         <h2 class="font-heading font-bold text-2xl text-brand-navy">Schreiben Sie uns eine Nachricht</h2>
@@ -68,13 +68,11 @@ import PageHeader from '../components/PageHeader.astro';
         </p>
       </div>
 
-      <!-- Netlify Form -->
+      <!-- TODO: Externen Formular-Endpunkt (z. B. Web3Forms oder Formspree) in `action` eintragen -->
       <form
         name="kontakt"
         method="POST"
-        action="/danke/"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
+        action="/danke?form=kontakt"
         class="space-y-6"
       >
         <p class="hidden">

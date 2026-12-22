@@ -114,12 +114,14 @@ Beim nächsten Build (`npm run build`) werden automatisch alle Übersichtsseiten
 
 ---
 
-## 🌐 Bereitstellung (Netlify)
+## 🌐 Bereitstellung (Cloudflare Workers)
 
-Die Website ist für **Netlify** vorkonfiguriert:
-1. Repository auf GitHub pushen.
-2. Neues Projekt in Netlify mit dem Repository verknüpfen.
-3. Build-Befehl: `npm run build`
-4. Publish directory: `dist`
-5. Formulare (`name="kontakt"`, `name="mitgliedschaft"`, `name="newsletter"`) werden automatisch und kostenlos von Netlify Forms verarbeitet.
-6. Domain `gfd-bw.org` in Netlify als Custom Domain eintragen und DNS auf Netlify verweisen.
+Die Website ist für **Cloudflare Workers (Static Assets)** vorkonfiguriert (`wrangler.jsonc`, `public/_headers`, `public/_redirects`, `worker/index.ts`):
+1. Repository (`gfd-bw/gfd-bw-website`) in Cloudflare unter *Workers & Pages → Create → Import a repository* verknüpfen.
+2. Build-Befehl: `npm run build`
+3. Deploy-Befehl: `npx wrangler deploy` (Ausgabeverzeichnis `./dist` ist in `wrangler.jsonc` hinterlegt).
+4. **CMS (`/admin`):** GitHub OAuth App anlegen (Callback-URL: `https://gfd-bw.org/api/callback`) und in Cloudflare als Worker-Secrets setzen:
+   - `GITHUB_CLIENT_ID`
+   - `GITHUB_CLIENT_SECRET`
+5. **Formulare (`kontakt`, `mitgliedschaft`, `newsletter`):** Externen Formular-Endpunkt (z. B. Web3Forms oder Formspree) in den jeweiligen `.astro`-Seiten unter `action="..."` hinterlegen.
+6. Domain `gfd-bw.org` in Cloudflare als Custom Domain für den Worker einrichten.

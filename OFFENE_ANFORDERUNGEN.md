@@ -39,12 +39,12 @@ Dokumentation der Anforderungen und Platzhalter, die auf der Website der **Gesel
 
 - [x] **Vereinskonto / IBAN hinterlegen (`src/pages/aktiv-werden.astro`):** Offizielle IBAN (`DE56 6005 0101 0002 2656 47`, BW-Bank) hinterlegt.
 - [x] **Deutsche Danke-/Bestätigungsseite (`/danke`) für alle Formulare (`src/pages/danke.astro`):** Eigene Bestätigungsseite mit kontextabhängigem Text (`kontakt`, `mitgliedschaft`, `newsletter`), `noindex` und Sitemap-Ausschluss hinterlegt.
-- [ ] **Formular-Benachrichtigungen im Netlify-Dashboard prüfen (`kontakt`, `mitgliedschaft`, `newsletter`):**
-  - In Netlify unter *Forms → Form notifications* E-Mail-Benachrichtigungen an `info@gfd-bw.org` einrichten.
-- [ ] **Decap / Netlify CMS Authentifizierung (`public/admin/config.yml`):**
-  - Für den produktiven Login unter `/admin` GitHub-OAuth über Netlify (oder einen OAuth-Proxy) konfigurieren, damit Redakteure Veranstaltungen und Beiträge im Browser pflegen können.
+- [ ] **Externen Formular-Dienst anbinden (`kontakt`, `mitgliedschaft`, `newsletter`):**
+  - Nach dem Umzug von Netlify zu Cloudflare einen externen Formular-Endpunkt (z. B. Web3Forms oder Formspree) in `src/pages/kontakt.astro`, `src/pages/mitglied-werden.astro` und `src/pages/newsletter.astro` eintragen.
+- [ ] **Sveltia CMS GitHub-OAuth-Secrets in Cloudflare hinterlegen (`worker/index.ts`, `public/admin/config.yml`):**
+  - Die OAuth-Endpunkte `/api/auth` und `/api/callback` sind im Worker vorbereitet. Im Cloudflare-Dashboard noch `GITHUB_CLIENT_ID` und `GITHUB_CLIENT_SECRET` als Secrets setzen und eine GitHub OAuth App mit Callback-URL `https://gfd-bw.org/api/callback` anlegen.
 - [ ] **Datenschutzerklärung an produktives Setup anpassen (`src/pages/datenschutz.astro`):**
-  - Sobald ein externer Spendendienstleister (z. B. betterplace, HelpDirect oder PayPal) eingebunden und der finale Hosting-Anbieter (z. B. Netlify) live geschaltet ist, die konkreten Auftragsverarbeiter in der Datenschutzerklärung ergänzen.
+  - Cloudflare (Workers Static Assets) ist bereits eingetragen. Sobald ein externer Formular- oder Spendendienstleister eingebunden wird, die konkreten Auftragsverarbeiter ergänzen.
 
 ---
 

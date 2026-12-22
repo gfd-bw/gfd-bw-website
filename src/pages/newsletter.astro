@@ -12,12 +12,11 @@ import PageHeader from '../components/PageHeader.astro';
   <div class="max-w-2xl mx-auto px-4 sm:px-8 py-16">
     <div class="bg-white p-8 sm:p-12 rounded-xl border border-gray-100 shadow-sm space-y-6">
       <h2 class="font-heading font-bold text-xl text-brand-navy">Newsletter kostenlos abonnieren</h2>
+      <!-- TODO: Externen Formular-Endpunkt (z. B. Web3Forms oder Formspree) in `action` eintragen -->
       <form
         name="newsletter"
         method="POST"
-        action="/danke/"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
+        action="/danke?form=newsletter"
         class="space-y-5"
       >
         <p class="hidden">
