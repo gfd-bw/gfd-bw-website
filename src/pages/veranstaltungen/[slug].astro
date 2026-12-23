@@ -120,7 +120,7 @@ const breadcrumbJsonLd = {
 
   <article class="max-w-4xl mx-auto px-4 sm:px-8 py-12 sm:py-16 space-y-8">
     <!-- Format & Date Quick Banner -->
-    <div class="flex flex-wrap items-center justify-between gap-3 p-4 bg-[#FAF8F5] rounded-lg border border-[#E8E2D8] text-xs sm:text-sm">
+    <div class="flex flex-wrap items-center justify-between gap-3 p-4 bg-mist rounded-lg border border-rule text-xs sm:text-sm">
       <div class="flex items-center gap-2">
         <span class="text-slate-500 font-medium">Format:</span>
         {format === 'online' ? (
@@ -134,7 +134,7 @@ const breadcrumbJsonLd = {
             Hybride Veranstaltung (Vor Ort & Online)
           </span>
         ) : (
-          <span class="inline-flex items-center gap-1.5 font-semibold text-slate-800 bg-[#EFECE6] border border-[#DDD6C9] px-3 py-1 rounded-full">
+          <span class="inline-flex items-center gap-1.5 font-semibold text-slate-800 bg-mist border border-rule px-3 py-1 rounded-full">
             <svg class="w-3.5 h-3.5 text-slate-600" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
             Präsenzveranstaltung (Vor Ort)
           </span>
@@ -155,7 +155,7 @@ const breadcrumbJsonLd = {
     </div>
 
     {safeImage && imgDims && (
-      <div class="rounded-lg overflow-hidden border border-[#E5DFD5] max-h-[460px] w-full bg-[#FAF8F5] flex items-center justify-center">
+      <div class="rounded-lg overflow-hidden border border-rule max-h-[460px] w-full bg-mist flex items-center justify-center">
         <img
           src={safeImage}
           alt={event.data.title}
@@ -170,7 +170,7 @@ const breadcrumbJsonLd = {
     )}
 
     {event.data.flyerPdf && (
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white rounded-lg border border-[#E5DFD5] shadow-xs">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white rounded-lg border border-rule shadow-xs">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-lg bg-brand-light flex items-center justify-center text-brand-navy flex-shrink-0">
             <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
@@ -193,7 +193,7 @@ const breadcrumbJsonLd = {
     )}
 
     <!-- Event Body Content -->
-    <div class="bg-white p-8 sm:p-12 rounded-lg border border-[#E5DFD5] shadow-xs prose prose-slate max-w-none prose-headings:font-heading prose-headings:text-brand-navy prose-headings:scroll-mt-24 prose-a:text-brand-steel prose-a:underline hover:prose-a:text-brand-navy">
+    <div class="bg-white p-8 sm:p-12 rounded-lg border border-rule shadow-xs prose prose-slate max-w-none prose-headings:font-heading prose-headings:text-brand-navy prose-headings:scroll-mt-24 prose-a:text-brand-steel prose-a:underline hover:prose-a:text-brand-navy">
       <Content />
     </div>
 
@@ -207,7 +207,7 @@ const breadcrumbJsonLd = {
               <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
             </div>
             <div>
-              <span class="text-[11px] font-semibold text-sky-800 uppercase tracking-wider block">Online-Teilnahme</span>
+              <span class="text-[11px] font-semibold text-sky-800 block">Online-Teilnahme</span>
               <h2 class="font-heading font-bold text-base text-brand-navy">Virtueller Raum (Zoom)</h2>
             </div>
           </div>
@@ -254,7 +254,7 @@ const breadcrumbJsonLd = {
                 href={event.data.registrationUrl || `mailto:info@gfd-bw.org?subject=Zugangslink%20Veranstaltung:%20${encodeURIComponent(event.data.title)}`}
                 class="inline-flex items-center gap-1 text-sky-800 font-semibold hover:underline rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-700"
               >
-                Zugangslink per E-Mail anfragen →
+                Zugangslink per E-Mail anfragen
               </a>
             </div>
           )}
@@ -264,7 +264,7 @@ const breadcrumbJsonLd = {
       <!-- 2. Physical Location & Navigation Box -->
       {(format === 'praesenz' || format === 'hybrid') && (
         <div class:list={[
-          "bg-white p-6 sm:p-8 rounded-lg border border-[#E5DFD5] shadow-xs space-y-4",
+          "bg-white p-6 sm:p-8 rounded-lg border border-rule shadow-xs space-y-4",
           format === 'praesenz' ? 'md:col-span-2' : 'md:col-span-1'
         ]}>
           <div class="flex items-center gap-2.5 border-b border-[#F0EBE1] pb-3">
@@ -272,7 +272,7 @@ const breadcrumbJsonLd = {
               <svg class="w-4 h-4 text-brand-steel" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             </div>
             <div>
-              <span class="text-[11px] font-semibold text-brand-steel uppercase tracking-wider block">Veranstaltungsort</span>
+              <span class="text-[11px] font-semibold text-brand-steel block">Veranstaltungsort</span>
               <h2 class="font-heading font-bold text-base text-brand-navy">
                 {event.data.location || 'Baden-Württemberg'}
               </h2>
@@ -295,7 +295,7 @@ const breadcrumbJsonLd = {
                 href={googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-1.5 bg-[#FAF8F5] hover:bg-[#F2ECE1] text-brand-navy font-semibold px-4 py-2.5 rounded-md border border-[#D5CFC5] shadow-2xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+                class="inline-flex items-center justify-center gap-1.5 bg-mist hover:bg-rule/40 text-brand-navy font-semibold px-4 py-2.5 rounded-md border border-rule shadow-2xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
               >
                 <svg class="w-3.5 h-3.5 text-brand-steel" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
                 <span>Route planen (Google Maps)</span>
@@ -318,7 +318,7 @@ const breadcrumbJsonLd = {
     </div>
 
     <!-- Bottom Navigation -->
-    <div class="mt-8 pt-6 border-t border-[#E8E2D8] flex justify-between items-center text-xs">
+    <div class="mt-8 pt-6 border-t border-rule flex justify-between items-center text-xs">
       <a href="/veranstaltungen" class="font-semibold text-brand-navy hover:text-brand-steel transition-colors flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
         <span>← Alle Veranstaltungen</span>
       </a>
@@ -326,7 +326,7 @@ const breadcrumbJsonLd = {
         href={`mailto:info@gfd-bw.org?subject=Rückfrage:%20${encodeURIComponent(event.data.title)}`}
         class="font-semibold text-brand-steel hover:text-brand-navy transition-colors flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
       >
-        <span>Frage zu diesem Event stellen →</span>
+        <span>Frage zu diesem Event stellen</span>
       </a>
     </div>
   </article>

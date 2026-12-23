@@ -13,9 +13,9 @@ import PageHeader from '../components/PageHeader.astro';
     <!-- Standorte Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       <!-- Stuttgart -->
-      <div class="bg-white p-8 rounded-lg border border-[#E5DFD5] shadow-xs space-y-5">
+      <div class="bg-white p-8 rounded-lg border border-rule shadow-xs space-y-5">
         <div class="border-b border-[#F0EBE1] pb-4">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-steel block mb-1">Landesgeschäftsstelle</span>
+          <span class="text-[11px] font-semibold text-brand-steel block mb-1">Landesgeschäftsstelle</span>
           <h2 class="font-heading font-bold text-xl text-brand-navy">Stuttgart</h2>
           <p class="text-xs text-slate-500">Gesellschaft für Dialog Baden-Württemberg e.V.</p>
         </div>
@@ -36,9 +36,9 @@ import PageHeader from '../components/PageHeader.astro';
       </div>
 
       <!-- Mannheim -->
-      <div class="bg-white p-8 rounded-lg border border-[#E5DFD5] shadow-xs space-y-5">
+      <div class="bg-white p-8 rounded-lg border border-rule shadow-xs space-y-5">
         <div class="border-b border-[#F0EBE1] pb-4">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-steel block mb-1">Regionalstelle Kurpfalz</span>
+          <span class="text-[11px] font-semibold text-brand-steel block mb-1">Regionalstelle Kurpfalz</span>
           <h2 class="font-heading font-bold text-xl text-brand-navy">Mannheim</h2>
           <p class="text-xs text-slate-500">Gesellschaft für Dialog Mannheim e.V.</p>
         </div>
@@ -60,7 +60,7 @@ import PageHeader from '../components/PageHeader.astro';
     </div>
 
     <!-- Contact Form -->
-    <div class="bg-white p-8 sm:p-12 rounded-lg border border-[#E5DFD5] shadow-xs space-y-6">
+    <div class="bg-white p-8 sm:p-12 rounded-lg border border-rule shadow-xs space-y-6">
       <div class="space-y-1">
         <h2 class="font-heading font-bold text-2xl text-brand-navy">Schreiben Sie uns eine Nachricht</h2>
         <p class="text-xs sm:text-sm text-slate-600">
@@ -81,7 +81,7 @@ import PageHeader from '../components/PageHeader.astro';
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label for="name" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">Ihr Name *</label>
+            <label for="name" class="block text-xs font-bold text-brand-navy mb-2">Ihr Name *</label>
             <input
               type="text"
               id="name"
@@ -94,7 +94,7 @@ import PageHeader from '../components/PageHeader.astro';
           </div>
 
           <div>
-            <label for="email" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">Ihre E-Mail-Adresse *</label>
+            <label for="email" class="block text-xs font-bold text-brand-navy mb-2">Ihre E-Mail-Adresse *</label>
             <input
               type="email"
               id="email"
@@ -110,7 +110,7 @@ import PageHeader from '../components/PageHeader.astro';
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">Telefonnummer (optional)</label>
+            <label for="phone" class="block text-xs font-bold text-brand-navy mb-2">Telefonnummer (optional)</label>
             <input
               type="tel"
               id="phone"
@@ -123,7 +123,7 @@ import PageHeader from '../components/PageHeader.astro';
           </div>
 
           <div>
-            <label for="subject" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">Betreff *</label>
+            <label for="subject" class="block text-xs font-bold text-brand-navy mb-2">Betreff *</label>
             <select
               id="subject"
               name="subject"
@@ -144,7 +144,7 @@ import PageHeader from '../components/PageHeader.astro';
         </div>
 
         <div>
-          <label for="message" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">Ihre Nachricht *</label>
+          <label for="message" class="block text-xs font-bold text-brand-navy mb-2">Ihre Nachricht *</label>
           <textarea
             id="message"
             name="message"

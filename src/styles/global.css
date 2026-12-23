@@ -4,10 +4,10 @@
 
 @layer base {
   body {
-    @apply bg-body-bg text-body-text font-body;
+    @apply bg-paper text-ink font-body text-[0.9375rem] leading-relaxed;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading text-brand-navy scroll-mt-24;
+    @apply font-heading text-deep-navy scroll-mt-24;
     text-wrap: balance;
   }
   [id] {
@@ -22,17 +22,18 @@
   summary,
   [role='button'] {
     touch-action: manipulation;
-    -webkit-tap-highlight-color: rgba(70, 133, 174, 0.15);
+    -webkit-tap-highlight-color: rgba(44, 107, 145, 0.15);
   }
   a:focus-visible,
   button:focus-visible,
   summary:focus-visible,
   [role='button']:focus-visible {
-    @apply outline-none ring-2 ring-brand-blue ring-offset-2;
+    @apply outline-none ring-2 ring-dialog-blue ring-offset-2;
   }
   footer a:focus-visible,
-  .bg-brand-navy a:focus-visible {
-    @apply outline-none ring-2 ring-brand-light ring-offset-2 ring-offset-brand-navy;
+  .bg-brand-navy a:focus-visible,
+  .bg-deep-navy a:focus-visible {
+    @apply outline-none ring-2 ring-brand-light ring-offset-2 ring-offset-deep-navy;
   }
   svg {
     display: inline-block;

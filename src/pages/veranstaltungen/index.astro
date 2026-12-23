@@ -18,9 +18,9 @@ const recentPast = pastEvents.slice(0, 6);
     <a
       slot="action"
       href="/veranstaltungen/archiv"
-      class="text-sm font-semibold text-brand-navy bg-white hover:bg-slate-50 border border-[#D5CFC5] px-5 py-2.5 rounded-md shadow-xs transition-colors inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+      class="text-sm font-semibold text-brand-navy bg-white hover:bg-slate-50 border border-rule px-5 py-2.5 rounded-md shadow-xs transition-colors inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
     >
-      <span>Zum Veranstaltungsarchiv (<span data-past-count>{pastEvents.length}</span>) →</span>
+      <span>Zum Veranstaltungsarchiv (<span data-past-count>{pastEvents.length}</span>)</span>
     </a>
   </PageHeader>
 
@@ -29,7 +29,7 @@ const recentPast = pastEvents.slice(0, 6);
     <div>
       <div class="flex items-center justify-between mb-6">
         <div>
-          <span class="text-xs font-semibold text-brand-blue uppercase tracking-wider block mb-1">Vormerken &amp; Teilnehmen</span>
+          <span class="text-xs font-semibold text-brand-blue block mb-1">Vormerken &amp; Teilnehmen</span>
           <h2 class="text-xl sm:text-2xl font-bold font-heading text-brand-navy">
             Anstehende Termine (<span id="upcoming-count">{upcoming.length}</span>)
           </h2>
@@ -58,7 +58,7 @@ const recentPast = pastEvents.slice(0, 6);
 
       <div
         id="upcoming-empty-state"
-        class={`bg-white p-8 rounded-xl border border-[#E5DFD5] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+        class={`bg-white p-8 rounded-xl border border-rule shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
           upcoming.length > 0 ? 'hidden' : ''
         }`}
       >
@@ -70,7 +70,7 @@ const recentPast = pastEvents.slice(0, 6);
           href="/newsletter"
           class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors flex-shrink-0 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
         >
-          Newsletter abonnieren →
+          Newsletter abonnieren
         </a>
       </div>
     </div>
@@ -79,7 +79,7 @@ const recentPast = pastEvents.slice(0, 6);
     <div>
       <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
         <div>
-          <span class="text-xs font-semibold text-brand-steel uppercase tracking-wider block mb-1">Rückblick</span>
+          <span class="text-xs font-semibold text-brand-steel block mb-1">Rückblick</span>
           <h2 class="text-xl sm:text-2xl font-bold font-heading text-brand-navy">
             Vergangene Veranstaltungen &amp; Höhepunkte
           </h2>
@@ -88,7 +88,7 @@ const recentPast = pastEvents.slice(0, 6);
           href="/veranstaltungen/archiv"
           class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
         >
-          <span>Alle <span data-past-count>{pastEvents.length}</span> vergangenen Events im Archiv →</span>
+          <span>Alle <span data-past-count>{pastEvents.length}</span> vergangenen Events im Archiv</span>
         </a>
       </div>
 

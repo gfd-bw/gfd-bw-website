@@ -46,7 +46,7 @@ const initialQrSvg = await renderGiroCodeSvg({
             </p>
           </div>
           <div class="pt-6">
-            <a href="/kontakt?subject=Ehrenamt" class="text-xs font-semibold text-brand-blue hover:underline rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">Mitmachen anfragen →</a>
+            <a href="/kontakt?subject=Ehrenamt" class="text-xs font-semibold text-brand-blue hover:underline rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">Mitmachen anfragen</a>
           </div>
         </div>
 
@@ -61,7 +61,7 @@ const initialQrSvg = await renderGiroCodeSvg({
             </p>
           </div>
           <div class="pt-6">
-            <a href="/mitglied-werden" class="text-xs font-semibold text-brand-blue hover:underline rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">Mitgliedschaft beantragen →</a>
+            <a href="/mitglied-werden" class="text-xs font-semibold text-brand-blue hover:underline rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">Mitgliedschaft beantragen</a>
           </div>
         </div>
 
@@ -76,7 +76,7 @@ const initialQrSvg = await renderGiroCodeSvg({
             </p>
           </div>
           <div class="pt-6">
-            <a href="/kontakt?subject=Projektidee" class="text-xs font-semibold text-brand-blue hover:underline rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">Idee vorstellen →</a>
+            <a href="/kontakt?subject=Projektidee" class="text-xs font-semibold text-brand-blue hover:underline rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">Idee vorstellen</a>
           </div>
         </div>
       </div>
@@ -86,7 +86,7 @@ const initialQrSvg = await renderGiroCodeSvg({
     <section id="spenden" class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-12 space-y-8 scroll-mt-24">
       <div class="max-w-3xl space-y-2">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold text-brand-blue uppercase tracking-wider">Gemeinnützigkeit anerkannt</span>
+          <span class="text-xs font-bold text-brand-blue">Gemeinnützigkeit anerkannt</span>
           <span class="text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
             100&nbsp;% Ihrer Spende kommen an (0&nbsp;% Gebühren)
           </span>
@@ -105,7 +105,7 @@ const initialQrSvg = await renderGiroCodeSvg({
 
             <!-- Preset Amount Buttons -->
             <div class="space-y-2">
-              <span class="block text-xs font-bold uppercase tracking-wider text-brand-navy">Schnellauswahl</span>
+              <span class="block text-xs font-bold text-brand-navy">Schnellauswahl</span>
               <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" role="group" aria-label="Spendenbetrag vorauswählen">
                 {presetAmounts.map((amt) => (
                   <button
@@ -135,7 +135,7 @@ const initialQrSvg = await renderGiroCodeSvg({
             <!-- Custom Amount & Purpose Inputs -->
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
               <div class="sm:col-span-5">
-                <label for="spende-betrag" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">
+                <label for="spende-betrag" class="block text-xs font-bold text-brand-navy mb-1.5">
                   Wunschbetrag (€)
                 </label>
                 <div class="relative">
@@ -156,7 +156,7 @@ const initialQrSvg = await renderGiroCodeSvg({
               </div>
 
               <div class="sm:col-span-7">
-                <label for="spende-zweck" class="block text-xs font-bold uppercase tracking-wider text-brand-navy mb-1.5">
+                <label for="spende-zweck" class="block text-xs font-bold text-brand-navy mb-1.5">
                   Verwendungszweck
                 </label>
                 <input
@@ -216,8 +216,8 @@ const initialQrSvg = await renderGiroCodeSvg({
         <!-- Right: Live GiroCode QR Card -->
         <div class="lg:col-span-5 bg-slate-50 p-6 sm:p-7 rounded-xl border border-gray-200 flex flex-col items-center text-center space-y-4">
           <div class="space-y-1">
-            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-blue bg-white border border-gray-200 px-2.5 py-0.5 rounded-full">
-              GiroCode · SEPA-QR
+            <span class="inline-block text-[11px] font-bold text-brand-blue bg-white border border-gray-200 px-2.5 py-0.5 rounded-full">
+              GiroCode (SEPA-QR)
             </span>
             <h3 class="font-heading font-bold text-base sm:text-lg text-brand-navy">2. Mit Banking-App scannen</h3>
           </div>

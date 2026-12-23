@@ -34,34 +34,33 @@ const coreTopics = [
   {
     title: 'Interreligiöser & Interkultureller Dialog',
     href: '/themen/interreligioeser-dialog',
-    image: '/images/025A02521-scaled.webp',
+    image: '/images/Christlich-muslimische-Begegnungsabende.webp',
     desc: 'Bibel-Koran-Lernkreise mit Prof. Dr. Kuschel, Trialogreisen, Fastenbrechen und theologische Gesprächsforen auf Augenhöhe.',
   },
   {
     title: 'Gesellschaft, Politik & Demokratie',
     href: '/themen/gesellschaft-und-politik',
-    image: '/images/Raum-fuer-Demokratie3.png',
     desc: 'Stärkung des demokratischen Gemeinwesens, Diskussionsabende zur Extremismusprävention und Bürgerdialoge im Land.',
   },
   {
     title: 'Frauen, Gender & Gerechtigkeit',
     href: '/themen/gender-und-geschlechtergerechtigkeit',
-    image: '/images/Frauenmahl1-scaled.webp',
     desc: 'Das Interreligiöse Frauenmahl, Women’s Literature Clubs, Empowerment und geschlechtergerechte Teilhabe in Kultur und Glaube.',
   },
   {
     title: 'Jugendarbeit & Wertebildung',
     href: '/themen/jugend',
-    image: '/images/IMG_5995-scaled.webp',
     desc: 'Kreativwerkstätten wie INK & FLOW, Werte-Botschafter-Schulungen und Bildungsräume für die nächste Generation.',
   },
   {
     title: 'Kunst, Kultur & Spiritualität',
     href: '/themen/kunst-kultur',
-    image: '/images/14490340600_cd3eeb1bbe_o-scaled.webp',
     desc: 'Interkulturelle Konzerte wie „Symphony of the Earth“, Gedenkabende zu Mewlana Rumi (Şeb-i Arûs) und Lesungen.',
   },
-].map((t) => ({ ...t, dims: getImageDimensions(t.image) }));
+].map((t) => ({ ...t, dims: t.image ? getImageDimensions(t.image) : null }));
+
+const featuredTopic = coreTopics[0];
+const secondaryTopics = coreTopics.slice(1);
 
 const featuredProjects = [
   {
@@ -104,78 +103,51 @@ const partnerLogos = [
   title="Gesellschaft für Dialog Baden-Württemberg e.V. | Dialog, Begegnung & Vielfalt"
   description="Gesellschaft für Dialog Baden-Württemberg e.V. – Seit 2006 fördern wir den interkulturellen und interreligiösen Dialog, zivilgesellschaftliche Teilhabe und demokratische Werte in Stuttgart, Mannheim und ganz Baden-Württemberg."
 >
-  <!-- Editorial Hero Section -->
-  <section class="bg-[#FAF8F5] border-b border-[#E8E2D8] py-14 sm:py-20 px-4 sm:px-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        <!-- Left: Editorial Content -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="space-y-2">
-            <span class="text-xs font-semibold tracking-wider text-brand-steel uppercase block">
-              Gesellschaft für Dialog Baden-Württemberg e.V. · Gegründet 2006
-            </span>
-            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-[2.85rem] font-bold font-heading text-brand-navy leading-[1.18] tracking-tight text-balance">
-              Gemeinsam für Verständigung, Respekt und gelebte Vielfalt.
-            </h1>
-          </div>
+  <!-- Hero -->
+  <section class="bg-paper pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold font-heading text-deep-navy leading-[1.1] tracking-[-0.015em] text-balance">
+          Den Menschen in den Mittelpunkt stellen und Begegnungen schaffen.
+        </h1>
 
-          <p class="text-base sm:text-lg text-[#3D4752] leading-relaxed max-w-2xl">
-            Seit zwei Jahrzehnten schaffen wir in Baden-Württemberg verlässliche Räume der Begegnung. Wir bringen Menschen unterschiedlicher Religionen, Kulturen und Lebenswelten auf Augenhöhe ins Gespräch — für eine solidarische, demokratische Gesellschaft.
-          </p>
+        <p class="text-base sm:text-lg text-ink/85 leading-relaxed max-w-[56ch]">
+          Seit 2006 bringt die Gesellschaft für Dialog Baden-Württemberg e.V. Menschen unterschiedlicher Religionen, Kulturen und Lebenswelten in Stuttgart, Mannheim und Ulm ins Gespräch. Wo Menschen miteinander essen, lernen und zuhören, wächst gegenseitiges Vertrauen.
+        </p>
 
-          <div class="pt-2 flex flex-wrap items-center gap-4">
-            <a
-              href="/veranstaltungen"
-              class="bg-brand-navy hover:bg-brand-blue text-white text-sm sm:text-base font-heading font-semibold px-6 py-3.5 rounded-md shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
-            >
-              Aktuelle Veranstaltungen
-            </a>
-            <a
-              href="/ueber-uns"
-              class="bg-white hover:bg-slate-50 text-brand-navy text-sm sm:text-base font-heading font-semibold px-6 py-3.5 rounded-md border border-[#D5CFC5] shadow-2xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
-            >
-              Über unsere Arbeit
-            </a>
-          </div>
-
-          <!-- Trust & Scope Indicators -->
-          <div class="pt-6 border-t border-[#E8E2D8] grid grid-cols-3 gap-4 text-xs text-[#526071]">
-            <div>
-              <span class="font-bold text-brand-navy block text-sm">3 Standorte</span>
-              <span>Stuttgart · Mannheim · Ulm</span>
-            </div>
-            <div>
-              <span class="font-bold text-brand-navy block text-sm">70+ Formate</span>
-              <span>Lernkreise & Tagungen</span>
-            </div>
-            <div>
-              <span class="font-bold text-brand-navy block text-sm">Gemeinnützig</span>
-              <span>Ehrenamtlich getragen</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Editorial Visual Feature -->
-        <div class="lg:col-span-5">
-          <div class="bg-white p-3 rounded-xl border border-[#E5DFD4] shadow-sm">
-            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-slate-100 relative">
-              <img
-                src={heroImage}
-                alt="Interreligiöse Begegnung und Dialogrunde der GfD BW e.V."
-                width={heroDims.width}
-                height={heroDims.height}
-                class="w-full h-full object-cover"
-                loading="eager"
-                fetchpriority="high" decoding="async"
-              />
-            </div>
-            <div class="pt-3 px-1 text-xs text-[#6B7280] flex items-center justify-between">
-              <span class="font-medium text-brand-navy">Interreligiöser Runder Tisch Baden-Württemberg</span>
-              <span>GfD BW e.V.</span>
-            </div>
-          </div>
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <a
+            href="/veranstaltungen"
+            class="bg-dialog-blue hover:bg-deep-navy text-white text-sm sm:text-base font-medium px-6 py-3 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue focus-visible:ring-offset-2"
+          >
+            Veranstaltungen ansehen
+          </a>
+          <a
+            href="/ueber-uns"
+            class="text-deep-navy hover:text-dialog-blue text-sm sm:text-base font-medium px-2 py-3 underline underline-offset-4 decoration-rule hover:decoration-dialog-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue rounded-xs"
+          >
+            Über unsere Arbeit
+          </a>
         </div>
       </div>
+
+      <figure class="lg:col-span-6 space-y-2.5">
+        <div class="aspect-[4/3] overflow-hidden bg-mist rounded-sm">
+          <img
+            src={heroImage}
+            alt="Interreligiöse Begegnung und Dialogrunde der Gesellschaft für Dialog Baden-Württemberg e.V."
+            width={heroDims.width}
+            height={heroDims.height}
+            class="w-full h-full object-cover"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="text-xs text-ink/65">
+          Interreligiöse Dialogrunde der GfD BW e.V.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -184,126 +156,49 @@ const partnerLogos = [
     <div
       id="next-event-banner"
       data-upcoming-events={JSON.stringify(upcomingBannerItems)}
-      class="bg-[#F0F5FA] border-b border-[#D8E6F1] py-3.5 px-4 sm:px-8 text-xs sm:text-sm"
+      class="bg-mist border-y border-rule py-3.5 px-4 sm:px-8 text-sm"
     >
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0 max-w-full">
-          <span class="px-2 py-0.5 rounded bg-brand-navy text-white text-[10px] font-semibold uppercase tracking-wider flex-shrink-0">
-            Nächster Termin
-          </span>
-          <time id="next-event-time" datetime={nextEvent.dateIso} class="font-semibold text-brand-navy flex-shrink-0">
-            {nextEvent.dateFormatted}:
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 min-w-0 max-w-full">
+          <span class="font-semibold text-dialog-blue flex-shrink-0">Nächster Termin</span>
+          <time id="next-event-time" datetime={nextEvent.dateIso} class="font-medium text-deep-navy tabular-nums flex-shrink-0">
+            {nextEvent.dateFormatted}
           </time>
-          <span id="next-event-title" class="text-[#3D4752] truncate">
+          <span id="next-event-title" class="text-ink truncate">
             {nextEvent.title}
           </span>
         </div>
         <a
           id="next-event-link"
           href={`/veranstaltungen/${nextEvent.slug}`}
-          class="font-semibold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 flex-shrink-0 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+          class="font-medium text-dialog-blue hover:text-deep-navy underline underline-offset-4 decoration-dialog-blue/40 transition-colors flex-shrink-0 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue"
         >
-          Details ansehen →
+          Details
         </a>
       </div>
     </div>
   )}
 
-  <!-- Editorial Mission / Leitmotiv Section -->
-  <section class="py-16 sm:py-20 px-4 sm:px-8 bg-white border-b border-[#E8E2D8]">
-    <div class="max-w-4xl mx-auto text-center space-y-6">
-      <span class="text-xs font-semibold tracking-wider text-brand-steel uppercase block">
-        Unser Leitmotiv seit 2006
-      </span>
-      <blockquote class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-brand-navy leading-snug text-balance">
-        „Den Menschen in den Mittelpunkt stellen und Begegnungen schaffen.“
-      </blockquote>
-      <div class="w-12 h-0.5 bg-brand-blue mx-auto" aria-hidden="true"></div>
-      <p class="text-sm sm:text-base text-[#4A5568] leading-relaxed max-w-2xl mx-auto">
-        Vorurteile und gesellschaftliche Spannungen lassen sich nicht durch Belehrung abbauen, sondern durch persönliche Begegnung. Wo Menschen miteinander essen, diskutieren, lernen und zuhören, wächst gegenseitiges Vertrauen.
-      </p>
-    </div>
-  </section>
-
-  <!-- Thematic Dossiers / Focus Areas (With Real Photography) -->
-  <section class="py-16 sm:py-20 px-4 sm:px-8 max-w-7xl mx-auto">
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-12">
-      <div>
-        <span class="text-xs font-semibold text-brand-steel uppercase tracking-wider block mb-1">
-          Schwerpunkte unserer Arbeit
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-bold font-heading text-brand-navy">
-          Themenfelder des Dialogs
-        </h2>
-      </div>
-      <a
-        href="/themen"
-        class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
-      >
-        Alle Themenübersichten ansehen →
-      </a>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {coreTopics.map((topic, index) => (
-        <a
-          href={topic.href}
-          class={`bg-white rounded-xl border border-[#E5DFD4] overflow-hidden hover:border-brand-navy/40 hover:shadow-md transition-colors flex flex-col group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 ${
-            index === 0 ? 'md:col-span-2 lg:col-span-2' : ''
-          }`}
-        >
-          <div class={`overflow-hidden bg-slate-100 ${index === 0 ? 'h-64 sm:h-72' : 'h-48'}`}>
-            <img
-              src={topic.image}
-              alt={topic.title}
-              width={topic.dims.width}
-              height={topic.dims.height}
-              class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-              loading="lazy" decoding="async"
-            />
-          </div>
-          <div class="p-6 sm:p-8 flex flex-col flex-grow justify-between">
-            <div class="space-y-2">
-              <h3 class="font-heading font-bold text-lg sm:text-xl text-brand-navy group-hover:text-brand-blue transition-colors">
-                {topic.title}
-              </h3>
-              <p class="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
-                {topic.desc}
-              </p>
-            </div>
-            <div class="pt-4 mt-4 border-t border-gray-100 flex items-center text-xs font-semibold text-brand-blue group-hover:text-brand-navy transition-colors">
-              Themenbereich erkunden →
-            </div>
-          </div>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <!-- Events Section -->
-  <section class="py-16 sm:py-20 px-4 sm:px-8 bg-[#FAF8F5] border-y border-[#E8E2D8]">
+  <!-- Events Agenda -->
+  <section class="py-16 sm:py-20 px-4 sm:px-8 bg-paper">
     <div class="max-w-7xl mx-auto">
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-12">
-        <div>
-          <span class="text-xs font-semibold text-brand-steel uppercase tracking-wider block mb-1">
-            Terminkalender
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-bold font-heading text-brand-navy">
-            Veranstaltungen & Termine
-          </h2>
-        </div>
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-4 pb-6 border-b border-deep-navy/15">
+        <h2 class="text-2xl sm:text-3xl font-semibold font-heading text-deep-navy">
+          Veranstaltungen & Termine
+        </h2>
         <a
           href="/veranstaltungen"
-          class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+          class="text-sm font-medium text-dialog-blue hover:text-deep-navy underline underline-offset-4 decoration-dialog-blue/40 transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue"
         >
-          Zum Veranstaltungskalender ({allEvents.length} Termine) →
+          Alle {allEvents.length} Termine ansehen
         </a>
       </div>
 
-      <div id="home-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="home-events-grid">
         {homepageCandidates.map((evt, idx) => (
-          <div data-home-event-slot class={`h-full ${idx >= 3 ? 'hidden' : ''}`}>
+          <div data-home-event-slot class={idx >= 3 ? 'hidden' : ''}>
             <EventCard
+              variant="row"
               title={evt.data.title}
               date={evt.data.date}
               slug={evt.slug}
@@ -321,76 +216,134 @@ const partnerLogos = [
     </div>
   </section>
 
-  <!-- Featured Projects Preview -->
-  <section class="py-16 sm:py-20 px-4 sm:px-8 max-w-7xl mx-auto">
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-12">
-      <div>
-        <span class="text-xs font-semibold text-brand-steel uppercase tracking-wider block mb-1">
-          Initiativen vor Ort
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-bold font-heading text-brand-navy">
-          Aktuelle Projekte & Bündnisse
+  <!-- Thematic Dossiers (Asymmetric Open Editorial Layout) -->
+  <section class="py-16 sm:py-20 px-4 sm:px-8 bg-mist border-y border-rule">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-4 mb-10">
+        <h2 class="text-2xl sm:text-3xl font-semibold font-heading text-deep-navy">
+          Themenfelder des Dialogs
         </h2>
+        <a
+          href="/themen"
+          class="text-sm font-medium text-dialog-blue hover:text-deep-navy underline underline-offset-4 decoration-dialog-blue/40 transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue"
+        >
+          Alle Themen ansehen
+        </a>
       </div>
-      <a
-        href="/projekte"
-        class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
-      >
-        Alle Projekte ansehen →
-      </a>
-    </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      {featuredProjects.map((project) => (
-        <div class="bg-white rounded-xl overflow-hidden border border-[#E5DFD4] shadow-2xs hover:shadow-md transition-shadow flex flex-col">
-          <div class="h-48 overflow-hidden bg-slate-100">
-            <img
-              src={project.image}
-              alt={project.alt}
-              width={project.dims.width}
-              height={project.dims.height}
-              class={`w-full h-full object-cover ${project.imgExtra} hover:scale-103 transition-transform duration-300 motion-reduce:transition-none motion-reduce:hover:scale-100`}
-              loading="lazy" decoding="async"
-            />
-          </div>
-          <div class="p-6 flex flex-col flex-grow">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-steel mb-2 block">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Featured Topic -->
+        <a
+          href={featuredTopic.href}
+          class="lg:col-span-7 block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue focus-visible:ring-offset-4 focus-visible:ring-offset-mist rounded-sm"
+        >
+          {featuredTopic.image && featuredTopic.dims && (
+            <div class="aspect-[16/10] overflow-hidden bg-paper rounded-sm mb-5">
+              <img
+                src={featuredTopic.image}
+                alt={featuredTopic.title}
+                width={featuredTopic.dims.width}
+                height={featuredTopic.dims.height}
+                class="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          )}
+          <h3 class="font-heading font-semibold text-2xl text-deep-navy group-hover:text-dialog-blue transition-colors mb-2">
+            {featuredTopic.title}
+          </h3>
+          <p class="text-[0.9375rem] text-ink/85 leading-relaxed max-w-[60ch]">
+            {featuredTopic.desc}
+          </p>
+        </a>
+
+        <!-- Stacked Topic Links -->
+        <div class="lg:col-span-5 divide-y divide-rule border-t lg:border-t-0 border-rule">
+          {secondaryTopics.map((topic) => (
+            <a
+              href={topic.href}
+              class="block py-5 first:pt-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue rounded-xs"
+            >
+              <h3 class="font-heading font-semibold text-lg text-deep-navy group-hover:text-dialog-blue transition-colors mb-1.5">
+                {topic.title}
+              </h3>
+              <p class="text-sm text-ink/80 leading-relaxed">
+                {topic.desc}
+              </p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section class="py-16 sm:py-20 px-4 sm:px-8 bg-paper">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-4 mb-10">
+        <h2 class="text-2xl sm:text-3xl font-semibold font-heading text-deep-navy">
+          Projekte & Bündnisse
+        </h2>
+        <a
+          href="/projekte"
+          class="text-sm font-medium text-dialog-blue hover:text-deep-navy underline underline-offset-4 decoration-dialog-blue/40 transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue"
+        >
+          Alle Projekte ansehen
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        {featuredProjects.map((project) => (
+          <article class="flex flex-col pb-6 border-b border-rule">
+            <div class="h-48 overflow-hidden bg-mist rounded-sm mb-4">
+              <img
+                src={project.image}
+                alt={project.alt}
+                width={project.dims.width}
+                height={project.dims.height}
+                class={`w-full h-full object-cover ${project.imgExtra}`}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <span class="text-xs font-medium text-dialog-blue mb-1.5">
               {project.category}
             </span>
-            <h3 class="font-heading font-bold text-base text-brand-navy mb-2">{project.title}</h3>
-            <p class="text-xs text-[#4A5568] leading-relaxed mb-4 flex-grow">
+            <h3 class="font-heading font-semibold text-lg text-deep-navy mb-2">
+              {project.title}
+            </h3>
+            <p class="text-sm text-ink/85 leading-relaxed mb-4 flex-grow">
               {project.desc}
             </p>
-            <a href="/projekte" class="text-xs font-semibold text-brand-blue hover:text-brand-navy transition-colors mt-auto self-start rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
-              Projekt ansehen →
+            <a
+              href="/projekte"
+              class="text-sm font-medium text-dialog-blue hover:text-deep-navy underline underline-offset-4 decoration-dialog-blue/40 mt-auto self-start rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue"
+            >
+              Projekt ansehen
             </a>
-          </div>
-        </div>
-      ))}
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
   <!-- News & Articles -->
-  <section class="py-16 sm:py-20 px-4 sm:px-8 bg-[#FAF8F5] border-t border-[#E8E2D8]">
+  <section class="py-16 sm:py-20 px-4 sm:px-8 bg-paper border-t border-rule">
     <div class="max-w-7xl mx-auto">
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-12">
-        <div>
-          <span class="text-xs font-semibold text-brand-steel uppercase tracking-wider block mb-1">
-            Öffentlichkeitsarbeit & Berichte
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-bold font-heading text-brand-navy">
-            Aktuelle Berichte aus der Vereinsarbeit
-          </h2>
-        </div>
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-4 mb-10">
+        <h2 class="text-2xl sm:text-3xl font-semibold font-heading text-deep-navy">
+          Berichte aus der Vereinsarbeit
+        </h2>
         <a
           href="/aktuelles"
-          class="text-xs sm:text-sm font-semibold text-brand-blue hover:text-brand-navy transition-colors inline-flex items-center gap-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+          class="text-sm font-medium text-dialog-blue hover:text-deep-navy underline underline-offset-4 decoration-dialog-blue/40 transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue"
         >
-          Alle Berichte lesen →
+          Alle Berichte lesen
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
         {recentPosts.map((post) => (
           <PostCard
             title={post.data.title}
@@ -406,22 +359,17 @@ const partnerLogos = [
   </section>
 
   <!-- Partner Logos Bar -->
-  <section class="py-14 bg-white border-t border-[#E8E2D8] px-4 sm:px-8">
+  <section class="py-14 bg-paper border-t border-rule px-4 sm:px-8">
     <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-8">
-        <span class="text-xs font-semibold text-brand-steel uppercase tracking-wider block">
-          Netzwerk & Institutionen
-        </span>
-        <h2 class="text-lg font-heading font-bold text-brand-navy mt-1">
-          Kooperationspartner & Mitgliedschaften
-        </h2>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-8 items-center justify-items-center opacity-85 hover:opacity-100 transition-opacity">
+      <h2 class="text-sm font-medium text-ink/70 mb-8">
+        Kooperationspartner & Mitgliedschaften
+      </h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-8 items-center justify-items-start">
         {partnerLogos.map((logo) => (
           <a
             href="/ueber-uns/partner"
             title={logo.title}
-            class="hover:scale-105 transition-transform motion-reduce:transition-none motion-reduce:hover:scale-100 rounded-md p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+            class="opacity-80 hover:opacity-100 transition-opacity rounded-xs p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue"
           >
             <img
               src={logo.src}
@@ -429,7 +377,8 @@ const partnerLogos = [
               width={logo.dims.width}
               height={logo.dims.height}
               class={logo.cls}
-              loading="lazy" decoding="async"
+              loading="lazy"
+              decoding="async"
             />
           </a>
         ))}
@@ -437,31 +386,30 @@ const partnerLogos = [
     </div>
   </section>
 
-  <!-- Community & Involvement Section -->
-  <section class="py-16 sm:py-20 px-4 sm:px-8 bg-[#FAF8F5] border-t border-[#E8E2D8]">
-    <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-[#E5DFD4] p-8 sm:p-12 shadow-sm text-center space-y-6">
-      <span class="text-xs font-semibold tracking-wider text-brand-steel uppercase block">
-        Zivilgesellschaftliches Engagement
-      </span>
-      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-brand-navy text-balance">
-        Möchten Sie den Dialog in Baden-Württemberg mitgestalten?
-      </h2>
-      <p class="text-sm sm:text-base text-[#4A5568] max-w-2xl mx-auto leading-relaxed">
-        Unsere Arbeit lebt von Menschen, die sich ehrenamtlich einbringen, neue Begegnungsformate initiieren oder unsere gemeinnützigen Projekte finanziell fördern.
-      </p>
-      <div class="pt-3 flex flex-wrap justify-center gap-4">
-        <DonateButton label="Spenden & Fördern" href="/aktiv-werden#spenden" size="lg" />
+  <!-- Community & Involvement Section (Open Band, No Card Box) -->
+  <section class="py-16 sm:py-20 px-4 sm:px-8 bg-mist border-t border-rule">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-3">
+        <h2 class="text-2xl sm:text-3xl font-semibold font-heading text-deep-navy text-balance">
+          Den Dialog in Baden-Württemberg mitgestalten
+        </h2>
+        <p class="text-[0.9375rem] text-ink/85 max-w-[60ch] leading-relaxed">
+          Unsere Arbeit lebt von Menschen, die sich ehrenamtlich einbringen, neue Begegnungsformate initiieren oder unsere gemeinnützigen Projekte finanziell fördern.
+        </p>
+      </div>
+      <div class="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-4">
+        <DonateButton label="Spenden" href="/aktiv-werden#spenden" size="lg" />
         <a
           href="/mitglied-werden"
-          class="inline-flex items-center justify-center font-heading font-semibold px-6 py-3.5 text-sm sm:text-base rounded-md border border-[#D5CFC5] bg-white text-brand-navy hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+          class="inline-flex items-center justify-center font-medium px-6 py-3 text-base rounded-md border border-rule bg-paper text-deep-navy hover:border-deep-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue focus-visible:ring-offset-2 focus-visible:ring-offset-mist"
         >
           Mitglied werden
         </a>
         <a
           href="/kontakt"
-          class="inline-flex items-center justify-center font-heading font-semibold px-6 py-3.5 text-sm sm:text-base rounded-md text-brand-steel hover:text-brand-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+          class="text-sm font-medium text-dialog-blue hover:text-deep-navy underline underline-offset-4 decoration-dialog-blue/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue rounded-xs"
         >
-          Kontakt aufnehmen →
+          Kontakt aufnehmen
         </a>
       </div>
     </div>
@@ -491,7 +439,7 @@ const partnerLogos = [
         const linkEl = document.getElementById('next-event-link') as HTMLAnchorElement | null;
         if (timeEl) {
           timeEl.setAttribute('datetime', activeNext.dateIso);
-          timeEl.textContent = `${activeNext.dateFormatted}:`;
+          timeEl.textContent = activeNext.dateFormatted;
         }
         if (titleEl) {
           titleEl.textContent = activeNext.title;
@@ -505,7 +453,7 @@ const partnerLogos = [
     }
   }
 
-  // 2. Live-update 3-card featured events grid
+  // 2. Live-update 3-row featured events agenda
   const homeGrid = document.getElementById('home-events-grid');
   if (homeGrid) {
     const slots = Array.from(homeGrid.querySelectorAll<HTMLElement>('[data-home-event-slot]'));
@@ -525,7 +473,6 @@ const partnerLogos = [
     }
 
     if (anyExpired) {
-      // Re-order: upcoming ascending first, then past descending
       slots.sort((slotA, slotB) => {
         const cardA = slotA.querySelector<HTMLElement>('[data-event-card]');
         const cardB = slotB.querySelector<HTMLElement>('[data-event-card]');

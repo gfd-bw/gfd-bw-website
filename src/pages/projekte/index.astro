@@ -63,9 +63,9 @@ const projects = [
     <a
       slot="action"
       href="/projekte/archiv"
-      class="text-sm font-semibold text-brand-navy bg-white hover:bg-slate-50 border border-[#D5CFC5] px-5 py-2.5 rounded-md shadow-xs transition-colors inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+      class="text-sm font-semibold text-brand-navy bg-white hover:bg-slate-50 border border-rule px-5 py-2.5 rounded-md shadow-xs transition-colors inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
     >
-      Zum Projektarchiv →
+      Zum Projektarchiv
     </a>
   </PageHeader>
 
@@ -87,7 +87,7 @@ const projects = [
           )}
           <div class="p-8 flex flex-col flex-grow">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-semibold text-brand-steel bg-brand-light px-3 py-1 rounded-full uppercase tracking-wider">
+              <span class="text-xs font-semibold text-brand-steel bg-brand-light px-3 py-1 rounded-full">
                 {p.category}
               </span>
               <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
@@ -102,7 +102,7 @@ const projects = [
               {p.desc}
             </p>
             <div class="bg-slate-50 p-4 rounded-lg border border-gray-100 mt-auto">
-              <h3 class="text-xs font-bold text-brand-navy uppercase tracking-wider mb-2">Kernaspekte des Projekts:</h3>
+              <h3 class="text-xs font-bold text-brand-navy mb-2">Kernaspekte des Projekts:</h3>
               <ul class="space-y-1 text-xs text-body-text">
                 {p.points.map((pt) => (
                   <li class="flex items-start gap-2">

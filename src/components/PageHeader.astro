@@ -11,30 +11,30 @@ interface Props {
 const { title, subtitle, backLink } = Astro.props;
 ---
 
-<section class="bg-[#FAF8F5] border-b border-[#E8E2D8] py-12 sm:py-16 px-4 sm:px-8">
+<section class="bg-mist border-b border-rule py-12 sm:py-16 px-4 sm:px-8">
   <div class="max-w-5xl mx-auto">
     {backLink ? (
-      <nav class="mb-4 text-xs tracking-wide text-brand-steel flex items-center gap-1.5 font-medium" aria-label="Breadcrumb">
-        <a href="/" class="hover:text-brand-navy transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">Startseite</a>
-        <span class="text-gray-300" aria-hidden="true">/</span>
-        <a href={backLink.href} class="hover:text-brand-navy transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">{backLink.label.replace(/^←\s*/, '')}</a>
+      <nav class="mb-4 text-sm text-dialog-blue flex items-center gap-1.5" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-deep-navy transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue">Startseite</a>
+        <span class="text-rule" aria-hidden="true">/</span>
+        <a href={backLink.href} class="hover:text-deep-navy transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue">{backLink.label.replace(/^←\s*/, '')}</a>
       </nav>
     ) : (
-      <nav class="mb-4 text-xs tracking-wide text-brand-steel flex items-center gap-1.5 font-medium min-w-0" aria-label="Breadcrumb">
-        <a href="/" class="hover:text-brand-navy transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue flex-shrink-0">Startseite</a>
-        <span class="text-gray-300 flex-shrink-0" aria-hidden="true">/</span>
-        <span class="text-gray-500 truncate max-w-[200px] sm:max-w-none">{title}</span>
+      <nav class="mb-4 text-sm text-dialog-blue flex items-center gap-1.5 min-w-0" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-deep-navy transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dialog-blue flex-shrink-0">Startseite</a>
+        <span class="text-rule flex-shrink-0" aria-hidden="true">/</span>
+        <span class="text-ink/70 truncate max-w-[200px] sm:max-w-none">{title}</span>
       </nav>
     )}
 
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
       <div class="max-w-3xl space-y-3">
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-brand-navy tracking-tight leading-tight text-balance">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold font-heading text-deep-navy tracking-tight leading-tight text-balance">
           {title}
         </h1>
 
         {subtitle && (
-          <p class="text-base sm:text-lg md:text-xl text-[#4A5568] font-normal leading-relaxed">
+          <p class="text-base sm:text-lg text-ink/85 leading-relaxed max-w-[65ch]">
             {subtitle}
           </p>
         )}
